@@ -1,0 +1,54 @@
+# Stage 1 — the owner's answers to Opus 5.5's Pass 1 questions (2026-12-17)
+
+The owner answered the nine questions at the end of `01-interpret-opus.md` before Neon's Pass 1.
+**Neon reads this file only after committing `01-interpret-neon.md`**, with `01-interpret-opus.md`
+for its Pass 2, so its Pass 1 stays blind (`STATE.md`). Both models take these answers into their
+Pass 2 and the gate summary. Questions shortened; the answers verbatim.
+
+| # | Question (short) | The owner's answer, verbatim |
+|---|---|---|
+| 1 | Projects in scope: all ten folders? | justmymodig, skyblocktorei and macromanger can be left out, but we'll later need to think about it if we should create routine plans that would do everything necessary to bring any outdated project to the same up-to-date state, including everything relevant |
+| 2 | ChatGPT Plus: when, Codex on private repos, current plans? | Claude Pro, Gemini Pro. In itself its fine for it to work on them, but like I said, we need to check if it makes sense, and what the most efficient way is, same as with Claude and Gemini |
+| 3 | What to optimise first: owner's time, speed, usage, quality? | A mix of all, or do you think there is something we should focus on more than the rest? Of course if it were possible I'd like perfection in all, but I don't think that's realistic, so I just want the overall best workflow for us |
+| 4 | Which established preferences are fixed? | there are too many, many of them probably old, we can talk about all of them |
+| 5 | Agora's bad things and repeated mistakes in your words? | Many, I can name a few examples, not using the Kit for everything it's relevant for (and that multiple times), doing bad Frontend work, breaking Kit rules (like for example Stillness) over and over again, always needing me to tell it to check through everything once more after every round it delivered, because I instantly noticed many mistakes. Inconsistency. And probably much more, but you'll probably investigate yourself anyways, right? Just a question |
+| 6 | Retire `HEALTH.md` or keep it as a rare confirmation? | If it's unecessary, we can retire it, if it still will be necessary, it's probably too small and incomplete, so we'd need something more complete in general |
+| 7 | Carries, project rounds and H10 during the round? | Your decicion, I don't mind either way, if it helps, I can pause the other sessions in the meantime (none of them are running currently), if it's better to do the carries first, we can do that too |
+| 8 | Ask the owner less afterwards? | not sure what the topic is, depends on what |
+| 9 | Run an extraction script on the older device? | I can do that if you think we should |
+
+## What follows from them (Opus 5.5's reading; Neon's Pass 2 may disagree)
+
+- **Scope (1):** the seven house projects (Agora, Manhwara, Novara, Prospera, Sonora, Ventura,
+  Vocara) and house-style. The three left out raise a new design item: **one routine that brings
+  any outdated project fully up to date**, which may replace or join `MIGRATE.md` and `CARRY.md`.
+- **Limits (2):** Claude Pro and Gemini Pro (and ChatGPT Plus to come) are entry tiers, so
+  **usage limits are likely the binding resource**. Every provider, Codex included, is judged on
+  whether and where it is worth using, not assumed in.
+- **Focus (3), answered back to the owner:** the best overall workflow. Opus 5.5's view is to
+  weight two things most. (a) The owner's correction time: answer 5 says every Agora round needed
+  the owner to ask for another check because the owner saw many mistakes at once. Work that is
+  right when delivered saves everything downstream. (b) The usage limits of the Pro tiers.
+  Wall-clock speed comes after these.
+- **Preferences (4):** an inventory of the established preferences and standing owner's words,
+  with their dates, becomes an audit item; each one is kept, changed or dropped at the Stage 4
+  gate.
+- **Agora (5):** yes, the audit investigates for itself. The owner's examples are leads it must
+  confirm or refute: the kit not used where it applies, weak frontend work, kit rules (Stillness)
+  broken repeatedly, rounds delivered with mistakes the owner saw at once, and inconsistency.
+  "Delivered with obvious mistakes" bears directly on brief item 12 (the same model testing its
+  own work).
+- **Health (6):** the aim is a quality check that is either not needed or complete. Today's
+  `HEALTH.md` is not kept as it is.
+- **Other work (7), Opus 5.5's call on the owner's delegation:** carries, H10 and project rounds
+  **pause until the Stage 4 plan is agreed**. The carry process and the kit's rules are under
+  review, and an H9 carry now would be done the old way and then partly redone. Pausing also
+  keeps the Pro limits for the round. The baselines measure today's drift as it is. The Stage 4
+  plan decides whether the H9 carries run first in Stage 5. Neon may disagree in Pass 2; then it
+  goes to the gate.
+- **Asked less (8):** the topic is how much models decide and run on their own after the round
+  (stages back to back without a `go`, routine choices within set bounds) versus a gate per step.
+  No answer is needed now: it comes back as a concrete Stage 4 proposal.
+- **Older device (9):** decided in Stage 2, once the inventory shows whether the older device holds
+  data the newer lacks (October's sessions). If so, it goes into `DEVICES.md` under `older` as a
+  task with the committed script.

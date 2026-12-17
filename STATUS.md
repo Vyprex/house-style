@@ -49,17 +49,16 @@ in on the newer device (12-17), by hand, not `--apply` (left to Claude by the ow
 step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the shared
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
-at their next carry (`check-shared.sh` names them changed till then). **Next:** the owner's choice —
-**the whole structural review + `COLLECT.md`** (on owner **`go`**: read
+at their next carry (`check-shared.sh` names them changed till then). **Next: the whole structural review** (on owner **`go`**: read
 `reviews/whole-2026-12-17/STATE.md` and run only your model's section — Opus 5.5 or Neon — honoring
 every "do not read yet" guard; verbatim brief in `owner-brief.md`, `COLLECT.md` held for this joint
-round, never solo; Stage 0 closed 12-17 (`00-process.md`); Stage 1 Pass 1 by Opus 5.5 written 12-17
-(`01-interpret-opus.md`), Neon's blind Pass 1 and Pass 2 next, `go` in `agy`), or **H10**
-(several-line and code fields, diff, flyouts, prototype bar, Agora's shell with no top bar, failed
-reader page and placeholder note for Manhwara, mark on `.hk-progress` for Agora; to sort: Manhwara's
-*a short wait shows nothing*, `web/src/kit/wait.ts`, Round 71). `tests/own-parts.test.mjs` fixed
-against live sibling `Projects` (15 ran, 15 caught, 0 missed); `newer` device calls cleared in
-`DEVICES.md`. House-rules entries waiting for the review: Manhwara 7, `check-shared.sh` 12-12.
+round, never solo). Stage 0 closed 12-17 (`00-process.md`); Stage 1: Opus 5.5's Pass 1 and the
+owner's answers to its questions (`01-owner-answers.md`) in, Neon's blind Pass 1 and Pass 2 next
+(`go` in `agy`). Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
+prototype bar, Agora's shell with no top bar, Manhwara's failed reader page and placeholder note,
+mark on `.hk-progress` for Agora; to sort: Manhwara's *a short wait shows nothing*) paused until
+the Stage 4 plan (Opus 5.5's call on the owner's word, 12-17). House-rules entries waiting for the
+review: Manhwara 7, `check-shared.sh` 12-12.
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.

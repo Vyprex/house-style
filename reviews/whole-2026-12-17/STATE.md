@@ -18,6 +18,9 @@ Files:
 - `owner-brief.md` — verbatim owner brief (read by both).
 - `00-process.md` — agreed process (read by both).
 - `01-interpret-opus.md` — Opus 5.5's blind interpretation (written 2026-12-17).
+- `01-owner-answers.md` — the owner's answers to Opus 5.5's Pass 1 questions (2026-12-17). Neon
+  reads it **only after committing `01-interpret-neon.md`**, together with `01-interpret-opus.md`
+  for its Pass 2; both models take it into Pass 2 and the gate summary.
 - `01-interpret-neon.md` — Neon's blind interpretation (waiting).
 - `01-review-opus.md` — Opus 5.5's Pass 2 response (waiting).
 - `01-review-neon.md` — Neon's Pass 2 response (waiting).
@@ -65,14 +68,15 @@ What Pass 1 (`01-interpret-<model>.md`) must cover:
 ### If you are Neon (`agy`)
 
 1. **If `01-interpret-neon.md` does not exist yet:**
-   - Read `owner-brief.md` and `00-process.md` **ONLY**. Do **not** read `01-interpret-opus.md` or
-     `01-review-opus.md` yet.
+   - Read `owner-brief.md` and `00-process.md` **ONLY**. Do **not** read `01-interpret-opus.md`,
+     `01-owner-answers.md` or `01-review-opus.md` yet.
    - Write your independent interpretation into `reviews/whole-2026-12-17/01-interpret-neon.md`.
      Commit and push.
    - **If `01-interpret-opus.md` does NOT exist yet:** update the file list above and `STATUS.md`
      § Now (in that commit or immediately after), commit and push, and stop — tell the owner Stage
      1 Pass 1 is ready for Opus 5.5 (`go` in `claude`).
-   - **If `01-interpret-opus.md` ALREADY exists:** now read `01-interpret-opus.md` **ONLY** (do not
+   - **If `01-interpret-opus.md` ALREADY exists:** now read `01-interpret-opus.md` and
+     `01-owner-answers.md` **ONLY** (do not
      read `01-review-opus.md` if it exists) and write your single Pass 2 response into
      `reviews/whole-2026-12-17/01-review-neon.md` (*Agreed*, *Adopted from Opus 5.5*, *Open
      disagreements* — no Pass 3). Update the file list above and `STATUS.md` § Now, commit and
@@ -80,7 +84,8 @@ What Pass 1 (`01-interpret-<model>.md`) must cover:
 2. **If `01-interpret-neon.md` exists and `01-review-neon.md` does not exist yet:**
    - If `01-interpret-opus.md` does not exist yet: do nothing — tell the owner Stage 1 waits on
      Opus 5.5 (`go` in `claude`).
-   - If `01-interpret-opus.md` exists: read `01-interpret-opus.md` **ONLY**. Do **not** read
+   - If `01-interpret-opus.md` exists: read `01-interpret-opus.md` and `01-owner-answers.md`
+     **ONLY**. Do **not** read
      `01-review-opus.md` yet so both responses stay independent.
    - Write your single Pass 2 response into `reviews/whole-2026-12-17/01-review-neon.md` (*Agreed*,
      *Adopted from Opus 5.5*, *Open disagreements* — no Pass 3). Update the file list above and
