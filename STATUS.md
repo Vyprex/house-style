@@ -53,7 +53,8 @@ at their next carry (`check-shared.sh` names them changed till then). **Next:** 
 **the whole structural review + `COLLECT.md`** (on owner **`go`**: read
 `reviews/whole-2026-12-17/STATE.md` and run only your model's section — Opus 5.5 or Neon — honoring
 every "do not read yet" guard; verbatim brief in `owner-brief.md`, `COLLECT.md` held for this joint
-round, never solo), or **H10**
+round, never solo; Stage 0's Opus turn done 12-17, `00-process-opus.md` and `00-review-opus.md`,
+waiting for Neon's `00-review-neon.md`), or **H10**
 (several-line and code fields, diff, flyouts, prototype bar, Agora's shell with no top bar, failed
 reader page and placeholder note for Manhwara, mark on `.hk-progress` for Agora; to sort: Manhwara's
 *a short wait shows nothing*, `web/src/kit/wait.ts`, Round 71). `tests/own-parts.test.mjs` fixed
