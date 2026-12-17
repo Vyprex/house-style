@@ -50,10 +50,10 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next:** the owner's choice —
-**the whole structural review + `COLLECT.md`** (verbatim brief in
-`reviews/whole-2026-12-17/owner-brief.md`, `COLLECT.md` held for it; Neon and Opus 5.5 work every
-step together equally — never solo; Stage 0 process: `00-process-neon.md` written, waiting for
-Opus 5.5's blind `00-process-opus.md` before cross-review), or **H10**
+**the whole structural review + `COLLECT.md`** (on owner **`go`**: read
+`reviews/whole-2026-12-17/STATE.md` and run only your model's section — Opus 5.5 or Neon — honoring
+every "do not read yet" guard; verbatim brief in `owner-brief.md`, `COLLECT.md` held for this joint
+round, never solo), or **H10**
 (several-line and code fields, diff, flyouts, prototype bar, Agora's shell with no top bar, failed
 reader page and placeholder note for Manhwara, mark on `.hk-progress` for Agora; to sort: Manhwara's
 *a short wait shows nothing*, `web/src/kit/wait.ts`, Round 71). `tests/own-parts.test.mjs` fixed
