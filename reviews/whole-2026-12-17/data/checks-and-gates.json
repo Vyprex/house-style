@@ -1,0 +1,940 @@
+{
+  "source": "checks-and-gates",
+  "generatedAt": "2026-12-17",
+  "footprint": {
+    "kitWebCode": {
+      "files": 28,
+      "lines": 9790,
+      "bytes": 739305
+    },
+    "kitWebTest": {
+      "files": 28,
+      "lines": 16123,
+      "bytes": 1843240
+    },
+    "repoTests": {
+      "files": 21,
+      "lines": 3211,
+      "bytes": 206728
+    },
+    "testToKitByteRatio": 2.49,
+    "testToKitLineRatio": 1.65
+  },
+  "kitFaults": {
+    "present": true,
+    "total": 2059,
+    "bySuite": {
+      "list-options": 330,
+      "controls": 468,
+      "configurator": 464,
+      "theme": 32,
+      "themes": 71,
+      "catalogue": 34,
+      "list": 149,
+      "layers": 335,
+      "restyles": 7,
+      "places": 36,
+      "reorder": 63,
+      "pick-menu": 31,
+      "types": 7,
+      "closing-layout": 17,
+      "time": 15
+    },
+    "byFile": {
+      "kit/web/kit.css": 872,
+      "kit/web/picks.js": 69,
+      "kit/web/columns.js": 61,
+      "kit/web/folding.js": 12,
+      "kit/configurator/recipes/list.js": 43,
+      "kit/web/controls.js": 126,
+      "kit/web/theme.js": 31,
+      "kit/configurator/app.js": 66,
+      "kit/configurator/recipes/motion.js": 11,
+      "kit/web/marker.js": 10,
+      "kit/web/order.js": 72,
+      "kit/web/test/fixture.html": 17,
+      "kit/configurator/recipes/setting-group.js": 3,
+      "kit/web/options.js": 32,
+      "kit/web/themes.js": 64,
+      "kit/web/layers.js": 195,
+      "kit/web/scrollbar.js": 30,
+      "kit/kit.html": 11,
+      "kit/configurator/stage.html": 29,
+      "kit/web/tooltip.js": 25,
+      "kit/configurator/recipes/notice.js": 3,
+      "kit/configurator/recipes/setting.js": 4,
+      "kit/configurator/recipes/slider.js": 2,
+      "kit/configurator/recipes/dialog.js": 3,
+      "kit/configurator/recipes/topbar.js": 1,
+      "kit/configurator/recipes/rail.js": 1,
+      "kit/configurator/recipes/shell.js": 15,
+      "kit/web/topbar.js": 34,
+      "kit/web/choosing.js": 16,
+      "kit/web/places.js": 36,
+      "kit/configurator/recipes/search.js": 2,
+      "kit/configurator/recipes/badge.js": 2,
+      "kit/configurator/recipes/answers.js": 7,
+      "kit/configurator/recipes/chips.js": 1,
+      "kit/configurator/recipes/field.js": 1,
+      "kit/configurator/recipes/button.js": 3,
+      "kit/web/test/parts-css.mjs": 4,
+      "kit/web/test/restyles.test.mjs": 1,
+      "kit/configurator/recipes/tick-boxes.js": 2,
+      "kit/configurator/recipes/switch.js": 2,
+      "kit/configurator/recipes/cycle.js": 2,
+      "kit/configurator/recipes/link.js": 1,
+      "kit/configurator/recipes/progress.js": 1,
+      "kit/configurator/recipes/colour.js": 2,
+      "kit/configurator/recipes/place-picker.js": 2,
+      "kit/configurator/recipes/stepper.js": 2,
+      "kit/configurator/recipes/icon-button.js": 1,
+      "kit/configurator/recipes/settings.js": 3,
+      "kit/configurator/recipes/panel.js": 2,
+      "kit/configurator/recipes/message.js": 2,
+      "kit/configurator/recipes/key-editor.js": 4,
+      "kit/configurator/recipes/menu.js": 11,
+      "kit/configurator/recipes/themes.js": 3,
+      "kit/configurator/recipes/colours.js": 3,
+      "kit/configurator/recipes/type.js": 3,
+      "kit/configurator/recipes/space.js": 2,
+      "kit/configurator/recipes/icons.js": 6,
+      "kit/web/icons.js": 1,
+      "kit/configurator/recipes/scrollbar.js": 4,
+      "kit/configurator/recipes/empty.js": 3,
+      "kit/configurator/recipes/page-waiting.js": 3,
+      "kit/configurator/recipes/backdrop.js": 1,
+      "kit/configurator/recipes/facts.js": 4,
+      "kit/configurator/recipes/stats.js": 3,
+      "kit/configurator/recipes/tags.js": 3,
+      "kit/configurator/recipes/more.js": 1,
+      "kit/configurator/recipes/theme-picker.js": 2,
+      "kit/configurator/recipes/tabs.js": 2,
+      "kit/configurator/recipes/back.js": 2,
+      "kit/web/test/placed.mjs": 2,
+      "kit/web/test/suite.mjs": 4,
+      "kit/web/test/waits.mjs": 6,
+      "inTests": 11,
+      "kit/web/elements.d.ts": 6,
+      "kit/web/tools/closing-layout.mjs": 17,
+      "kit/web/time.js": 15
+    }
+  },
+  "shellFaults": {
+    "files": 9,
+    "total": 259,
+    "totalLines": 771,
+    "byFile": {
+      "tests/agy-faults.sh": {
+        "lines": 60,
+        "bytes": 3712,
+        "faults": 20
+      },
+      "tests/all-suites-faults.sh": {
+        "lines": 99,
+        "bytes": 4809,
+        "faults": 4
+      },
+      "tests/context-faults.sh": {
+        "lines": 58,
+        "bytes": 3602,
+        "faults": 19
+      },
+      "tests/faults-tool-faults.sh": {
+        "lines": 195,
+        "bytes": 16526,
+        "faults": 85
+      },
+      "tests/house-hooks-faults.sh": {
+        "lines": 54,
+        "bytes": 3294,
+        "faults": 17
+      },
+      "tests/session-start-faults.sh": {
+        "lines": 92,
+        "bytes": 6035,
+        "faults": 39
+      },
+      "tests/shared-hook-faults.sh": {
+        "lines": 80,
+        "bytes": 4877,
+        "faults": 29
+      },
+      "tests/shell-guard-faults.sh": {
+        "lines": 51,
+        "bytes": 2871,
+        "faults": 15
+      },
+      "tests/statusline-faults.sh": {
+        "lines": 82,
+        "bytes": 5339,
+        "faults": 31
+      }
+    }
+  },
+  "totalPlantedFaultsDefined": 2318,
+  "measureScripts": {
+    "count": 32,
+    "lines": 3528,
+    "bytes": 268367,
+    "historicalGateMissesListed": 15
+  },
+  "faultsRanRecord": {
+    "presentOnDisk": false,
+    "presentAtHead": false,
+    "entries": 0,
+    "distinctTrees": 0,
+    "oldestDate": null,
+    "newestDate": null
+  },
+  "gitFaultHistory": {
+    "commitsWithFaultNumbers": 333,
+    "runsCounted": 456,
+    "runsNonZero": 354,
+    "totalRan": 17997,
+    "totalCaught": 17802,
+    "totalMissed": 125,
+    "totalNotRun": 34,
+    "missRatePct": 0.69,
+    "notRunRatePct": 0.19,
+    "runsByScale": {
+      "zero_ran": 102,
+      "small_1_to_10": 170,
+      "medium_11_to_50": 157,
+      "large_51_to_200": 17,
+      "gate_over_200": 10
+    },
+    "commitsWithMisses": 57,
+    "commitsWithLowMemoryOrTimeout": 41,
+    "commitsWithNotRun": 42,
+    "gateRuns": [
+      {
+        "commit": "house-style@b4c09c2",
+        "date": "2026-11-21",
+        "ran": 53,
+        "caught": 52,
+        "missed": 0,
+        "notRun": 1,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@b001f03",
+        "date": "2026-11-22",
+        "ran": 83,
+        "caught": 82,
+        "missed": 1,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@02da0f7",
+        "date": "2026-11-23",
+        "ran": 51,
+        "caught": 50,
+        "missed": 1,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@8fa161f",
+        "date": "2026-11-23",
+        "ran": 200,
+        "caught": 199,
+        "missed": 0,
+        "notRun": 1,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@2f00fb9",
+        "date": "2026-11-23",
+        "ran": 256,
+        "caught": 255,
+        "missed": 0,
+        "notRun": 1,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@bcba6cb",
+        "date": "2026-11-24",
+        "ran": 677,
+        "caught": 675,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@f6f258e",
+        "date": "2026-11-24",
+        "ran": 500,
+        "caught": 500,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@3ec8795",
+        "date": "2026-11-24",
+        "ran": 1156,
+        "caught": 1155,
+        "missed": 0,
+        "notRun": 1,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@e5834a9",
+        "date": "2026-11-24",
+        "ran": 64,
+        "caught": 64,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@bae19c8",
+        "date": "2026-11-24",
+        "ran": 64,
+        "caught": 64,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@f7910e8",
+        "date": "2026-11-24",
+        "ran": 1156,
+        "caught": 1155,
+        "missed": 0,
+        "notRun": 1,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@f7910e8",
+        "date": "2026-11-24",
+        "ran": 64,
+        "caught": 64,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@f9fa42e",
+        "date": "2026-11-27",
+        "ran": 73,
+        "caught": 67,
+        "missed": 5,
+        "notRun": 1,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@4ae9743",
+        "date": "2026-11-28",
+        "ran": 90,
+        "caught": 90,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@90e8778",
+        "date": "2026-11-28",
+        "ran": 90,
+        "caught": 90,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@da1072e",
+        "date": "2026-11-28",
+        "ran": 7075,
+        "caught": 7019,
+        "missed": 33,
+        "notRun": 0,
+        "durationMinutes": 22800
+      },
+      {
+        "commit": "house-style@a09f0eb",
+        "date": "2026-12-02",
+        "ran": 90,
+        "caught": 90,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": 900
+      },
+      {
+        "commit": "house-style@8776c8a",
+        "date": "2026-12-05",
+        "ran": 50,
+        "caught": 50,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@960b703",
+        "date": "2026-12-05",
+        "ran": 55,
+        "caught": 53,
+        "missed": 2,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@960b703",
+        "date": "2026-12-05",
+        "ran": 55,
+        "caught": 55,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@793b235",
+        "date": "2026-12-06",
+        "ran": 53,
+        "caught": 51,
+        "missed": 2,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@c4673e7",
+        "date": "2026-12-06",
+        "ran": 61,
+        "caught": 61,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@d50a805",
+        "date": "2026-12-10",
+        "ran": 84,
+        "caught": 83,
+        "missed": 1,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@00a5fb7",
+        "date": "2026-12-13",
+        "ran": 263,
+        "caught": 263,
+        "missed": 0,
+        "notRun": 0,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@26e10d9",
+        "date": "2026-12-16",
+        "ran": 135,
+        "caught": 133,
+        "missed": 1,
+        "notRun": 1,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@f9d7c25",
+        "date": "2026-12-16",
+        "ran": 206,
+        "caught": 203,
+        "missed": 1,
+        "notRun": 2,
+        "durationMinutes": null
+      },
+      {
+        "commit": "house-style@5581276",
+        "date": "2026-12-16",
+        "ran": 297,
+        "caught": 293,
+        "missed": 2,
+        "notRun": 2,
+        "durationMinutes": 274
+      },
+      {
+        "commit": "house-style@b39da9a",
+        "date": "2026-12-16",
+        "ran": 297,
+        "caught": 293,
+        "missed": 2,
+        "notRun": 2,
+        "durationMinutes": null
+      }
+    ],
+    "missCommitPointers": [
+      {
+        "commit": "house-style@15be85b",
+        "date": "2026-11-21",
+        "missed": 3
+      },
+      {
+        "commit": "house-style@615e77e",
+        "date": "2026-11-21",
+        "missed": 3
+      },
+      {
+        "commit": "house-style@8ea626d",
+        "date": "2026-11-21",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@e200664",
+        "date": "2026-11-22",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@b001f03",
+        "date": "2026-11-22",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@fafafc4",
+        "date": "2026-11-22",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@2fb8f8e",
+        "date": "2026-11-23",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@900b45d",
+        "date": "2026-11-23",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@d20322c",
+        "date": "2026-11-23",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@d376b75",
+        "date": "2026-11-23",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@02da0f7",
+        "date": "2026-11-23",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@86ee80d",
+        "date": "2026-11-24",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@c89cf68",
+        "date": "2026-11-24",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@056c933",
+        "date": "2026-11-24",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@54abc46",
+        "date": "2026-11-25",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@243a94a",
+        "date": "2026-11-25",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@3626cbd",
+        "date": "2026-11-25",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@a6870a4",
+        "date": "2026-11-25",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@88fc884",
+        "date": "2026-11-26",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@8d2547c",
+        "date": "2026-11-26",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@5b1b289",
+        "date": "2026-11-27",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@2339e7f",
+        "date": "2026-11-27",
+        "missed": 4
+      },
+      {
+        "commit": "house-style@0003889",
+        "date": "2026-11-27",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@49bc8ef",
+        "date": "2026-11-27",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@f9fa42e",
+        "date": "2026-11-27",
+        "missed": 5
+      },
+      {
+        "commit": "house-style@e9ba049",
+        "date": "2026-11-28",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@da1072e",
+        "date": "2026-11-28",
+        "missed": 33
+      },
+      {
+        "commit": "house-style@a09f0eb",
+        "date": "2026-12-02",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@bedf434",
+        "date": "2026-12-03",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@9a62503",
+        "date": "2026-12-05",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@c934265",
+        "date": "2026-12-05",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@960b703",
+        "date": "2026-12-05",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@793b235",
+        "date": "2026-12-06",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@543680d",
+        "date": "2026-12-10",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@e85318f",
+        "date": "2026-12-10",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@824ad21",
+        "date": "2026-12-10",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@12e7140",
+        "date": "2026-12-10",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@99dd3d5",
+        "date": "2026-12-10",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@d50a805",
+        "date": "2026-12-10",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@c42e0a3",
+        "date": "2026-12-11",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@5fd11f2",
+        "date": "2026-12-11",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@55541f3",
+        "date": "2026-12-11",
+        "missed": 3
+      },
+      {
+        "commit": "house-style@2f2fdc2",
+        "date": "2026-12-12",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@338b47c",
+        "date": "2026-12-12",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@bad4cca",
+        "date": "2026-12-13",
+        "missed": 5
+      },
+      {
+        "commit": "house-style@d39e72d",
+        "date": "2026-12-13",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@5df975c",
+        "date": "2026-12-13",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@9606bca",
+        "date": "2026-12-13",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@b9df1c0",
+        "date": "2026-12-14",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@83c90e0",
+        "date": "2026-12-14",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@5342f80",
+        "date": "2026-12-15",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@b10085f",
+        "date": "2026-12-15",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@26e10d9",
+        "date": "2026-12-16",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@f9d7c25",
+        "date": "2026-12-16",
+        "missed": 1
+      },
+      {
+        "commit": "house-style@5581276",
+        "date": "2026-12-16",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@b39da9a",
+        "date": "2026-12-16",
+        "missed": 2
+      },
+      {
+        "commit": "house-style@8135f7b",
+        "date": "2026-12-17",
+        "missed": 2
+      }
+    ],
+    "lowMemoryCommitPointers": [
+      {
+        "commit": "house-style@5dd08f7",
+        "date": "2026-11-21"
+      },
+      {
+        "commit": "house-style@15be85b",
+        "date": "2026-11-21"
+      },
+      {
+        "commit": "house-style@615e77e",
+        "date": "2026-11-21"
+      },
+      {
+        "commit": "house-style@e480819",
+        "date": "2026-11-21"
+      },
+      {
+        "commit": "house-style@e637091",
+        "date": "2026-11-22"
+      },
+      {
+        "commit": "house-style@e01670d",
+        "date": "2026-11-22"
+      },
+      {
+        "commit": "house-style@3082e03",
+        "date": "2026-11-22"
+      },
+      {
+        "commit": "house-style@b38a5b3",
+        "date": "2026-11-23"
+      },
+      {
+        "commit": "house-style@ec8f6a0",
+        "date": "2026-11-23"
+      },
+      {
+        "commit": "house-style@6d322f3",
+        "date": "2026-11-23"
+      },
+      {
+        "commit": "house-style@02da0f7",
+        "date": "2026-11-23"
+      },
+      {
+        "commit": "house-style@31047bf",
+        "date": "2026-11-23"
+      },
+      {
+        "commit": "house-style@98c1867",
+        "date": "2026-11-24"
+      },
+      {
+        "commit": "house-style@2ab5e3e",
+        "date": "2026-11-24"
+      },
+      {
+        "commit": "house-style@d9e4dd5",
+        "date": "2026-11-24"
+      },
+      {
+        "commit": "house-style@54abc46",
+        "date": "2026-11-25"
+      },
+      {
+        "commit": "house-style@06e67f3",
+        "date": "2026-11-25"
+      },
+      {
+        "commit": "house-style@52fcc94",
+        "date": "2026-11-25"
+      },
+      {
+        "commit": "house-style@7c6da99",
+        "date": "2026-11-26"
+      },
+      {
+        "commit": "house-style@b168c20",
+        "date": "2026-11-26"
+      },
+      {
+        "commit": "house-style@a09f0eb",
+        "date": "2026-12-02"
+      },
+      {
+        "commit": "house-style@586bc9f",
+        "date": "2026-12-05"
+      },
+      {
+        "commit": "house-style@c4673e7",
+        "date": "2026-12-06"
+      },
+      {
+        "commit": "house-style@543680d",
+        "date": "2026-12-10"
+      },
+      {
+        "commit": "house-style@4b4e79e",
+        "date": "2026-12-10"
+      },
+      {
+        "commit": "house-style@1b7b412",
+        "date": "2026-12-11"
+      },
+      {
+        "commit": "house-style@55541f3",
+        "date": "2026-12-11"
+      },
+      {
+        "commit": "house-style@d49f039",
+        "date": "2026-12-11"
+      },
+      {
+        "commit": "house-style@7576293",
+        "date": "2026-12-11"
+      },
+      {
+        "commit": "house-style@aef8efb",
+        "date": "2026-12-12"
+      },
+      {
+        "commit": "house-style@2f2fdc2",
+        "date": "2026-12-12"
+      },
+      {
+        "commit": "house-style@40ec429",
+        "date": "2026-12-12"
+      },
+      {
+        "commit": "house-style@5293cc4",
+        "date": "2026-12-12"
+      },
+      {
+        "commit": "house-style@00a5fb7",
+        "date": "2026-12-13"
+      },
+      {
+        "commit": "house-style@af8acb3",
+        "date": "2026-12-15"
+      },
+      {
+        "commit": "house-style@5342f80",
+        "date": "2026-12-15"
+      },
+      {
+        "commit": "house-style@26e10d9",
+        "date": "2026-12-16"
+      },
+      {
+        "commit": "house-style@f9d7c25",
+        "date": "2026-12-16"
+      },
+      {
+        "commit": "house-style@5581276",
+        "date": "2026-12-16"
+      },
+      {
+        "commit": "house-style@58c65b3",
+        "date": "2026-12-17"
+      },
+      {
+        "commit": "house-style@5992756",
+        "date": "2026-12-17"
+      }
+    ],
+    "byMonth": {
+      "2026-11": {
+        "runs": 259,
+        "ran": 14607,
+        "caught": 14486,
+        "missed": 73,
+        "notRun": 21,
+        "lowMemCommits": 20
+      },
+      "2026-12": {
+        "runs": 197,
+        "ran": 3390,
+        "caught": 3316,
+        "missed": 52,
+        "notRun": 13,
+        "lowMemCommits": 21
+      }
+    }
+  },
+  "statusLowMemory": {
+    "present": true,
+    "watchedCount": 3,
+    "flakyLowMemoryCount": 11
+  }
+}

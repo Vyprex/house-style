@@ -9,9 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parseFaultRunsInText } from './git-histories.mjs';
-
-const LOW_MEM_RE = /\b(?:low\s+memory|out\s+of\s+time|timed?\s+out|did\s+not\s+run|not\s+run|killed\s+by\s+the\s+\d+\s*s\s+limit|gb\s+free)\b/i;
+import { LOW_MEM_RE, NOT_RUN_RE, parseFaultRunsInText } from './git-histories.mjs';
 
 function walkStats(dir, { excludeSubdir } = {}) {
   const out = { files: 0, lines: 0, bytes: 0 };
@@ -203,6 +201,7 @@ function inspectGitFaultHistory(houseDir) {
   const out = {
     commitsWithFaultNumbers: 0,
     runsCounted: 0,
+    runsNonZero: 0,
     totalRan: 0,
     totalCaught: 0,
     totalMissed: 0,
@@ -218,6 +217,7 @@ function inspectGitFaultHistory(houseDir) {
     },
     commitsWithMisses: 0,
     commitsWithLowMemoryOrTimeout: 0,
+    commitsWithNotRun: 0,
     gateRuns: [],
     missCommitPointers: [],
     lowMemoryCommitPointers: [],
@@ -251,15 +251,18 @@ function inspectGitFaultHistory(houseDir) {
     }
 
     let commitMissed = 0;
+    let commitNotRun = 0;
     const durationMin = parseDurationMinutes(msg);
 
     for (const r of runs) {
       out.runsCounted++;
+      if (r.ran > 0) out.runsNonZero++;
       out.totalRan += r.ran;
       out.totalCaught += r.caught;
       out.totalMissed += r.missed;
       out.totalNotRun += r.notRun;
       commitMissed += r.missed;
+      commitNotRun += r.notRun;
 
       if (r.ran === 0) out.runsByScale.zero_ran++;
       else if (r.ran <= 10) out.runsByScale.small_1_to_10++;
@@ -294,6 +297,9 @@ function inspectGitFaultHistory(houseDir) {
       out.commitsWithLowMemoryOrTimeout++;
       out.byMonth[month].lowMemCommits++;
       out.lowMemoryCommitPointers.push({ commit: `house-style@${hash}`, date });
+    }
+    if (commitNotRun > 0 || NOT_RUN_RE.test(msg)) {
+      out.commitsWithNotRun++;
     }
   }
 

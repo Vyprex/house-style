@@ -55,6 +55,21 @@ test('analyzeGitHistories measures carry, STATUS churn, fixes after delivery, fa
     git(house, ['add', 'STATUS.md']);
     git(house, ['commit', '-m', 'Handover checkpoint\n\nUpdated status.'], '2026-11-10T11:00:00Z');
 
+    // Ordinary non-delivery commit touching STATUS.md followed by a fix (>72h after H2): must NOT count as fix after delivery (B1)
+    writeFileSync(join(house, 'STATUS.md'), 'Status v2.1 note\n');
+    writeFileSync(join(house, 'kit', 'web', 'kit.css'), 'body{margin:0}');
+    git(house, ['add', '.']);
+    git(house, ['commit', '-m', 'Add small helper in kit\n\nWork in progress.'], '2026-11-18T10:00:00Z');
+
+    writeFileSync(join(house, 'kit', 'web', 'kit.css'), 'body{margin:1px}');
+    git(house, ['add', '.']);
+    git(house, ['commit', '-m', 'Fix typo in helper\n\nFixed mid-work typo.'], '2026-11-18T11:00:00Z');
+
+    // Commit with "did not run" but NO low-memory/timeout mention: must NOT count as low-memory (B2)
+    writeFileSync(join(house, 'kit', 'web', 'kit.css'), 'body{margin:2px}');
+    git(house, ['add', '.']);
+    git(house, ['commit', '-m', 'Adjust spacing\n\nBy name: 4 ran, 4 caught, 0 missed, 2 did not run (untouched suite).'], '2026-11-19T10:00:00Z');
+
     // Rename CLAUDE.md -> AGENTS.md and run gate with wrapped fault-run numbers and low memory mention
     git(house, ['rm', '-q', 'templates/CLAUDE.md']);
     mkdirSync(join(house, 'templates'), { recursive: true });
@@ -69,15 +84,25 @@ test('analyzeGitHistories measures carry, STATUS churn, fixes after delivery, fa
     writeFileSync(join(agora, 'STATUS.md'), 'Round 1\n');
     writeFileSync(join(agora, 'docs', 'carry-H3.md'), 'Carry log\n');
     git(agora, ['add', '.']);
-    git(agora, ['commit', '-m', 'Carry house interface to H3\n\nDelivered Round 1 carry.'], '2026-12-02T10:00:00Z');
+    git(agora, ['commit', '-m', 'The interface is carried to house interface H3\n\nClosed Round 1 carry.'], '2026-12-02T10:00:00Z');
 
     writeFileSync(join(agora, 'app.js'), 'export const x = 1;\n');
     git(agora, ['add', 'app.js']);
     git(agora, ['commit', '-m', 'Fix broken layout after H3 carry\n\nFixed regression seen on target.'], '2026-12-02T12:00:00Z');
 
+    // Ordinary mid-round commit + fix in Agora: must NOT count as fix after delivery (B1)
+    writeFileSync(join(agora, 'STATUS.md'), 'Round 2 WIP\n');
+    writeFileSync(join(agora, 'app.js'), 'export const x = 2;\n');
+    git(agora, ['add', '.']);
+    git(agora, ['commit', '-m', 'Add toolbar draft\n\nMid-round progress.'], '2026-12-08T10:00:00Z');
+
+    writeFileSync(join(agora, 'app.js'), 'export const x = 3;\n');
+    git(agora, ['add', 'app.js']);
+    git(agora, ['commit', '-m', 'Fix draft button alignment\n\nMid-round fix.'], '2026-12-08T11:00:00Z');
+
     writeFileSync(join(agora, 'STATUS.md'), 'Round 1 closed\n');
     git(agora, ['add', 'STATUS.md']);
-    git(agora, ['commit', '-m', 'Health pass on Agora\n\nRecorded findings.'], '2026-12-03T10:00:00Z');
+    git(agora, ['commit', '-m', 'Health pass on Agora\n\nRecorded findings.'], '2026-12-09T10:00:00Z');
 
     const res = analyzeGitHistories({
       repos: [
@@ -86,15 +111,18 @@ test('analyzeGitHistories measures carry, STATUS churn, fixes after delivery, fa
       ],
     });
 
-    assert.equal(res.totals.commits, 6);
-    assert.equal(res.byRepo['house-style'].totalCommits, 3);
+    assert.equal(res.totals.commits, 11);
+    assert.equal(res.byRepo['house-style'].totalCommits, 6);
     assert.equal(res.byRepo['house-style'].statusChurn.statusOnlyCommits, 1);
-    assert.equal(res.byRepo['house-style'].faultRuns.runsCounted, 1);
-    assert.equal(res.byRepo['house-style'].faultRuns.totalRan, 20);
-    assert.equal(res.byRepo['house-style'].faultRuns.totalCaught, 19);
+    assert.equal(res.byRepo['house-style'].fixesAfterDelivery.count, 0);
+    assert.equal(res.byRepo['house-style'].faultRuns.runsCounted, 2);
+    assert.equal(res.byRepo['house-style'].faultRuns.runsNonZero, 2);
+    assert.equal(res.byRepo['house-style'].faultRuns.totalRan, 24);
+    assert.equal(res.byRepo['house-style'].faultRuns.totalCaught, 23);
     assert.equal(res.byRepo['house-style'].faultRuns.totalMissed, 1);
-    assert.equal(res.byRepo['house-style'].faultRuns.totalNotRun, 1);
+    assert.equal(res.byRepo['house-style'].faultRuns.totalNotRun, 3);
     assert.equal(res.byRepo['house-style'].faultRuns.commitsWithLowMemoryOrTimeout, 1);
+    assert.equal(res.byRepo['house-style'].faultRuns.commitsWithNotRun, 2);
 
     assert.equal(res.byRepo.Agora.carry.interfaceCarryCommits, 2);
     assert.equal(res.byRepo.Agora.carry.carryFixCommits, 1);

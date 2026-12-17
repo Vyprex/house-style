@@ -84,7 +84,7 @@ The gate ran 08:32 to 13:06: 297 ran, 293 caught, 2 missed, 2 did not run.
 
     git(root, ['init', '-b', 'main']);
     git(root, ['add', '.']);
-    git(root, ['commit', '-m', 'Seed kit and checks\n\nBy name: 5 ran, 5 caught, 0 missed.'], '2026-12-10T10:00:00Z');
+    git(root, ['commit', '-m', 'Seed kit and checks\n\nBy name: 5 ran, 5 caught, 0 missed, 2 did not run (untouched).'], '2026-12-10T10:00:00Z');
 
     writeFileSync(join(root, 'kit', 'web', 'kit.css'), 'body { margin: 0; padding: 0; }\n');
     git(root, ['add', '.']);
@@ -111,11 +111,13 @@ The gate ran 08:32 to 13:06: 297 ran, 293 caught, 2 missed, 2 did not run.
     assert.equal(res.faultsRanRecord.distinctTrees, 1);
 
     assert.equal(res.gitFaultHistory.runsCounted, 2);
+    assert.equal(res.gitFaultHistory.runsNonZero, 2);
     assert.equal(res.gitFaultHistory.totalRan, 302);
     assert.equal(res.gitFaultHistory.totalCaught, 298);
     assert.equal(res.gitFaultHistory.totalMissed, 2);
-    assert.equal(res.gitFaultHistory.totalNotRun, 2);
+    assert.equal(res.gitFaultHistory.totalNotRun, 4);
     assert.equal(res.gitFaultHistory.commitsWithLowMemoryOrTimeout, 1);
+    assert.equal(res.gitFaultHistory.commitsWithNotRun, 2);
     assert.equal(res.gitFaultHistory.gateRuns.length, 1);
     assert.equal(res.gitFaultHistory.gateRuns[0].durationMinutes, 274);
 

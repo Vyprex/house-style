@@ -1,0 +1,429 @@
+{
+  "source": "agy",
+  "device": "newer",
+  "generatedAt": "2026-12-17",
+  "totals": {
+    "conversations": 331,
+    "topLevelSessions": 273,
+    "subagentSessions": 58,
+    "byGroup": {
+      "house": 308,
+      "excluded_project": 0,
+      "non_house": 23,
+      "unknown": 0
+    }
+  },
+  "house": {
+    "sessions": 260,
+    "subagents": {
+      "subagentSessions": 48,
+      "invokeSubagentCalls": 48,
+      "byProject": {
+        "house-style": 9,
+        "Agora": 29,
+        "Manhwara": 10
+      }
+    },
+    "calls": 10689,
+    "tokens": {
+      "input": 74633928,
+      "cacheRead": 1197237198,
+      "output": 12404478,
+      "totalContextTokens": 1271871126
+    },
+    "byProject": {
+      "Agora": {
+        "sessions": 169,
+        "subagents": 29,
+        "calls": 7058,
+        "ownerMessages": 348,
+        "tokens": {
+          "input": 50890902,
+          "cacheRead": 815726988,
+          "output": 8588140
+        },
+        "activeMinutes": 2416.3,
+        "context": {
+          "openingMedian": 14175,
+          "openingP90": 14339,
+          "peakMedian": 170222,
+          "peakMax": 336589,
+          "sessionsPast50k": 167,
+          "sessionsPast150k": 155,
+          "sessionsPast200k": 38,
+          "contextWarnings": 342
+        },
+        "byModel": {
+          "gemini-4-neon-high": 7058
+        },
+        "hookRefusals": 1,
+        "shellFriction": {
+          "runCommandCalls": 3497,
+          "nonZeroExits": 220,
+          "editNotFoundErrors": 34
+        },
+        "subagentInvocations": 29
+      },
+      "Manhwara": {
+        "sessions": 51,
+        "subagents": 10,
+        "calls": 2362,
+        "ownerMessages": 129,
+        "tokens": {
+          "input": 14374968,
+          "cacheRead": 254696332,
+          "output": 2368379
+        },
+        "activeMinutes": 914.6,
+        "context": {
+          "openingMedian": 15816,
+          "openingP90": 15827,
+          "peakMedian": 166910,
+          "peakMax": 315516,
+          "sessionsPast50k": 48,
+          "sessionsPast150k": 38,
+          "sessionsPast200k": 7,
+          "contextWarnings": 86
+        },
+        "byModel": {
+          "gemini-4-neon-high": 2362
+        },
+        "hookRefusals": 1,
+        "shellFriction": {
+          "runCommandCalls": 1320,
+          "nonZeroExits": 132,
+          "editNotFoundErrors": 10
+        },
+        "subagentInvocations": 10
+      },
+      "house-style": {
+        "sessions": 40,
+        "subagents": 9,
+        "calls": 1269,
+        "ownerMessages": 116,
+        "tokens": {
+          "input": 9368058,
+          "cacheRead": 126813878,
+          "output": 1447959
+        },
+        "activeMinutes": 515.5,
+        "context": {
+          "openingMedian": 10538,
+          "openingP90": 11486,
+          "peakMedian": 128976,
+          "peakMax": 267313,
+          "sessionsPast50k": 32,
+          "sessionsPast150k": 17,
+          "sessionsPast200k": 3,
+          "contextWarnings": 53
+        },
+        "byModel": {
+          "gemini-4-neon-high": 1188,
+          "claude-opus-5-5-medium": 37,
+          "gemini-4-neon-medium": 11,
+          "claude-opus-5-5-high": 33
+        },
+        "hookRefusals": 3,
+        "shellFriction": {
+          "runCommandCalls": 739,
+          "nonZeroExits": 114,
+          "editNotFoundErrors": 6
+        },
+        "subagentInvocations": 9
+      }
+    },
+    "byModel": {
+      "gemini-4-neon-high": {
+        "sessions": 257,
+        "subagents": 48,
+        "calls": 10608,
+        "tokens": {
+          "input": 74033452,
+          "cacheRead": 1191780877,
+          "output": 12322211
+        }
+      },
+      "claude-opus-5-5-medium": {
+        "sessions": 2,
+        "subagents": 0,
+        "calls": 37,
+        "tokens": {
+          "input": 263537,
+          "cacheRead": 2393631,
+          "output": 38635
+        }
+      },
+      "gemini-4-neon-medium": {
+        "sessions": 1,
+        "subagents": 0,
+        "calls": 11,
+        "tokens": {
+          "input": 83551,
+          "cacheRead": 608886,
+          "output": 4409
+        }
+      },
+      "claude-opus-5-5-high": {
+        "sessions": 1,
+        "subagents": 0,
+        "calls": 33,
+        "tokens": {
+          "input": 253388,
+          "cacheRead": 2453804,
+          "output": 39223
+        }
+      }
+    },
+    "byMonth": {
+      "2026-12": {
+        "sessions": 243,
+        "subagents": 46,
+        "calls": 10092,
+        "tokens": {
+          "input": 70320085,
+          "cacheRead": 1123789447,
+          "output": 11759243
+        },
+        "ownerMessages": 553
+      },
+      "2026-11": {
+        "sessions": 17,
+        "subagents": 2,
+        "calls": 597,
+        "tokens": {
+          "input": 4313843,
+          "cacheRead": 73447751,
+          "output": 645235
+        },
+        "ownerMessages": 40
+      }
+    },
+    "byWorkKind": {
+      "carry": {
+        "sessions": 18,
+        "calls": 690,
+        "tokens": {
+          "input": 3897842,
+          "cacheRead": 69481355,
+          "output": 689357
+        },
+        "activeMinutes": 188.3
+      },
+      "checks_and_tests": {
+        "sessions": 4,
+        "calls": 25,
+        "tokens": {
+          "input": 157058,
+          "cacheRead": 522387,
+          "output": 10233
+        },
+        "activeMinutes": 8.3
+      },
+      "coding": {
+        "sessions": 228,
+        "calls": 9156,
+        "tokens": {
+          "input": 58006384,
+          "cacheRead": 1010503420,
+          "output": 10529236
+        },
+        "activeMinutes": 3419.1
+      },
+      "exploration_read_only": {
+        "sessions": 8,
+        "calls": 34,
+        "tokens": {
+          "input": 225977,
+          "cacheRead": 697804,
+          "output": 26578
+        },
+        "activeMinutes": 9.8
+      },
+      "other": {
+        "sessions": 2,
+        "calls": 1,
+        "tokens": {
+          "input": 11467,
+          "cacheRead": 0,
+          "output": 1020
+        },
+        "activeMinutes": 0
+      }
+    },
+    "contextAndHandovers": {
+      "openingMedian": 14170,
+      "openingP90": 15818,
+      "peakMedian": 167337,
+      "peakP90": 222626,
+      "peakMax": 336589,
+      "sessionsPast50k": 247,
+      "sessionsPast150k": 210,
+      "sessionsPast200k": 48,
+      "contextWarnings": 481,
+      "clearCommands": 239,
+      "resumeCommands": 27,
+      "rewindCommands": 7
+    },
+    "timeBucketsMinutes": {
+      "model": 561,
+      "tool": 2000.7,
+      "owner": 1284.7,
+      "away": 9504.1
+    },
+    "hookRefusals": {
+      "total": 5,
+      "byRule": {
+        "sedInPlace": 1,
+        "inlineNodeWrite": 3,
+        "inlinePythonWrite": 0,
+        "commitEditmsg": 0,
+        "tailFollow": 1,
+        "other": 0
+      }
+    },
+    "shellFriction": {
+      "runCommandCalls": 5556,
+      "nonZeroExits": 466,
+      "byKind": {
+        "psChain": 0,
+        "cmdNotFound": 29,
+        "syntax": 60,
+        "gitHook": 59,
+        "testFail": 21,
+        "other": 297
+      },
+      "editNotFoundErrors": 50
+    },
+    "ownerMessages": {
+      "total": 593,
+      "quotaMentions": 6,
+      "byKind": {
+        "corrections": 11,
+        "asking_again": 8,
+        "re_explaining": 17,
+        "decisions": 25,
+        "approvals": 292,
+        "waiting": 15,
+        "other": 225
+      },
+      "byProject": {
+        "house-style": {
+          "total": 116,
+          "corrections": 2,
+          "asking_again": 2,
+          "re_explaining": 3,
+          "decisions": 2,
+          "approvals": 29,
+          "waiting": 9,
+          "other": 69
+        },
+        "Agora": {
+          "total": 348,
+          "corrections": 7,
+          "asking_again": 4,
+          "re_explaining": 11,
+          "decisions": 19,
+          "approvals": 194,
+          "waiting": 4,
+          "other": 109
+        },
+        "Manhwara": {
+          "total": 129,
+          "corrections": 2,
+          "asking_again": 2,
+          "re_explaining": 3,
+          "decisions": 4,
+          "approvals": 69,
+          "waiting": 2,
+          "other": 47
+        }
+      },
+      "byMonth": {
+        "2026-12": {
+          "total": 555,
+          "corrections": 11,
+          "asking_again": 7,
+          "re_explaining": 16,
+          "decisions": 24,
+          "approvals": 286,
+          "waiting": 10,
+          "other": 201
+        },
+        "2026-11": {
+          "total": 38,
+          "corrections": 0,
+          "asking_again": 1,
+          "re_explaining": 1,
+          "decisions": 1,
+          "approvals": 6,
+          "waiting": 5,
+          "other": 24
+        }
+      },
+      "byRule": {
+        "short_approval": 290,
+        "unmatched": 225,
+        "waiting_status": 12,
+        "decision": 25,
+        "waiting_quota": 3,
+        "approval_phrase": 2,
+        "re_explaining": 17,
+        "asking_again": 8,
+        "correction": 9,
+        "leading_no": 2
+      }
+    },
+    "quotaEvents": {
+      "usageSlashCommands": 222,
+      "logoutSlashCommands": 9,
+      "ownerQuotaMentions": 6,
+      "transcriptQuotaErrors": 1,
+      "cliLogQuotaLines": 35,
+      "usageAndLogoutByMonth": {
+        "2026-11": 13,
+        "2026-12": 218
+      }
+    }
+  },
+  "nonHouseSummary": {
+    "sessions": 13,
+    "subagents": 10,
+    "calls": 433,
+    "tokens": {
+      "input": 2928254,
+      "cacheRead": 32850970,
+      "output": 637129
+    },
+    "ownerMessagesTotal": 73,
+    "usageSlashCommands": 17,
+    "clearCommands": 4
+  },
+  "historyCrossCheck": {
+    "totalEntries": 1250,
+    "prompts": 674,
+    "slashCommands": 576,
+    "bySlashCommand": {
+      "/model": 7,
+      "/config": 32,
+      "/context": 6,
+      "/usage": 239,
+      "/clear": 243,
+      "/rewind": 9,
+      "/permissions": 2,
+      "/resume": 27,
+      "/logout": 9,
+      "/projects": 1,
+      "/btw": 1
+    },
+    "housePrompts": 597,
+    "nonHousePrompts": 77,
+    "transcriptUserInputsHouse": 593
+  },
+  "cliLog": {
+    "present": true,
+    "lines": 405,
+    "quotaLines": 35,
+    "errorLines": 6,
+    "warningLines": 4
+  }
+}

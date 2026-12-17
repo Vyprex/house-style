@@ -13,7 +13,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { HOUSE_PROJECTS } from './owner-kinds.mjs';
 
 const FAULT_RUN_RE = /\b(\d+)\s+ran\b[^.;\n]{0,80}?\b(\d+)\s+caught\b(?:[^.;\n]{0,60}?\b(\d+)\s+missed\b)?(?:[^.;\n]{0,60}?\b(\d+)\s+(?:did\s+not\s+run|not\s+run|not\s+planted)\b)?/gi;
-const LOW_MEM_RE = /\b(?:low\s+memory|out\s+of\s+time|timed?\s+out|did\s+not\s+run|not\s+run|killed\s+by\s+the\s+\d+\s*s\s+limit|gb\s+free)\b/i;
+export const LOW_MEM_RE = /\b(?:low\s+memory|out\s+of\s+time|timed?\s+out|killed\s+by\b|gb\s+free)\b/i;
+export const NOT_RUN_RE = /\b(?:did\s+not\s+run|not\s+run)\b/i;
 
 const INTERFACE_CARRY_MSG_RE = /\b(?:carry(?:\s+the)?\s+house\s+interface|carry[- ]?H\d+|H\d+\s+carry|copy-kit|house\s+kit\s+to\s+H\d+|up\s+to\s+H\d+)\b/i;
 const SHARED_SYNC_MSG_RE = /\b(?:check-shared|shared\s+(?:hooks?|templates?|files?|text)|sync\s+(?:shared|hooks|templates)|carry\s+(?:shared|hooks|templates))\b/i;
@@ -21,7 +22,7 @@ const HEALTH_MSG_RE = /\b(?:health\s+(?:pass|audit|check|review)|HEALTH\.md)\b/i
 const AUDIT_TRIM_MSG_RE = /\b(?:audit|re-?audit|trim|review|prune|clean\s*up)\b/i;
 const FIX_MSG_RE = /\b(?:fix(?:es|ed|ing)?|mend(?:s|ed|ing)?|bug|broken|regression|revert(?:s|ed)?|undo|repair(?:s|ed)?|hotfix|patch(?:ed)?)\b/i;
 const REVERT_SUBJECT_RE = /^(?:Revert\s+"|revert\b)/i;
-const DELIVERY_MSG_RE = /\b(?:round\s+\d+|close[ds]?\s+round|deliver(?:ed|y)?|carry|tag(?:ged)?\s+H\d+|ship(?:ped)?|part\s+\d+|implement(?:ed)?|add(?:ed)?|build|built)\b/i;
+const DELIVERY_CLOSE_RE = /\b(?:close[ds]?\s+(?:the\s+|a\s+)?(?:round|screen|part|stage|carry|H\d+)\b|round\s+[A-Z0-9]+\b[^.\n]{0,30}\b(?:closed|done|complete[d]?|confirmed|merged)|record\s+closed\b[^.\n]{0,60}\bround\b|(?:with|for)\s+round\s+[A-Z0-9]+\s+closed\b|carried\s+to\s+house\s+interface\s+H\d+\b|carry\s+closed\b|H\d+\s+carry\b[^.\n]{0,30}\b(?:closed|done|complete[d]?)|H\d+:\s*tagged\b|tag(?:ged)?\s+H\d+\b|installed\s+for\s+the\s+owner'?s?\s+check\b|merged\s+and\s+installed\b|build\s+is\s+finished\b|confirmed\s+on\s+(?:the\s+)?(?:phone|desktop|target)\b|completion\s+in\s+STATUS\b)/i;
 
 const CLUSTER_GAP_MS = 2 * 60 * 60_000;
 const MAX_STEP_CREDIT_MS = 45 * 60_000;
@@ -59,19 +60,20 @@ function readCommits(dir) {
   const raw = runGit(dir, [
     'log',
     '--reverse',
-    `--format=${sep}%h${fld}%at${fld}%s${fld}%b${fld}`,
+    `--format=${sep}%h${fld}%at${fld}%D${fld}%s${fld}%b${fld}`,
     '--name-only',
   ]);
   const commits = [];
   for (const chunk of raw.split(sep)) {
     if (!chunk.trim()) continue;
     const parts = chunk.split(fld);
-    if (parts.length < 5) continue;
+    if (parts.length < 6) continue;
     const hash = parts[0].trim();
     const tsSec = Number(parts[1].trim());
-    const subject = parts[2].trim();
-    const body = parts[3].trim();
-    const files = parts[4]
+    const refs = parts[2].trim();
+    const subject = parts[3].trim();
+    const body = parts[4].trim();
+    const files = parts[5]
       .split(/\r?\n/)
       .map((f) => f.trim())
       .filter(Boolean);
@@ -80,6 +82,7 @@ function readCommits(dir) {
     commits.push({
       hash,
       tsMs,
+      refs,
       date: iso.slice(0, 10),
       month: iso.slice(0, 7) || 'unknown',
       subject,
@@ -136,16 +139,19 @@ function analyzeRepo(name, dir) {
   const faultRuns = {
     commitsWithFaultNumbers: 0,
     runsCounted: 0,
+    runsNonZero: 0,
     totalRan: 0,
     totalCaught: 0,
     totalMissed: 0,
     totalNotRun: 0,
     commitsWithMisses: 0,
     commitsWithLowMemoryOrTimeout: 0,
+    commitsWithNotRun: 0,
     byMonth: {},
   };
 
   let lastDeliveryIdx = -1;
+  let deliveryCommits = 0;
 
   for (let i = 0; i < commits.length; i++) {
     const c = commits[i];
@@ -183,8 +189,9 @@ function analyzeRepo(name, dir) {
     if (isRevert) revertCommits++;
     if (isCarryAny && isFix) carryFixCommits++;
 
-    // Detect fix commits arriving shortly (1..3 commits, <= 72h) after a non-fix delivery/feature/carry commit.
-    const isDeliveryLike = !isFix && (isCarryAny || touchesStatus || DELIVERY_MSG_RE.test(c.subject));
+    // Detect fix commits arriving shortly (1..3 commits, <= 72h) after a closed milestone/tag/carry/delivery commit.
+    const hasTag = /\btag:\s*\S+/.test(c.refs);
+    const isDeliveryLike = !isFix && (hasTag || DELIVERY_CLOSE_RE.test(c.subject));
     if (isFix && lastDeliveryIdx >= 0) {
       const prevDel = commits[lastDeliveryIdx];
       if (i - lastDeliveryIdx <= 3 && c.tsMs - prevDel.tsMs <= POST_DELIVERY_WINDOW_MS) {
@@ -195,19 +202,25 @@ function analyzeRepo(name, dir) {
         }
       }
     }
-    if (isDeliveryLike) lastDeliveryIdx = i;
+    if (isDeliveryLike) {
+      lastDeliveryIdx = i;
+      deliveryCommits++;
+    }
 
     const runs = parseFaultRunsInText(fullMsg);
     if (runs.length) {
       faultRuns.commitsWithFaultNumbers++;
       let hasMiss = false;
+      let hasNotRun = false;
       for (const r of runs) {
         faultRuns.runsCounted++;
+        if (r.ran > 0) faultRuns.runsNonZero++;
         faultRuns.totalRan += r.ran;
         faultRuns.totalCaught += r.caught;
         faultRuns.totalMissed += r.missed;
         faultRuns.totalNotRun += r.notRun;
         if (r.missed > 0) hasMiss = true;
+        if (r.notRun > 0) hasNotRun = true;
         if (!faultRuns.byMonth[c.month]) {
           faultRuns.byMonth[c.month] = { runs: 0, ran: 0, caught: 0, missed: 0, notRun: 0 };
         }
@@ -219,6 +232,7 @@ function analyzeRepo(name, dir) {
       }
       if (hasMiss) faultRuns.commitsWithMisses++;
       if (LOW_MEM_RE.test(fullMsg)) faultRuns.commitsWithLowMemoryOrTimeout++;
+      if (hasNotRun || NOT_RUN_RE.test(fullMsg)) faultRuns.commitsWithNotRun++;
     }
   }
 
@@ -256,6 +270,7 @@ function analyzeRepo(name, dir) {
       revertCommits,
     },
     fixesAfterDelivery: {
+      deliveryCommits,
       count: fixAfterDeliveryCount,
       byMonth: fixAfterDeliveryByMonth,
       samplePointers: fixAfterDeliveryPointers,
@@ -376,6 +391,7 @@ export function analyzeGitHistories({ houseDir, projectsDir, repos } = {}) {
     fixCommits: 0,
     fixesAfterDelivery: 0,
     faultRunsCounted: 0,
+    faultRunsNonZero: 0,
     faultsTotalRan: 0,
     faultsTotalCaught: 0,
     faultsTotalMissed: 0,
@@ -396,11 +412,15 @@ export function analyzeGitHistories({ houseDir, projectsDir, repos } = {}) {
       totals.healthCommits += info.healthAndFix.healthCommits;
       totals.fixCommits += info.healthAndFix.fixCommits;
       totals.fixesAfterDelivery += info.fixesAfterDelivery.count;
-      totals.faultRunsCounted += info.faultRuns.runsCounted;
-      totals.faultsTotalRan += info.faultRuns.totalRan;
-      totals.faultsTotalCaught += info.faultRuns.totalCaught;
-      totals.faultsTotalMissed += info.faultRuns.totalMissed;
-      totals.faultsTotalNotRun += info.faultRuns.totalNotRun;
+      // Count fault totals from house-style alone so echoed hook-run lines in project carry commits are not double-counted.
+      if (r.isHouseStyle) {
+        totals.faultRunsCounted += info.faultRuns.runsCounted;
+        totals.faultRunsNonZero += info.faultRuns.runsNonZero;
+        totals.faultsTotalRan += info.faultRuns.totalRan;
+        totals.faultsTotalCaught += info.faultRuns.totalCaught;
+        totals.faultsTotalMissed += info.faultRuns.totalMissed;
+        totals.faultsTotalNotRun += info.faultRuns.totalNotRun;
+      }
     }
     if (r.isHouseStyle) {
       houseStyleAtTags = measureHouseStyleAtTags(r.dir);

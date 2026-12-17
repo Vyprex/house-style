@@ -1,0 +1,767 @@
+{
+  "source": "git-histories",
+  "generatedAt": "2026-12-17",
+  "totals": {
+    "reposAnalyzed": 8,
+    "commits": 3638,
+    "carryCommits": 344,
+    "carryEstimatedActiveHours": 107.1,
+    "statusOnlyCommits": 1309,
+    "healthCommits": 12,
+    "fixCommits": 187,
+    "fixesAfterDelivery": 9,
+    "faultRunsCounted": 456,
+    "faultRunsNonZero": 354,
+    "faultsTotalRan": 17997,
+    "faultsTotalCaught": 17802,
+    "faultsTotalMissed": 125,
+    "faultsTotalNotRun": 34
+  },
+  "byRepo": {
+    "house-style": {
+      "totalCommits": 1167,
+      "firstDate": "2026-10-16",
+      "lastDate": "2026-12-17",
+      "byMonth": {
+        "2026-10": 13,
+        "2026-11": 855,
+        "2026-12": 299
+      },
+      "carry": {
+        "totalCarryCommits": 113,
+        "interfaceCarryCommits": 37,
+        "sharedSyncCommits": 76,
+        "carryFixCommits": 26,
+        "estimatedSessions": 41,
+        "estimatedActiveHours": 36.4,
+        "interfaceCarryEstimatedHours": 11.7,
+        "sharedSyncEstimatedHours": 24.2
+      },
+      "statusChurn": {
+        "statusTouchedCommits": 962,
+        "statusOnlyCommits": 448,
+        "statusTouchedPct": 82.4,
+        "statusOnlyPct": 38.4
+      },
+      "healthAndFix": {
+        "healthCommits": 7,
+        "auditOrTrimCommits": 119,
+        "fixCommits": 76,
+        "fixSharePct": 6.5,
+        "revertCommits": 0
+      },
+      "fixesAfterDelivery": {
+        "deliveryCommits": 11,
+        "count": 3,
+        "byMonth": {
+          "2026-11": 1,
+          "2026-12": 2
+        },
+        "samplePointers": [
+          "house-style@3469cad",
+          "house-style@80204cc",
+          "house-style@b2b794e"
+        ]
+      },
+      "faultRuns": {
+        "commitsWithFaultNumbers": 333,
+        "runsCounted": 456,
+        "runsNonZero": 354,
+        "totalRan": 17997,
+        "totalCaught": 17802,
+        "totalMissed": 125,
+        "totalNotRun": 34,
+        "commitsWithMisses": 57,
+        "commitsWithLowMemoryOrTimeout": 41,
+        "commitsWithNotRun": 42,
+        "byMonth": {
+          "2026-11": {
+            "runs": 259,
+            "ran": 14607,
+            "caught": 14486,
+            "missed": 73,
+            "notRun": 21
+          },
+          "2026-12": {
+            "runs": 197,
+            "ran": 3390,
+            "caught": 3316,
+            "missed": 52,
+            "notRun": 13
+          }
+        }
+      }
+    },
+    "Agora": {
+      "totalCommits": 221,
+      "firstDate": "2026-12-02",
+      "lastDate": "2026-12-17",
+      "byMonth": {
+        "2026-12": 221
+      },
+      "carry": {
+        "totalCarryCommits": 20,
+        "interfaceCarryCommits": 18,
+        "sharedSyncCommits": 2,
+        "carryFixCommits": 6,
+        "estimatedSessions": 6,
+        "estimatedActiveHours": 6.1,
+        "interfaceCarryEstimatedHours": 5.6,
+        "sharedSyncEstimatedHours": 0.5
+      },
+      "statusChurn": {
+        "statusTouchedCommits": 215,
+        "statusOnlyCommits": 98,
+        "statusTouchedPct": 97.3,
+        "statusOnlyPct": 44.3
+      },
+      "healthAndFix": {
+        "healthCommits": 1,
+        "auditOrTrimCommits": 83,
+        "fixCommits": 18,
+        "fixSharePct": 8.1,
+        "revertCommits": 0
+      },
+      "fixesAfterDelivery": {
+        "deliveryCommits": 5,
+        "count": 0,
+        "byMonth": {},
+        "samplePointers": []
+      },
+      "faultRuns": {
+        "commitsWithFaultNumbers": 2,
+        "runsCounted": 3,
+        "runsNonZero": 3,
+        "totalRan": 49,
+        "totalCaught": 49,
+        "totalMissed": 0,
+        "totalNotRun": 0,
+        "commitsWithMisses": 0,
+        "commitsWithLowMemoryOrTimeout": 0,
+        "commitsWithNotRun": 0,
+        "byMonth": {
+          "2026-12": {
+            "runs": 3,
+            "ran": 49,
+            "caught": 49,
+            "missed": 0,
+            "notRun": 0
+          }
+        }
+      }
+    },
+    "Manhwara": {
+      "totalCommits": 1464,
+      "firstDate": "2026-11-02",
+      "lastDate": "2026-12-17",
+      "byMonth": {
+        "2026-11": 980,
+        "2026-12": 484
+      },
+      "carry": {
+        "totalCarryCommits": 114,
+        "interfaceCarryCommits": 95,
+        "sharedSyncCommits": 19,
+        "carryFixCommits": 34,
+        "estimatedSessions": 28,
+        "estimatedActiveHours": 35.3,
+        "interfaceCarryEstimatedHours": 28.7,
+        "sharedSyncEstimatedHours": 5.3
+      },
+      "statusChurn": {
+        "statusTouchedCommits": 1322,
+        "statusOnlyCommits": 554,
+        "statusTouchedPct": 90.3,
+        "statusOnlyPct": 37.8
+      },
+      "healthAndFix": {
+        "healthCommits": 3,
+        "auditOrTrimCommits": 38,
+        "fixCommits": 60,
+        "fixSharePct": 4.1,
+        "revertCommits": 3
+      },
+      "fixesAfterDelivery": {
+        "deliveryCommits": 72,
+        "count": 3,
+        "byMonth": {
+          "2026-11": 1,
+          "2026-12": 2
+        },
+        "samplePointers": [
+          "Manhwara@c7f6cce",
+          "Manhwara@6034047",
+          "Manhwara@f5dc382"
+        ]
+      },
+      "faultRuns": {
+        "commitsWithFaultNumbers": 3,
+        "runsCounted": 3,
+        "runsNonZero": 3,
+        "totalRan": 47,
+        "totalCaught": 47,
+        "totalMissed": 0,
+        "totalNotRun": 0,
+        "commitsWithMisses": 0,
+        "commitsWithLowMemoryOrTimeout": 0,
+        "commitsWithNotRun": 0,
+        "byMonth": {
+          "2026-11": {
+            "runs": 2,
+            "ran": 19,
+            "caught": 19,
+            "missed": 0,
+            "notRun": 0
+          },
+          "2026-12": {
+            "runs": 1,
+            "ran": 28,
+            "caught": 28,
+            "missed": 0,
+            "notRun": 0
+          }
+        }
+      }
+    },
+    "Novara": {
+      "totalCommits": 40,
+      "firstDate": "2026-08-25",
+      "lastDate": "2026-12-13",
+      "byMonth": {
+        "2026-08": 7,
+        "2026-09": 3,
+        "2026-10": 5,
+        "2026-11": 15,
+        "2026-12": 10
+      },
+      "carry": {
+        "totalCarryCommits": 20,
+        "interfaceCarryCommits": 2,
+        "sharedSyncCommits": 18,
+        "carryFixCommits": 4,
+        "estimatedSessions": 16,
+        "estimatedActiveHours": 6.5,
+        "interfaceCarryEstimatedHours": 0.5,
+        "sharedSyncEstimatedHours": 5.5
+      },
+      "statusChurn": {
+        "statusTouchedCommits": 5,
+        "statusOnlyCommits": 1,
+        "statusTouchedPct": 12.5,
+        "statusOnlyPct": 2.5
+      },
+      "healthAndFix": {
+        "healthCommits": 0,
+        "auditOrTrimCommits": 4,
+        "fixCommits": 4,
+        "fixSharePct": 10,
+        "revertCommits": 0
+      },
+      "fixesAfterDelivery": {
+        "deliveryCommits": 0,
+        "count": 0,
+        "byMonth": {},
+        "samplePointers": []
+      },
+      "faultRuns": {
+        "commitsWithFaultNumbers": 4,
+        "runsCounted": 5,
+        "runsNonZero": 5,
+        "totalRan": 68,
+        "totalCaught": 68,
+        "totalMissed": 0,
+        "totalNotRun": 0,
+        "commitsWithMisses": 0,
+        "commitsWithLowMemoryOrTimeout": 0,
+        "commitsWithNotRun": 0,
+        "byMonth": {
+          "2026-11": {
+            "runs": 2,
+            "ran": 19,
+            "caught": 19,
+            "missed": 0,
+            "notRun": 0
+          },
+          "2026-12": {
+            "runs": 3,
+            "ran": 49,
+            "caught": 49,
+            "missed": 0,
+            "notRun": 0
+          }
+        }
+      }
+    },
+    "Prospera": {
+      "totalCommits": 216,
+      "firstDate": "2026-10-16",
+      "lastDate": "2026-12-13",
+      "byMonth": {
+        "2026-10": 112,
+        "2026-11": 96,
+        "2026-12": 8
+      },
+      "carry": {
+        "totalCarryCommits": 19,
+        "interfaceCarryCommits": 2,
+        "sharedSyncCommits": 17,
+        "carryFixCommits": 4,
+        "estimatedSessions": 16,
+        "estimatedActiveHours": 5.7,
+        "interfaceCarryEstimatedHours": 0.5,
+        "sharedSyncEstimatedHours": 4.7
+      },
+      "statusChurn": {
+        "statusTouchedCommits": 181,
+        "statusOnlyCommits": 99,
+        "statusTouchedPct": 83.8,
+        "statusOnlyPct": 45.8
+      },
+      "healthAndFix": {
+        "healthCommits": 0,
+        "auditOrTrimCommits": 4,
+        "fixCommits": 4,
+        "fixSharePct": 1.9,
+        "revertCommits": 0
+      },
+      "fixesAfterDelivery": {
+        "deliveryCommits": 36,
+        "count": 2,
+        "byMonth": {
+          "2026-10": 2
+        },
+        "samplePointers": [
+          "Prospera@ae57d26",
+          "Prospera@fd527df"
+        ]
+      },
+      "faultRuns": {
+        "commitsWithFaultNumbers": 4,
+        "runsCounted": 5,
+        "runsNonZero": 5,
+        "totalRan": 68,
+        "totalCaught": 68,
+        "totalMissed": 0,
+        "totalNotRun": 0,
+        "commitsWithMisses": 0,
+        "commitsWithLowMemoryOrTimeout": 0,
+        "commitsWithNotRun": 0,
+        "byMonth": {
+          "2026-11": {
+            "runs": 2,
+            "ran": 19,
+            "caught": 19,
+            "missed": 0,
+            "notRun": 0
+          },
+          "2026-12": {
+            "runs": 3,
+            "ran": 49,
+            "caught": 49,
+            "missed": 0,
+            "notRun": 0
+          }
+        }
+      }
+    },
+    "Sonora": {
+      "totalCommits": 158,
+      "firstDate": "2026-08-21",
+      "lastDate": "2026-12-13",
+      "byMonth": {
+        "2026-08": 5,
+        "2026-09": 114,
+        "2026-10": 16,
+        "2026-11": 15,
+        "2026-12": 8
+      },
+      "carry": {
+        "totalCarryCommits": 19,
+        "interfaceCarryCommits": 2,
+        "sharedSyncCommits": 17,
+        "carryFixCommits": 4,
+        "estimatedSessions": 16,
+        "estimatedActiveHours": 5.7,
+        "interfaceCarryEstimatedHours": 0.5,
+        "sharedSyncEstimatedHours": 4.7
+      },
+      "statusChurn": {
+        "statusTouchedCommits": 71,
+        "statusOnlyCommits": 16,
+        "statusTouchedPct": 44.9,
+        "statusOnlyPct": 10.1
+      },
+      "healthAndFix": {
+        "healthCommits": 1,
+        "auditOrTrimCommits": 6,
+        "fixCommits": 4,
+        "fixSharePct": 2.5,
+        "revertCommits": 0
+      },
+      "fixesAfterDelivery": {
+        "deliveryCommits": 6,
+        "count": 0,
+        "byMonth": {},
+        "samplePointers": []
+      },
+      "faultRuns": {
+        "commitsWithFaultNumbers": 4,
+        "runsCounted": 5,
+        "runsNonZero": 5,
+        "totalRan": 68,
+        "totalCaught": 68,
+        "totalMissed": 0,
+        "totalNotRun": 0,
+        "commitsWithMisses": 0,
+        "commitsWithLowMemoryOrTimeout": 0,
+        "commitsWithNotRun": 0,
+        "byMonth": {
+          "2026-11": {
+            "runs": 2,
+            "ran": 19,
+            "caught": 19,
+            "missed": 0,
+            "notRun": 0
+          },
+          "2026-12": {
+            "runs": 3,
+            "ran": 49,
+            "caught": 49,
+            "missed": 0,
+            "notRun": 0
+          }
+        }
+      }
+    },
+    "Ventura": {
+      "totalCommits": 254,
+      "firstDate": "2026-09-25",
+      "lastDate": "2026-12-13",
+      "byMonth": {
+        "2026-09": 74,
+        "2026-10": 158,
+        "2026-11": 14,
+        "2026-12": 8
+      },
+      "carry": {
+        "totalCarryCommits": 19,
+        "interfaceCarryCommits": 2,
+        "sharedSyncCommits": 17,
+        "carryFixCommits": 4,
+        "estimatedSessions": 16,
+        "estimatedActiveHours": 5.7,
+        "interfaceCarryEstimatedHours": 0.5,
+        "sharedSyncEstimatedHours": 4.7
+      },
+      "statusChurn": {
+        "statusTouchedCommits": 214,
+        "statusOnlyCommits": 63,
+        "statusTouchedPct": 84.3,
+        "statusOnlyPct": 24.8
+      },
+      "healthAndFix": {
+        "healthCommits": 0,
+        "auditOrTrimCommits": 8,
+        "fixCommits": 16,
+        "fixSharePct": 6.3,
+        "revertCommits": 0
+      },
+      "fixesAfterDelivery": {
+        "deliveryCommits": 46,
+        "count": 1,
+        "byMonth": {
+          "2026-10": 1
+        },
+        "samplePointers": [
+          "Ventura@4b41d56"
+        ]
+      },
+      "faultRuns": {
+        "commitsWithFaultNumbers": 4,
+        "runsCounted": 5,
+        "runsNonZero": 5,
+        "totalRan": 68,
+        "totalCaught": 68,
+        "totalMissed": 0,
+        "totalNotRun": 0,
+        "commitsWithMisses": 0,
+        "commitsWithLowMemoryOrTimeout": 0,
+        "commitsWithNotRun": 0,
+        "byMonth": {
+          "2026-11": {
+            "runs": 2,
+            "ran": 19,
+            "caught": 19,
+            "missed": 0,
+            "notRun": 0
+          },
+          "2026-12": {
+            "runs": 3,
+            "ran": 49,
+            "caught": 49,
+            "missed": 0,
+            "notRun": 0
+          }
+        }
+      }
+    },
+    "Vocara": {
+      "totalCommits": 118,
+      "firstDate": "2026-10-26",
+      "lastDate": "2026-12-13",
+      "byMonth": {
+        "2026-10": 58,
+        "2026-11": 50,
+        "2026-12": 10
+      },
+      "carry": {
+        "totalCarryCommits": 20,
+        "interfaceCarryCommits": 2,
+        "sharedSyncCommits": 18,
+        "carryFixCommits": 4,
+        "estimatedSessions": 15,
+        "estimatedActiveHours": 5.7,
+        "interfaceCarryEstimatedHours": 0.5,
+        "sharedSyncEstimatedHours": 4.7
+      },
+      "statusChurn": {
+        "statusTouchedCommits": 91,
+        "statusOnlyCommits": 30,
+        "statusTouchedPct": 77.1,
+        "statusOnlyPct": 25.4
+      },
+      "healthAndFix": {
+        "healthCommits": 0,
+        "auditOrTrimCommits": 3,
+        "fixCommits": 5,
+        "fixSharePct": 4.2,
+        "revertCommits": 0
+      },
+      "fixesAfterDelivery": {
+        "deliveryCommits": 5,
+        "count": 0,
+        "byMonth": {},
+        "samplePointers": []
+      },
+      "faultRuns": {
+        "commitsWithFaultNumbers": 4,
+        "runsCounted": 5,
+        "runsNonZero": 5,
+        "totalRan": 68,
+        "totalCaught": 68,
+        "totalMissed": 0,
+        "totalNotRun": 0,
+        "commitsWithMisses": 0,
+        "commitsWithLowMemoryOrTimeout": 0,
+        "commitsWithNotRun": 0,
+        "byMonth": {
+          "2026-11": {
+            "runs": 2,
+            "ran": 19,
+            "caught": 19,
+            "missed": 0,
+            "notRun": 0
+          },
+          "2026-12": {
+            "runs": 3,
+            "ran": 49,
+            "caught": 49,
+            "missed": 0,
+            "notRun": 0
+          }
+        }
+      }
+    }
+  },
+  "houseStyleAtTags": [
+    {
+      "ref": "H2",
+      "date": "2026-11-12",
+      "rootDocsBytes": 146979,
+      "rootDocsFiles": 9,
+      "templatesBytes": 82544,
+      "templatesFiles": 13,
+      "interfaceDocsBytes": 38734,
+      "interfaceDocsFiles": 1,
+      "totalHouseDocsBytes": 268257,
+      "templatesAgentsBytes": 19588,
+      "interfaceMdBytes": 38734,
+      "statusMdBytes": 25766,
+      "kitWebBytes": 311512,
+      "kitWebFiles": 20,
+      "kitWebTestBytes": 504900,
+      "kitWebTestFiles": 17,
+      "testsBytes": 53633,
+      "toolsBytes": 31655,
+      "reviewsBytes": 6423156
+    },
+    {
+      "ref": "H3",
+      "date": "2026-11-15",
+      "rootDocsBytes": 159221,
+      "rootDocsFiles": 9,
+      "templatesBytes": 84333,
+      "templatesFiles": 13,
+      "interfaceDocsBytes": 43788,
+      "interfaceDocsFiles": 1,
+      "totalHouseDocsBytes": 287342,
+      "templatesAgentsBytes": 19588,
+      "interfaceMdBytes": 43788,
+      "statusMdBytes": 28507,
+      "kitWebBytes": 349487,
+      "kitWebFiles": 20,
+      "kitWebTestBytes": 622731,
+      "kitWebTestFiles": 17,
+      "testsBytes": 55465,
+      "toolsBytes": 31804,
+      "reviewsBytes": 6449262
+    },
+    {
+      "ref": "H4",
+      "date": "2026-11-18",
+      "rootDocsBytes": 163032,
+      "rootDocsFiles": 9,
+      "templatesBytes": 84683,
+      "templatesFiles": 13,
+      "interfaceDocsBytes": 47299,
+      "interfaceDocsFiles": 1,
+      "totalHouseDocsBytes": 295014,
+      "templatesAgentsBytes": 19588,
+      "interfaceMdBytes": 47299,
+      "statusMdBytes": 28992,
+      "kitWebBytes": 404335,
+      "kitWebFiles": 20,
+      "kitWebTestBytes": 785202,
+      "kitWebTestFiles": 17,
+      "testsBytes": 56278,
+      "toolsBytes": 38356,
+      "reviewsBytes": 6488388
+    },
+    {
+      "ref": "H5",
+      "date": "2026-11-24",
+      "rootDocsBytes": 198241,
+      "rootDocsFiles": 9,
+      "templatesBytes": 84702,
+      "templatesFiles": 13,
+      "interfaceDocsBytes": 80396,
+      "interfaceDocsFiles": 1,
+      "totalHouseDocsBytes": 363339,
+      "templatesAgentsBytes": 19607,
+      "interfaceMdBytes": 80396,
+      "statusMdBytes": 30490,
+      "kitWebBytes": 547538,
+      "kitWebFiles": 23,
+      "kitWebTestBytes": 1138533,
+      "kitWebTestFiles": 23,
+      "testsBytes": 80203,
+      "toolsBytes": 38145,
+      "reviewsBytes": 6828696
+    },
+    {
+      "ref": "H6",
+      "date": "2026-11-24",
+      "rootDocsBytes": 200099,
+      "rootDocsFiles": 9,
+      "templatesBytes": 84702,
+      "templatesFiles": 13,
+      "interfaceDocsBytes": 83312,
+      "interfaceDocsFiles": 1,
+      "totalHouseDocsBytes": 368113,
+      "templatesAgentsBytes": 19607,
+      "interfaceMdBytes": 83312,
+      "statusMdBytes": 30724,
+      "kitWebBytes": 557420,
+      "kitWebFiles": 23,
+      "kitWebTestBytes": 1159603,
+      "kitWebTestFiles": 23,
+      "testsBytes": 80203,
+      "toolsBytes": 38145,
+      "reviewsBytes": 6867824
+    },
+    {
+      "ref": "H7",
+      "date": "2026-12-02",
+      "rootDocsBytes": 143503,
+      "rootDocsFiles": 11,
+      "templatesBytes": 107609,
+      "templatesFiles": 16,
+      "interfaceDocsBytes": 93735,
+      "interfaceDocsFiles": 1,
+      "totalHouseDocsBytes": 344847,
+      "templatesAgentsBytes": 18806,
+      "interfaceMdBytes": 93735,
+      "statusMdBytes": 31867,
+      "kitWebBytes": 592361,
+      "kitWebFiles": 25,
+      "kitWebTestBytes": 1411518,
+      "kitWebTestFiles": 23,
+      "testsBytes": 158154,
+      "toolsBytes": 76519,
+      "reviewsBytes": 7117829
+    },
+    {
+      "ref": "H8",
+      "date": "2026-12-13",
+      "rootDocsBytes": 167529,
+      "rootDocsFiles": 11,
+      "templatesBytes": 111985,
+      "templatesFiles": 16,
+      "interfaceDocsBytes": 111032,
+      "interfaceDocsFiles": 1,
+      "totalHouseDocsBytes": 390546,
+      "templatesAgentsBytes": 19063,
+      "interfaceMdBytes": 111032,
+      "statusMdBytes": 42417,
+      "kitWebBytes": 679123,
+      "kitWebFiles": 27,
+      "kitWebTestBytes": 1650148,
+      "kitWebTestFiles": 26,
+      "testsBytes": 178466,
+      "toolsBytes": 111793,
+      "reviewsBytes": 7193032
+    },
+    {
+      "ref": "H9",
+      "date": "2026-12-16",
+      "rootDocsBytes": 174092,
+      "rootDocsFiles": 12,
+      "templatesBytes": 115717,
+      "templatesFiles": 16,
+      "interfaceDocsBytes": 125966,
+      "interfaceDocsFiles": 1,
+      "totalHouseDocsBytes": 415775,
+      "templatesAgentsBytes": 19273,
+      "interfaceMdBytes": 125966,
+      "statusMdBytes": 44784,
+      "kitWebBytes": 731497,
+      "kitWebFiles": 28,
+      "kitWebTestBytes": 1814023,
+      "kitWebTestFiles": 27,
+      "testsBytes": 186434,
+      "toolsBytes": 114142,
+      "reviewsBytes": 7353748
+    },
+    {
+      "ref": "HEAD",
+      "date": "2026-12-17",
+      "rootDocsBytes": 177140,
+      "rootDocsFiles": 13,
+      "templatesBytes": 117140,
+      "templatesFiles": 16,
+      "interfaceDocsBytes": 125966,
+      "interfaceDocsFiles": 1,
+      "totalHouseDocsBytes": 420246,
+      "templatesAgentsBytes": 19273,
+      "interfaceMdBytes": 125966,
+      "statusMdBytes": 43402,
+      "kitWebBytes": 731497,
+      "kitWebFiles": 28,
+      "kitWebTestBytes": 1829882,
+      "kitWebTestFiles": 28,
+      "testsBytes": 206728,
+      "toolsBytes": 134253,
+      "reviewsBytes": 7668805
+    }
+  ]
+}
