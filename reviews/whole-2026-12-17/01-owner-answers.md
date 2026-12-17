@@ -38,6 +38,18 @@ Opus 5.5's reply was yes, with three things made explicit for `01-scope.md`:
   patching it. Each Stage 3a whole view must ask, for each structure, "would we build it this way
   from nothing?"
 
+And a second follow-up, verbatim:
+
+> it also includes efficient self-improvement and maintenance, that's actually done well, not like
+> it is rn, right?
+
+Opus 5.5's reply was yes. **The self-improvement and maintenance loop is a scope item of its own
+and is redesigned, not just run:** how lessons are caught, sorted and turned into change
+(`LESSONS.md`, `COLLECT.md`), how quality is kept (`HEALTH.md`), how shared parts reach the
+projects (carries), and how house-style keeps itself small. It is judged by numbers, for example
+how long a lesson waits, how many lessons led to a lasting change and how many recurred, and the
+cost of upkeep per project. `COLLECT.md` runs in stage 7 in whatever form the plan gives it.
+
 ## What follows from them (Opus 5.5's reading; Neon's Pass 2 may disagree)
 
 - **Scope (1):** the seven house projects (Agora, Manhwara, Novara, Prospera, Sonora, Ventura,
