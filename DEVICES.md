@@ -24,6 +24,10 @@ write its name, one word, alone on the file's first line. A third device takes a
 - **`agy`'s log watched**, once the compiled line is in: after `agy`'s next sessions here, look in
   `~/.gemini/antigravity-cli/cli.log` for `statusline: command failed` later than
   `statusline.exe`'s time. None: this task goes. Any: into `STATUS.md` § Now, with its time.
+- **Codex** (set up on the newer 12-17, `reviews/whole-2026-12-17/02-codex-setup.md`): the
+  owner installs and signs in (README, *A new device*, Codex's steps 1 and 3); the block of step
+  2 goes into `~/.codex/config.toml` with the owner's yes, by hand. `node tools/check-device.mjs`
+  then says ok for Codex, signed in and its three keys; then this task goes.
 
 ## newer
 

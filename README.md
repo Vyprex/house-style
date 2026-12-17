@@ -154,7 +154,7 @@ that is in the project's `DEVELOPMENT.md` (versions, what it runs); together, as
 
 **Signed in on each device,** each sign-in made again there and never copied: `gh` (`gh auth
 login`; git's own sign-in to GitHub goes through it), Claude Code (`~/.claude/.credentials.json`
-stays where it is made), `agy`, the Claude in Chrome extension, Manhwara's app (its Asura and
+stays where it is made), `agy`, Codex (`~/.codex/auth.json` likewise), the Claude in Chrome extension, Manhwara's app (its Asura and
 AniList logins, made in the app; the test accounts' as its `DEVELOPMENT.md` says) and the phone,
 paired for wireless adb (the Android projects). What the claude.ai account turns on, its
 connectors, skills and plugins, comes with Claude Code's sign-in and not with the device: a
@@ -252,12 +252,35 @@ the same:
    (`agy` runs `statusLine.command` through `cmd /c` on Windows, which expands `%USERPROFILE%`
    rather than `~` in an argument.)
 
+**Codex's user settings** (the whole review's third model, 2026-12-17; what was found in
+`reviews/whole-2026-12-17/02-codex-setup.md`):
+
+1. Install it with OpenAI's standalone installer (it puts
+   `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin` on the user `PATH` and updates itself) and sign in
+   with ChatGPT (`codex login`; `~/.codex/auth.json` is never copied).
+2. Merge this into `~/.codex/config.toml`, and change it here when it changes there:
+
+   ```toml
+   model = "gpt-6.3-astra"
+   model_reasoning_effort = "high"
+
+   [tui]
+   status_line = ["model-with-reasoning", "context-used", "current-dir"]
+   ```
+
+   Codex has no command status line, so `statusline.exe` is not copied for it: the footer shows
+   the same three things from Codex's own items, and Codex's transcripts name the account
+   themselves. Left out, effort falls to Codex's default, below the house's.
+3. Start `codex` once in house-style and in each project it works in, and trust the folder when
+   it asks (Codex writes that to `config.toml` itself, a path of this device's).
+
 `node tools/check-device.mjs` says whether a device is set up as these steps ask, changing nothing:
 the programs listed above too, each on hand and at the version named (`--programs` checks them
 alone, in seconds; the paired phone it does not check). What fails is set up as above. A value set on a device and not in the block is only noted.
 `--apply` does what it can of that for both: it merges each settings block in (the block's value
 in place of one that differs, every other setting kept), builds `tools/statusline` and copies it to
 both places (removing the `statusline.js` it replaced), then checks the programs, the settings and the status line; the rest is the steps above.
+Codex's block it checks and never merges: a change under `~/.codex` stays the owner's.
 
 Nothing else under `~/.claude` moves: `~/.claude.json` and the transcripts are this device's own,
 what is worth keeping from a session is in the repositories (rule 15), and what the claude.ai

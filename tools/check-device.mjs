@@ -1,13 +1,14 @@
 // Says whether this device is set up as README.md, "A new device", asks: the programs it lists,
-// each on hand and at the version it names where it names one, Claude Code's and agy's user
-// settings against the blocks there, the plugins, each language server proved by an `initialize`
+// each on hand and at the version it names where it names one, Claude Code's, agy's and Codex's
+// user settings against the blocks there, the plugins, each language server proved by an `initialize`
 // it answers, and what the builds need. Changes nothing but with --apply, save building the
 // status line into its git-ignored target folder. Exits 1 if anything is missing or differs.
 //   node tools/check-device.mjs              everything (the language servers take minutes)
 //   node tools/check-device.mjs --programs   the programs alone
 //   node tools/check-device.mjs --apply      merges both settings blocks in (the block's value
 //     in place of one that differs, every other setting kept) and copies the status line's
-//     build to both places, then checks the programs, the settings and the status line
+//     build to both places, then checks the programs, the settings and the status line;
+//     Codex's block (~/.codex/config.toml) it checks and never merges
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -67,6 +68,8 @@ has('GitHub CLI', versionOf('gh --version'));
 check(run('gh auth status').code === 0, 'GitHub CLI signed in', 'gh auth login');
 has('Claude Code', versionOf('claude --version'));
 has('agy', versionOf('agy --version'));
+has('Codex', versionOf('codex --version'));
+check(run('codex login status').code === 0, 'Codex signed in', 'codex login');
 has(process.env.CHROME ? `Chrome (CHROME)` : 'Google Chrome',
   process.env.CHROME ? (existsSync(process.env.CHROME) ? '' : null) : listed(/^Google Chrome$/)?.version ?? null);
 has('Brave', listed(/^Brave$/)?.version ?? null);
@@ -140,6 +143,31 @@ const checkSettings = (heading, target, settingsFile) => {
 
 const block = checkSettings('settings', '~/.claude/settings.json', join(home, '.claude', 'settings.json'));
 checkSettings('agy settings', '~/.gemini/antigravity-cli/settings.json', join(home, '.gemini', 'antigravity-cli', 'settings.json'));
+
+// Codex's block, in TOML: each `key = value` line, under its table, the same text here as there
+// (spaces aside). Checked only, never merged, even with --apply: ~/.codex is the owner's.
+console.log('--- Codex settings');
+const tomlKeys = (text) => {
+  const keys = {};
+  let table = '';
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.replace(/\s+#.*$/, '').trim();
+    const head = line.match(/^\[([^\]]+)\]$/);
+    if (head) table = `${head[1].trim()}.`;
+    else if (/^[A-Za-z0-9_.-]+\s*=/.test(line)) {
+      const [k, ...v] = line.split('=');
+      keys[`${table}${k.trim()}`] = v.join('=').replace(/\s+/g, '');
+    }
+  }
+  return keys;
+};
+const codexBlock = tomlKeys(readme.match(/Merge this into `~\/\.codex\/config\.toml`[\s\S]*?```toml\r?\n([\s\S]*?)```/)[1]);
+const codexFile = join(home, '.codex', 'config.toml');
+const codexHere = tomlKeys(existsSync(codexFile) ? readFileSync(codexFile, 'utf8') : '');
+for (const [k, v] of Object.entries(codexBlock)) {
+  if (!(k in codexHere)) bad(`${k} is missing (the block: ${v})`);
+  else check(codexHere[k] === v, k, `the block: ${v}, here: ${codexHere[k]}`);
+}
 
 // --- The status line: tools/statusline built (into its git-ignored target folder, at once when
 // nothing changed), and each place holding that build. One in use cannot be overwritten, but can

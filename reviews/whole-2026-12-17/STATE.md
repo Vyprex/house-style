@@ -23,17 +23,12 @@ Read `01-scope.md` and `00-process.md` (rules, and *Stage 2*) at every step. Eac
 finish below ~150k. Under `data/` and in every commit, only rule-4-clean aggregates and
 repo-relative pointers (`01-scope.md`, § Decisions 3).
 
-**Next, first: the Codex setup** (ChatGPT Plus bought 12-17; the owner: before Neon's next turn),
-one session of Opus 5.5 (`go` in `claude`), the minimal part only, each change to `~/.codex` the
-owner's to approve: install and sign in on this device, settings, a Codex block in README's *A new
-device* and in `tools/check-device.mjs`; proof Codex reads house-style's `AGENTS.md` (its byte cap);
-the start-of-session check and the compiled status line if Codex runs them; one short test session,
-then what its transcripts record (model, effort, tokens, time, the owner's turns, **the account
-used**) against what Agora's statistics need, read from Agora's repository (`STATUS.md` Parts 3, 4,
-7 and 8, its manifest); a `DEVICES.md` task under `older`. Plugins, skills and shared hook wrappers
-wait for the Stage 4 plan (S9). Then:
+**The Codex setup: done** (12-17, Opus 5.5, `02-codex-setup.md`): Codex 0.178.0 reads `AGENTS.md`
+whole; its transcripts name model, effort, tokens per request, the owner's turns, the account (an
+id) and both limit windows; it runs neither the start-of-session check nor the status line (a hook
+wrapper, Stage 4). Codex transcripts are one more source for 2c's scripts, from 12-17 on.
 
-**Next after it:** step 2c, turn 1 — **Neon** (`go` in `agy`): author scripts 2, 4 (with
+**Next:** step 2c, turn 1 — **Neon** (`go` in `agy`): author scripts 2, 4 (with
 `scripts/owner-kinds.mjs`) and 6 of `02-inventory.md` § 6, as *Step 2c* says. Steps 2a and 2b are
 done (`02-inventory.md`). The turns of 2c, one `go` each, each below ~150k:
 1. Neon authors 2, 4, 6.
@@ -103,7 +98,7 @@ top-up, no more (`00-process.md`, *No loops*).
 
 ## Files
 
-- Stage 2: `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
+- Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/`, `02-script-review-*.md`, `data/`, `02-evidence.md` (all waiting).
 - Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
   `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.
