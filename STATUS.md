@@ -2,8 +2,9 @@
 
 ## Now
 
-**Round:** the kit, on any device (the round before, § Done). Two devices, told apart by
-house-style's transcripts: the **older**'s from October, the **newer**'s 11-06.
+**Round:** the kit, on any device (the round before, § Done). What is to be done on one device
+alone is in `DEVICES.md` (12-17, the owner's word), said by the start-of-session check on that
+device, never § Now's next step.
 
 **`tools/compare.mjs`** shows Old/New side by side: `node tools/compare.mjs <old> <new> --proto`.
 **H8 tagged** (12-13) on its gate (263 ran, 263 caught, 0 missed; 310 listed unrun, the owner's to name); Agora carried to it (its cd6bff0), Manhwara too (dc7627b, 12-15). Sonora's and Prospera's
@@ -46,11 +47,12 @@ following C:\Coding\house-style\CARRY.md`. **The gate's run record built** (12-1
 Its new faults run (12-17): `tests/house-hooks-faults.sh` 17 ran, 17 caught, 0 missed; `tests/faults-tool-faults.sh
 record:` first planted nothing (its unchanged proof killed by the 600 s limit at 1.0 GB free; now 1800 s), then 9 ran,
 9 caught, 0 missed. **The compiled status line built** (12-17, § Done; Agora's question answered, through the owner):
-on this device (12-17) the build copied to both places and the two `statusLine` commands switched
-by hand, not `--apply` (left to Claude by the owner: this device's `~/.claude/settings.json` differs
-from README's block in more, no `theme`, `tui`, `autoUpdatesChannel`, `switchModelsOnFlag`,
-`pluginConfigs`, the owner's to settle); the old `statusline.js` left beside it. **Next:** the other
-device the same way, then watch `agy`'s log for *Statusline error*. H10 = the
+in on the newer device (12-17), by hand, not `--apply` (left to Claude by the owner); the older's
+step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the shared
+start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
+named `newer`), or asks a device with none to be named; the projects' copies of the check follow
+at their next carry (`check-shared.sh` names them changed till then). **Next:** the owner's
+choice, H10 or the `own-parts.test.mjs` question below. H10 = the
 several-line and code fields, the diff, flyouts, the prototype bar, Agora's shell with no top bar, a
 failed page in the reader and a note in place of what could not be shown (Manhwara), a mark on
 `.hk-progress` (Agora); filed since H9, to sort: Manhwara's *a short wait shows nothing*
@@ -58,10 +60,6 @@ failed page in the reader and a note in place of what could not be shown (Manhwa
 
 **Sessions run on either device** (12-05): the start-of-session check brings each up to date.
 Android projects take `DEVELOPMENT.android.md` *Gradle* line on migration.
-**On the newer device** (the owner's calls): Manhwara's `local/carry-h7-2026-12-04.zip` (192 MB)
-and `app-2026-12-04.zip` (1.2 GB); `house-chrome-*` in temp; a WinGet Claude Code 2.1.330;
-`claude plugin uninstall context7@claude-plugins-official` if installed; `check-device.mjs` fails
-only `kotlin-lsp` (exits 7) and VB-Audio Virtual Cable (not found).
 **Kit work:** a changed test file reruns, in `--changed`, the faults whose check's own statement
 reaches a changed line (`checksIn`, 12-10, left to Claude by the owner; narrowed 12-11), those
 reaching it only since their page's load listed, unrun, the owner's to ask by name; a page changed or cut
@@ -442,7 +440,10 @@ session designs for every project from it, each project moves its share at its i
 
 ## Done
 
-- **2026-12-17 — the compiled status line** (this commit; Agora's *Statusline error*: `agy`
+- **2026-12-17 — `DEVICES.md`** (this commit; the owner's word: a task for one device triggers
+  there, never making the next session be there): the shared start-of-session check says its
+  tasks under `~/.claude/house-device`'s name; numbers in the commit message.
+- **2026-12-17 — the compiled status line** (5992756; Agora's *Statusline error*: `agy`
   kills a run at 5 s, passed by Node's start on a stalled device): `tools/statusline`, Rust, no
   crates, 12 ms against 87; faults 31 ran, 31 caught, 0 missed. The why: the commit message.
 - **2026-12-16 — the gate's run record** (this commit): `faults-ran.json` (`ran.mjs`), checked

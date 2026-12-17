@@ -204,6 +204,36 @@ git clone -q -c core.autocrlf=false "$ss/remotes/house-style.git" "$w" 2> /dev/n
 further "$ss/remotes/house-style.git"; git -C "$w" pull -q 2> /dev/null; git -C "$w" tag H12 && git -C "$w" push -q origin H12 2> /dev/null
 check
 says "session-start: ... a tag only on house-style's remote, read after its fetch" 'at H10, house-style.s latest tag H12:'
+# What is to be done on one device: DEVICES.md's section under the name in ~/.claude/house-device.
+devices_md() {   # devices_md <clone>: tasks for older and newer, a section of prose alone, in CRLF
+  printf '%s\r\n' '# For one device' '' 'Prose, and a list:' '- not a task, above every heading' '' \
+    '## older' '' '- the first' '  its second line' '- the second' '' \
+    '## newer' '' '- the only one' '' '## spare' '' 'Prose alone.' > "$1/DEVICES.md"
+}
+named() { mkdir -p "$ss/home/.claude" && printf ' %s \r\n' "$1" > "$ss/home/.claude/house-device"; }
+fresh; devices_md "$c"; printf '%s\n' DEVICES.md >> "$c/.git/info/exclude"
+named older; check
+says "session-start: a device's tasks counted, under its own heading alone" \
+  '^- DEVICES\.md holds 2 task\(s\) for this device, older: read its § older now; each is done here and goes from there once done\.$'
+named newer; check
+says "session-start: ... another device's" 'holds 1 task\(s\) for this device, newer:'
+named spare; check
+quiet "session-start: ... a section of prose alone: nothing said"
+named laptop; check
+quiet "session-start: ... a name with no section: nothing said"
+rm "$ss/home/.claude/house-device"; check
+says "session-start: with no name, the devices with tasks named, to tell this one" \
+  '^- DEVICES\.md holds tasks for older, newer, and this device has no name in ~/\.claude/house-device: tell which it is \(DEVICES\.md says how\), write its name there, then read its section\.$'
+rm "$c/DEVICES.md"; check
+quiet "session-start: ... and with no DEVICES.md, nothing said"
+named older; check
+quiet "session-start: ... nor with a name and no DEVICES.md"
+fresh; w="$(mktemp -d "$ss/push.XXXXXX")/w"
+git clone -q -c core.autocrlf=false "$ss/remote.git" "$w" 2> /dev/null && ss_config "$w"
+devices_md "$w"; git -C "$w" add -A && git -C "$w" commit -q -m "Devices" -m "Body." && git -C "$w" push -q origin main 2> /dev/null
+check
+says "session-start: ... a DEVICES.md that came with the fast-forward read" 'holds 2 task\(s\) for this device, older:'
+rm "$ss/home/.claude/house-device"
 
 diff -q "$here/templates/claude/settings.json" "$here/.claude/settings.json" > /dev/null &&
   diff -q "$here/templates/claude/hooks/session-start.sh" "$here/.claude/hooks/session-start.sh" > /dev/null &&

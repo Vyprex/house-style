@@ -27,7 +27,7 @@ mentions the template afterwards.
 | `claude/settings.json` | every project's `.claude/settings.json`, committed so every device has it: Claude Code's auto memory off (it stays on one machine; what is learnt goes into the repository, rule 15), no attribution in commits or pull requests (the trailers *Commits* forbids), the start-of-session check, the context hook and the shell guard |
 | `claude/hooks/context.mjs` | the hook every project carries at `.claude/hooks/context.mjs`: with each of the owner's messages it tells the session its context once it has grown 50k since the session opened, and from 150k to hand over at that stopping point (rule 11), as a session cannot see its own size |
 | `claude/hooks/shell-guard.mjs` | the `PreToolUse` shell guard every project carries at `.claude/hooks/shell-guard.mjs`: refuses `sed -i`, inline `node`/`python` file writes, `git commit -F .git/COMMIT_EDITMSG`, and `tail -f` / `-F` / `--follow` (shared with `.agents/hooks/agy.mjs`) |
-| `claude/hooks/session-start.sh` | the start-of-session check every project carries at `.claude/hooks/session-start.sh`: it fetches every clone of *The folders* at once and fast-forwards each with nothing uncommitted and no commit of its own, then says what is off on this device — its own branch brought up to date or still behind, another clone it could not bring, what never left the device, auto memory files left from before, missing Claude Code `AGENTS.md` setting — and nothing when nothing is |
+| `claude/hooks/session-start.sh` | the start-of-session check every project carries at `.claude/hooks/session-start.sh`: it fetches every clone of *The folders* at once and fast-forwards each with nothing uncommitted and no commit of its own, then says what is off on this device — its own branch brought up to date or still behind, another clone it could not bring, what never left the device, auto memory files left from before, the tasks a repository's `DEVICES.md` holds for this device (named in `~/.claude/house-device`, or asked to be named), missing Claude Code `AGENTS.md` setting — and nothing when nothing is |
 | `agents/hooks.json` | every project's `.agents/hooks.json`, committed so every device has it: wires Antigravity (`agy`) `SessionStart`, `PreInvocation` and `PreToolUse` to `.agents/hooks/agy.mjs` |
 | `agents/hooks/agy.mjs` | the `agy` hook adapter every project carries at `.agents/hooks/agy.mjs`: runs `.claude/hooks/session-start.sh` on `SessionStart`, emits the 50k / 150k context warnings on `PreInvocation` once per owner message, and runs `.claude/hooks/shell-guard.mjs` on `PreToolUse` |
 | `SPEC.md` | the spec a new project is built from, written before the repository exists; each of its sections names the document it is distributed into, and it is deleted once it is |
@@ -160,6 +160,11 @@ paired for wireless adb (the Android projects). What the claude.ai account turns
 connectors, skills and plugins, comes with Claude Code's sign-in and not with the device: a
 session signed in to another account meets that account's (one of 2026-12-05 met a Context7
 connector after the plugin was taken out on 2026-12-04).
+
+**Its name.** Each device has a one-word name in `~/.claude/house-device`, outside every
+repository, and a task to be done on one device alone is written under its name in house-style's
+`DEVICES.md` (a project may keep one too): the start-of-session check says it there, whichever
+device the next session is on. A new device takes a name of its own there.
 
 **What a project keeps outside git** stays on its device, as *Moving between devices* says:
 the work needs none of it, and the apps' own data begins anew or comes back as the app brings it.

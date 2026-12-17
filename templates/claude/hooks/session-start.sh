@@ -22,6 +22,12 @@
 #     named, with house-style's CARRY.md, which a carry follows, read whole first. A carry
 #     improvised from what the session thought of left the project too much freedom (the H7
 #     carry's look back, 2026-12-12); a session sent to the procedure reads it.
+#   - What is to be done on this device alone: DEVICES.md, when the repository has one, holds
+#     it under a heading per device ("## <name>", its tasks the "- " items there), and the
+#     device's one-word name is in ~/.claude/house-device, outside every repository. A task
+#     waits for a session on its device, never for the next session to be there: the tasks
+#     here counted, read and done; with no name, the devices that have tasks named, for this
+#     one to be told and named.
 #   - When AGENTS.md exists and CLAUDE.md does not (and not running under agy), checks that
 #     ~/.claude/settings.json enables cc-plugin-agents-md with claude-md-or-agents-md or
 #     agents-md; if missing, warns that AGENTS.md was not auto-loaded and must be read now.
@@ -112,6 +118,17 @@ out="$(
   dir="$HOME/.claude/projects/$(printf '%s' "$topw" | sed 's/[^A-Za-z0-9]/-/g')/memory"
   n="$(ls "$dir" 2> /dev/null | grep -v '^MEMORY\.md$' | wc -l)"
   [ "$n" -gt 0 ] && say "$n auto memory file(s) on this device, in $dir."
+  if [ -f DEVICES.md ]; then   # read after this clone's fast-forward, so its latest tasks
+    # A CRLF file and name read as LF: Git Bash's awk drops a line's CR, $(...) a trailing one.
+    name="$(head -n 1 "$HOME/.claude/house-device" 2> /dev/null | tr -d '[:space:]')"
+    if [ -n "$name" ]; then
+      n="$(awk -v s="## $name" '/^## /{on=($0==s); next} on && /^- /{k++} END{print k+0}' DEVICES.md)"
+      [ "$n" -gt 0 ] && say "DEVICES.md holds $n task(s) for this device, $name: read its § $name now; each is done here and goes from there once done."
+    else
+      names="$(awk '/^## /{h=substr($0, 4); next} h != "" && /^- / && !(h in seen){seen[h]=1; printf "%s%s", (k++ ? ", " : ""), h}' DEVICES.md)"
+      [ -n "$names" ] && say "DEVICES.md holds tasks for $names, and this device has no name in ~/.claude/house-device: tell which it is (DEVICES.md says how), write its name there, then read its section."
+    fi
+  fi
   if [ -f AGENTS.md ] && [ ! -f CLAUDE.md ] && [ "${HOUSE_SESSION_HOST:-}" != "agy" ]; then
     cfg="$HOME/.claude/settings.json"
     if [ ! -f "$cfg" ] || ! node -e '

@@ -75,6 +75,14 @@ plant "behind the latest tag never said"    'say "the house interface here' ': "
 plant "tags sorted as text"                 '--sort=-v:refname' '--sort=-refname'
 plant "said at the latest tag too"          '[ "$have" -lt "$latest" ]' '[ "$have" -le "$latest" ]'
 plant "a tag that is no number taken"       "grep -m 1 -x 'H[0-9][0-9]*'" 'head -n 1'
+# What is to be done on this device
+plant "a device's tasks never said"         'say "DEVICES.md holds $n task' ': "DEVICES.md holds $n task'
+plant "every section's tasks counted"       'on=($0==s); next' 'on=1; next'
+plant "any line counted as a task"          'on && /^- /{k++}' 'on{k++}'
+plant "the name's spaces kept"             " | tr -d '[:space:]')\"" ')"'
+plant "an unnamed device never told"        'say "DEVICES.md holds tasks for' ': "DEVICES.md holds tasks for'
+plant "a section of prose named"            'h != "" && /^- / &&' 'h != "" &&'
+plant "tasks read from before the fast-forward" 'if [ -f DEVICES.md ]; then' 'if git cat-file -e "${was:-HEAD}:DEVICES.md" 2> /dev/null; then'
 wait
 
 for ((k = 1; k <= n; k++)); do cat "$tmp/$k.result"; done
