@@ -52,9 +52,9 @@ named `newer`), or asks a device with none to be named; the projects' copies of 
 at their next carry (`check-shared.sh` names them changed till then). **Next: the whole structural review** (on owner **`go`**: read
 `reviews/whole-2026-12-17/STATE.md` and run only your model's section — Opus 5.5 or Neon — honoring
 every "do not read yet" guard; verbatim brief in `owner-brief.md`, `COLLECT.md` held for this joint
-round, never solo). Stage 0 closed 12-17 (`00-process.md`); Stage 1: Opus 5.5's Pass 1 and the
-owner's answers to its questions (`01-owner-answers.md`) in, Neon's blind Pass 1 and Pass 2 next
-(`go` in `agy`). Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
+round, never solo). Stage 0 closed 12-17 (`00-process.md`); Stage 1: Opus 5.5's Pass 1, owner
+answers, and Neon's Pass 1 + Pass 2 in; Opus 5.5's Pass 2 + gate summary next (`go` in `claude`).
+Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
 prototype bar, Agora's shell with no top bar, Manhwara's failed reader page and placeholder note,
 mark on `.hk-progress` for Agora; to sort: Manhwara's *a short wait shows nothing*) paused until
 the Stage 4 plan (Opus 5.5's call on the owner's word, 12-17). House-rules entries waiting for the

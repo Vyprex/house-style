@@ -21,9 +21,9 @@ Files:
 - `01-owner-answers.md` — the owner's answers to Opus 5.5's Pass 1 questions (2026-12-17). Neon
   reads it **only after committing `01-interpret-neon.md`**, together with `01-interpret-opus.md`
   for its Pass 2; both models take it into Pass 2 and the gate summary.
-- `01-interpret-neon.md` — Neon's blind interpretation (waiting).
-- `01-review-opus.md` — Opus 5.5's Pass 2 response (waiting).
-- `01-review-neon.md` — Neon's Pass 2 response (waiting).
+- `01-interpret-neon.md` — Neon's blind interpretation (written 2026-12-17).
+- `01-review-opus.md` — Opus 5.5's Pass 2 response (waiting; next: `go` in `claude`).
+- `01-review-neon.md` — Neon's Pass 2 response (written 2026-12-17).
 
 What Pass 1 (`01-interpret-<model>.md`) must cover:
 - What `owner-brief.md` asks, item by item (its examples and what lies behind them: "filling holes
