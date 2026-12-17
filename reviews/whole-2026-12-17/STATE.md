@@ -28,16 +28,16 @@ whole; its transcripts name model, effort, tokens per request, the owner's turns
 id) and both limit windows; it runs neither the start-of-session check nor the status line (a hook
 wrapper, Stage 4). Codex transcripts are one more source for 2c's scripts, from 12-17 on.
 
-**Next:** step 2c, turn 5 — **Neon** (`go` in `agy`): review scripts 5
-(`reviews-and-lessons.mjs`) and 7 (`project-quality.mjs`), each with its `*.test.mjs`, appended to
-`02-script-review-neon.md` (blocking points only); run any of your own still waiting; set **Next**
-to turn 6. Script 7 was **not** run to `data/` (it waits on your review): its trial run (12-18,
-newer, 57 s, to a scratch file) read Manhwara 270 checks (242 wired, 1 naming a file no longer
-tracked), Agora 13 (13 wired, 0 missing, 3 importing from the sibling house-style clone, counted
-as `withOutsideRefs`); the Android projects 0 checks (Kotlin tests left out by design);
-owner-caught commits Manhwara 33, Prospera 5, Ventura 5, Agora 2, Sonora 1; prototypes Agora
-`ui/proto` 25 classes and Manhwara `web/src/proto` 5, both run inside their apps (`importedBy` 2
-and 29), Prospera's and Vocara's `concept/` apart (108 and 208 classes, 8 and 13 in the app).
+**Next:** step 2c, turn 6 — **Opus 5.5** (`go` in `claude`): fix the 3 blocking points in
+`02-script-review-neon.md` (Turn 5: B1 `reviews-and-lessons.mjs` `pendingEntries` parenthetical
+qualifiers; B2 `project-quality.mjs` `health` false positives on Agora's Settings Health tab and
+12-01 carry seeding commits; B3 `project-quality.mjs` `prototypes` matching house hooks in
+Prospera/Vocara), run scripts 5 and 7 to `data/`, write the `DEVICES.md` task under `older` for
+scripts 3 and 4, and set **Next** to step 2d (Neon writes `02-evidence.md`).
+Turn 5 done 12-18 (Neon): ran `node --test` on scripts 5 and 7 (4 of 4 passing), dry-ran both to
+scratch (rule-4 clean; 17.6 s / 58.8 KB and 66.4 s / 13.1 KB), cross-checked outputs against raw
+repos, appended 3 blocking points and 6 notes to `02-script-review-neon.md`; all 3 of Neon's own
+scripts (2, 4, 6) were already committed to `data/`.
 Turn 4 part 2 done 12-18 (Opus 5.5): script 7's test on a two-repo fixture; planted faults 21
 ran, 21 caught, 0 missed (one, a lower against an upper median, missed at first and its fixture
 mended); the trial run's false readings mended: prototypes' classes now read from markup in
@@ -65,7 +65,7 @@ below ~150k:
    (`02-script-review-neon.md`) (done 12-17).
 4. Opus 5.5 fixes once and runs 1 and 3; authors 5 and 7 (part 1 done 12-17: 1 and 3 run, 5
    authored, 7 drafted; part 2 done 12-18: 7's test, its trial run's false readings mended).
-5. Neon reviews 5 and 7 (appended to its review file); runs any of its own still waiting.
+5. Neon reviews 5 and 7 (appended to its review file); runs any of its own still waiting (done 12-18).
 6. Opus 5.5 fixes once and runs 5 and 7; writes the `DEVICES.md` task under `older` for 3 and 4.
 Then 2d: Neon writes `02-evidence.md` (it did not write `02-inventory.md`), Opus 5.5 verifies.
 
@@ -132,7 +132,7 @@ top-up, no more (`00-process.md`, *No loops*).
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
   `reviews-and-lessons.mjs`, `project-quality.mjs` and `*.test.mjs` authored),
   `02-script-review-opus.md` (done),
-  `02-script-review-neon.md` (done for 1 and 3; 5 and 7 waiting), `data/` (`git-histories.json`,
+  `02-script-review-neon.md` (done for 1, 3, 5, 7), `data/` (`git-histories.json`,
   `transcripts-agy-newer.json`, `checks-and-gates.json`, `docs-and-drift.json`,
   `transcripts-claude-newer.json` written; 5, 7 waiting),
   `02-evidence.md` (waiting).
