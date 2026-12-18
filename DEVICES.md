@@ -27,7 +27,7 @@ write its name, one word, alone on the file's first line. A third device takes a
 - **Codex** (set up on the newer 12-17, `reviews/whole-2026-12-17/02-codex-setup.md`): the
   owner installs and signs in (README, *A new device*, Codex's steps 1 and 3); the block of step
   2 goes into `~/.codex/config.toml` with the owner's yes, by hand. `node tools/check-device.mjs`
-  then says ok for Codex, signed in and its three keys; then this task goes.
+  then says ok for Codex, signed in and its six keys; then this task goes.
 
 ## newer
 

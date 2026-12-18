@@ -264,11 +264,16 @@ the same:
    ```toml
    model = "gpt-6.3-astra"
    model_reasoning_effort = "high"
+   approval_policy = "on-request"
+   approvals_reviewer = "auto_review"
+   sandbox_mode = "workspace-write"
 
    [tui]
    status_line = ["model-with-reasoning", "context-used", "current-dir"]
    ```
 
+   The middle three are Codex's *Approve for me* in every project (the owner, 12-19): it works in
+   the sandbox, and what needs more goes to Codex's automatic review instead of to the owner.
    Codex has no command status line, so `statusline.exe` is not copied for it: the footer shows
    the same three things from Codex's own items, and Codex's transcripts name the account
    themselves. Left out, effort falls to Codex's default, below the house's.
