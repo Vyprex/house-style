@@ -58,6 +58,12 @@ never output. `events` are in time order, and `t` is epoch milliseconds.
 - Reading is mostly done in the shell (`cat`, `sed -n`, `grep`), not by `Read`. The shared module
   therefore finds read targets in shell commands too, or first reads would be badly undercounted.
 
+**Commands in PowerShell's blocks** (12-18, the first live run): `segmentsOf` did not open `{ … }`, so
+`if ($LASTEXITCODE -eq 0) { git push }` was no push. Of `agy`'s commands naming a push 339 of 443
+went unread and of those naming a commit 72 of 448, against 69 of 3,284 and 3 of 3,446 for Claude.
+That run's outputs were not kept. Mended: 14 of 443 and 10 of 448 stay unread for `agy`. `$_` in a
+filter is no program.
+
 **Settled by `topup-claude.mjs`** (12-18, read as names, counts and the CLI's fixed phrases over this
 device's files since 11-14). The points marked (both) hold for `agy` too:
 - (both) A hook's heading (`PreToolUse:Bash hook error:`) is cut from a refusal's text. The guard is told

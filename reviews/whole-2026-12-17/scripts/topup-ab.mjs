@@ -157,6 +157,8 @@ export function segmentsOf(command) {
       endWord();
     } else if (ch === '(' ? !started : ch === ')' && !inner) {
       endSegment();
+    } else if (!started && (ch === '}' || (ch === '{' && /\s/.test(s[i + 1] || '')))) {
+      endSegment(); // a block's own brace; {}, {a,b} and ${x} stay words
     } else {
       if (ch === '(') inner++;
       if (ch === ')') inner--;
@@ -264,7 +266,7 @@ function onlyLooks(command) {
   const segments = segmentsOf(command);
   return segments.length > 0 && segments.every((words) => {
     const { name, args } = commandOf(words.filter((w) => !['do', 'then', 'else'].includes(w)));
-    if (!name) return true;
+    if (!name || name.startsWith('$_')) return true; // $_ is a filter's own item, no program
     if (name === 'git') return /^(?:log|show|diff|status|grep|ls-files|blame|branch|rev-parse)$/.test(gitVerb(args).verb);
     if (name === 'sed' && args.some((w) => /^-[Enrsu]*i|^--in-place/.test(w))) return false;
     return LOOKERS.has(name) || /^[a-z_]\w*=/.test(words[0] || '');

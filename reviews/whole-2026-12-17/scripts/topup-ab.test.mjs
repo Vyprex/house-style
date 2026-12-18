@@ -108,6 +108,11 @@ test('a commit is found behind options, chains and folders, and not in words', (
   assert.deepEqual(of('cd ../Projects/Manhwara && git -c core.x=1 commit --no-verify -m y'), [['commit', 'Manhwara', true]]);
   assert.deepEqual(of('echo "git commit" ; git log --grep commit'), []);
   assert.deepEqual(of("cat > m.txt <<'EOF'\ngit commit -m x\nEOF"), []);
+  // PowerShell's blocks, as agy writes nearly every push.
+  assert.deepEqual(of('git add a; if ($LASTEXITCODE -eq 0) { git commit -m "x" }; if ($?) { git push }; git status -sb'), [['commit', null, false], ['push', null, false]]);
+  assert.deepEqual(of("git commit -m @'\nthe owner's word\n'@; if ($LASTEXITCODE -eq 0) { git push }"), [['commit', null, false], ['push', null, false]]);
+  assert.deepEqual(of('{ git push; }'), [['push', null, false]]);
+  assert.deepEqual(ab.segmentsOf('find . -exec cat {} + ; git show HEAD@{1} ; cp {a,b}.js ${OUT}'), [['find', '.', '-exec', 'cat', '{}', '+'], ['git', 'show', 'HEAD@{1}'], ['cp', '{a,b}.js', '${OUT}']]);
   const calls = ab.commitCalls(one);
   assert.deepEqual(calls.map((c) => [c.refused, c.repos]), [[true, []], [false, []], [false, ['Agora']]]);
   assert.ok(calls.every((c) => c.end > c.start));
@@ -148,6 +153,8 @@ test('a command still running has neither passed nor failed; a push counts where
   assert.deepEqual(shown('npm test', { pending: true }), { tests: false, pushed: false, who: [], kind: 'checks_and_tests' });
   assert.deepEqual(shown('npm test', { pending: true, text: '1 failed' }).who, []);
   assert.deepEqual(shown('node faults.mjs', { pending: true, text: '20 ran, 18 caught, 2 missed' }).who, []);
+  assert.equal(shown("Get-ChildItem tests/a.test.mjs | Where-Object { $_.Name -match 'a' }", {}).tests, false);
+  assert.equal(shown('if ($LASTEXITCODE -eq 0) { npm test }', {}).tests, true);
   const pushed = (result) => shown('git push -q 2>&1 | tail -3', result).pushed;
   assert.equal(pushed({}), true);
   assert.equal(pushed({ ok: false }), false);

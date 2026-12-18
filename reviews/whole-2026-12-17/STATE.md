@@ -31,12 +31,40 @@ how (agreed by the owner, 12-18).
 on the owner's word. Read `git diff d793eaa -- ` those two files. Blocking points only, with
 evidence, written here for the owner. None: say so here. When both have, this paragraph goes.
 
-**Next — Step 3a top-up, turn 4, step 3. Opus 5.5 (`go` in `claude`)** runs the live A/B
-extraction. Read `03-topup-contract.md`, including *Samples and labels*, and *Step 3a top-up*
-below. Run `scripts/topup-claude.mjs`, then `scripts/topup-agy.mjs` once each on this device,
-then `scripts/topup-compare.mjs` on those outputs. Keep the same repository heads throughout
-and check `headMismatches` before using totals. Queue the two readers for the older device in
-`DEVICES.md` § `older`. C and D are complete. Dispatch turn 5 next.
+**Next — Step 3a top-up, turn 5, step 1. Codex (`go` in `codex`, on the newer device)** labels the
+two samples blind, as the one model whose own work is in neither (`00-process.md`, *Fairness*).
+`03-topup-contract.md`, *Samples and labels*, says the labels. The samples hold the owner's words, so
+they are in no repository and are drawn again, one reader after the other (memory):
+`node scripts/topup-claude.mjs --samples <folder> --out <folder>/out.json`, then `topup-agy.mjs` the
+same way with another folder, both folders outside every repository. The seed is fixed, but
+sessions since 12-18 join the draw, so the tally gives its own `sampledFrom`. Fill in `label` in
+`messages.json` (80) and `refusals.json` (40) of each without opening a `-key.json`. Then
+`tallyLabels` (`topup-ab.mjs`) over each with its key and, through `assertClean`, only the tallies
+into `data/topup-labels-newer.json`. Keep `data/topup-ab-*-newer.json` as they are. Delete both
+folders after.
+
+**Then turn 5, step 2, Neon:** the top-up's section of `02-evidence.md`, from `data/topup-*.json`,
+with the older device's gap named. **Step 3, Opus 5.5:** verifies it as in 2d, against `data/`, and
+dispatches the open designs.
+
+Turn 4, step 3 done (12-18, Opus 5.5): A and B extracted on the newer device into
+`data/topup-ab-claude-newer.json` (992 sessions), `topup-ab-agy-newer.json` (267) and
+`topup-ab-compare-newer.json` (15 strata matched, 11 not). All eight heads agree, no
+`headMismatches`. The 1,090 commits are git's own count since 12-01 but for three merges in
+Manhwara, left out by the contract. No rule 4 text in the three.
+**The first live run showed a fault in the shared `segmentsOf`**: commands in PowerShell's `{ … }` went
+unread, most of `agy`'s pushes among them (the contract, *Commands in PowerShell's blocks*). Its outputs
+were not kept. Mended, new cases seen failing first, seven suites passed (78/78). Plants, ab: 41 ran,
+41 caught, 0 missed. The other lists were not planted again. Both readers were then run once more on
+the same heads. C's output comes out the same. The older device's part is in `DEVICES.md`.
+Cautions for whoever writes it up:
+- 142 commits are in no session of this device, and 9 in both CLIs' alike. 47 of 106 `fix` or `rework`
+  commits are `carriedOver`: the finder is mostly unknown, and *owner found* rests on 1 of 28 (Claude)
+  and 4 of 64 (`agy`), too few to compare.
+- Refusals: Claude 431 by the guard and 387 by git (281 the status budget), `agy` 5 and 78 (69). The
+  two write files and commands differently, so the counts alone say nothing of which works better.
+- The strict defect rates (1.7% and 3.1% of messages) have overlapping intervals.
+- `agy` records no opening parts (null, not 0).
 
 Turn 4, step 2 done (12-18, Codex). Verified Neon's `75d5ec7` against B1–B5 in
 `03-topup-review-codex.md`. The 23 reader and comparison tests reproduce the five cases
@@ -308,7 +336,8 @@ published data and at the prices in `03-plan-capacity.md`. Buying or trying one 
   `scripts/topup-history.mjs`, their two test suites, plant lists and C/D contract. Turn 4 (12-18)
   added `03-topup-review-opus.md` and `data/topup-history.json`, mended `topup-ab.mjs`,
   `topup-claude.mjs`, `topup-git.mjs`, `topup-agy.mjs`, `topup-compare.mjs`, `topup-runners.mjs`
-  and the contract, and added `data/topup-runners.json` for all seven projects.
+  and the contract, and added `data/topup-runners.json` for all seven projects and
+  `data/topup-ab-claude-newer.json`, `-agy-newer.json` and `-compare-newer.json`.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
