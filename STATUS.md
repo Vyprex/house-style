@@ -42,15 +42,15 @@ at the project's head first: Manhwara's `docs/carry-H9.md` and § Next entry (it
 `2cfd256`; to start after its Round 71 closes), Agora's (its 69d2d46, from `069dc81`; to start once
 its New session pane is committed). The owner starts each with `Carry the house interface up to H9
 following C:\Coding\house-style\CARRY.md`. **The gate's run record built** (12-16, step 6): `faults-ran.json` (ran.mjs), see § Done.
-Its new faults run (12-17): `tests/house-hooks-faults.sh` 17 ran, 17 caught, 0 missed; `tests/faults-tool-faults.sh
-record:` first planted nothing (its unchanged proof killed by the 600 s limit at 1.0 GB free; now 1800 s), then 9 ran,
-9 caught, 0 missed. **The compiled status line built** (12-17, § Done; Agora's question answered, through the owner):
+**The compiled status line built** (12-17, § Done; Agora's question answered, through the owner):
 in on the newer device (12-17), by hand, not `--apply` (left to Claude by the owner); the older's
 step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the shared
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review,
-3a top-up turn 4, Opus 5.5 (`go` in `claude`).** Follow `reviews/whole-2026-12-17/STATE.md` for
+3a top-up turn 4, Opus 5.5 (`go` in `claude`).** First the owner's answer on
+`03-plan-capacity.md` there (12-18, plans and usage: its five points proposed, none agreed; on a
+yes, into `01-scope.md` under S9, then `tools/usage.mjs`). Follow `reviews/whole-2026-12-17/STATE.md` for
 live A/B extraction and comparison, then turn 5. Done (12-18) through step 2, A/B fixes checked,
 C/D extracted, 78 tests passed. Of the synthetic runner faults, 26 ran, 26 caught, 0 missed.
 Stages 0–2 done, `older` in `DEVICES.md`. `COLLECT.md` held.

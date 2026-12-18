@@ -1,0 +1,43 @@
+# Plans: what each gives, what it costs (2026-12-18, Opus 5.5)
+
+Input for S9, S10 and S13, asked by the owner. **A proposal, not yet agreed.** One day's reading on
+the newer device: good for order of size, not for fine differences.
+
+## Method
+
+Tokens in the local transcripts since a window opened, priced at the model's API price, divided by
+the share the CLI says is used (`claude -p "/usage"` from PowerShell, as Git Bash rewrites the
+slash; `agy usage --json`; Codex's `rate_limits` in its transcripts). Use in the chat apps or on
+the older device is not seen, so the true size can be larger. `agy`'s cached input is taken as a
+tenth of its input price (assumed). That limits are drawn by API price is Google's word for Gemini;
+for Claude and Codex it is assumed. An API dollar is a yardstick, not equal work across models.
+
+## Measured
+
+| Plan | Owner pays | Used, at API prices | Size of a week | Size of five hours |
+|---|---|---|---|---|
+| Claude Pro | 22 € | 38% = $74–86 | about $195–226 | about $29–36 |
+| Gemini Pro, each of two | 6 € and 0 € | 30.4% = $41–43 | about $135–141 (a third party measured $121) | about $38 (third party $30) |
+| ChatGPT Plus, Astra | 23 € | 8% = about $9.6 | about $113–128 | about $18 |
+| Claude Team, Standard or Premium not known | 0 € | not read | not published; 50–100% of it usable | Standard 1.25x Pro, Premium 6.25x |
+
+- Claude Pro's use this week: 43% cache writes, 29% cache reads, 28% output.
+- `agy` has a second, separate pool for Claude models, unused on the account read. Its size on Pro
+  is not published; a third party measured $24–26 a week on one Ultra 5x account, so likely small.
+- API prices, input / cached / output per million: Astra $8 / $0.40 / $40, Opus 5.5 $4 / $0.20 /
+  $20, GPT-6.2 Sol $2 / $0.10 / $10, Sonnet 5.5 $2 / $0.10 / $10, Gemini 4 Neon $3 / – / $15.
+- Larger plans: Claude Max $100 is 5x Pro, Ultra $200 is 10x Pro a week, so no discount for size.
+  ChatGPT Pro publishes no multiple. Google Ultra 20x ($200) measured about 18x Pro (third party).
+- Others: GLM Lite $18, OpenCode Go $10, Kimi from $15–19. One site's estimates put GLM a little
+  above the three providers per dollar. No coding scores could be read for any of them.
+
+## Proposed
+
+1. Two tables: **fit** (models good enough per kind of work, in order) and **capacity** (accounts,
+   price, size, reset). A model change reruns tasks; a plan change edits capacity alone.
+2. Compare by cost per accepted piece of work, the owner's corrections and redone work included.
+3. Route each new task among the models good enough: first the plan whose room would lapse soonest,
+   keeping a scarce plan for work where its lead is largest. No switch in the middle of a task.
+4. Before each renewal: what does this plan's money buy here, against the best other use of it?
+5. `tools/usage.mjs`: reads every plan's limits, keeps them on the device, works out the sizes as
+   above. In a form Agora can import when its parts 5 and 7 are built.
