@@ -47,11 +47,13 @@ in on the newer device (12-17), by hand, not `--apply` (left to Claude by the ow
 step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the shared
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (both
 devices named), or asks a device with none to be named; the projects' copies of the check follow
-at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review, step 3b, turn 3 of 17.** Twelve areas, each read by one
+at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review, step 3b, turn 3 part 2 of 17 turns.** Twelve areas, each read by one
 model and checked by another (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*). Turn 1 done (Neon,
 `03-depth-A.md`: A1–A8, D3 & D11). Turn 2 done (Neon, `03-depth-G.md`: G1–G7, 61/61 miss commits &
-74 unique misses, Top-up D samples, D7 verdict). The owner starts `scripts/relay.mjs` there
-(12-19; first `--max 1`, no real CLI run yet) or `go` in `codex`: Codex checks A's Manhwara carries and idle projects (`03-check-A.md`), then reads and writes Area B (`03-depth-B.md`, D5). `older`
+74 unique misses, Top-up D samples, D7 verdict). Turn 3 part 1 (Codex via relay, 12-19)
+checked A's Manhwara carries and idle projects (A2 not reproduced) and drafted Area B's
+evidence. Context stop. Codex via relay or `go` in `codex` verifies `03-depth-B.md`,
+adds D5 and limits, then hands over to turn 4 as STATE says. `older`
 data is in (12-18). Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
 Stages 0–2 done. `COLLECT.md` held.

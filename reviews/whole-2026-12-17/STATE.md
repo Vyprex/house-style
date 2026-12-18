@@ -32,7 +32,7 @@ or `turn 3 part 2, codex` for a turn gone on with, only if nothing waits for the
 `stop, ` and why, with the question in full under **Next**: a question, an action refused that the turn
 needed, a finding the owner should hear first, and always after turn 17. Never go round a refusal.
 
-**Relay:** turn 3, codex
+**Relay:** turn 3 part 2, codex
 
 **The `older` device's data** is in (12-18): `data/*-older.json`, six files beside the `-newer` ones.
 `02-evidence.md` and the areas below were written without them and still name the gap: read the
@@ -47,7 +47,17 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
   and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
   one whose text the hook hides. One message drawn is the task that asked for this collection.
 
-**Next — 3b, turn 3: Codex (`go` in `codex` here).** Check first: Area A (`03-depth-A.md`) — Manhwara's carries and the idle projects — writing `03-check-A.md` (≤ 5 KB; open every pointer in those parts, mark *confirmed* / *not reproduced* / *partly*, sample ~10 items independently for misses, and enter the *not reproduced* count in *Mended later* of Neon's turn 1 line in `turns.md`). Then read and write Area B, *The faults the owner found* (S13, D5; B3, Top-up A), in `03-depth-B.md` (≤ 12 KB, ≤ 10 findings `B1`–`B10`, D5 verdict against every design and today's system, *What could not be seen*; open UI-Lens; read `older` device data where relevant; no builds or runs in projects). Then hand over to turn 4 (Opus 5.5: check A Agora's carry, check B Agora's faults, then read and write C).
+**Next — 3b, turn 3 part 2, Codex (`go` in `codex` here).** Context stop. Fill in
+part 1's meter in turns.md. A check done. Finish Area B in `03-depth-B.md` (≤ 12 KB).
+The evidence draft covers the 46 commits, eight episodes, Agora feedback, isolated
+measurements on archived parents and UI-Lens (PDF opened, Table 2). Verify the draft,
+especially the cause and prior-check keys, recount the rows and tighten as needed.
+Add D5 for and against every design and today, then *What could not be seen*. Distinguish
+the newer messages read directly from older's aggregates (15 Agora agy messages, use
+917d1ab and 3b5b90d for that review). The transcript ordinals count kind=owner per
+Agora session in scripts/topup-agy.mjs readAgy, starting at 1. No project build or run.
+Then dispatch turn 4 (Opus 5.5 in `claude`, check A Agora's carry and B Agora's faults,
+then read and write C).
 
 Open designs closed 12-18 (Opus 5.5): the three designs are compared in `03-design-differences.md`
 and S1–S14 and D1–D14 are split into the twelve areas below. The logs and dispatches of the closed
@@ -253,7 +263,9 @@ dispatch of Stage 4 (`00-process.md`).
   `03-design-differences.md`.
 - Stage 3b: `03-depth-A.md` (done, turn 1, Neon 12-18: 8 findings A1–A8, D3 & D11 verdicts, 4-path
   routine); `03-depth-G.md` (done, turn 2, Neon 12-18: 7 findings G1–G7, 61/61 miss commits & 74
-  unique misses classified, Top-up D samples & D7 verdict); rest pending (`03-depth-*.md`,
+  unique misses classified, Top-up D samples & D7 verdict). Turn 3 part 1, Codex 12-19,
+  added the Manhwara and idle check in `03-check-A.md` and the evidence draft of
+  `03-depth-B.md` (B1–B4). Rest pending (`03-depth-*.md`,
   `03-check-*.md`, then `03-findings.md`).
 - `STATE-log.md`: the closed steps, moved out of this file 12-18. `turns.md`: what each turn took.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
