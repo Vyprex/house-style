@@ -27,7 +27,7 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 how (agreed by the owner, 12-18).
 
 **Once, Neon and Codex, at the start of your next turn:** Opus 5.5 changed `01-scope.md` (S9 point
-8, *Done* 7–13, *Against our own bias*) and `00-process.md` (open designs, Stages 4–6) alone on 12-18,
+8, *Out of scope*, *Done* 7–13, *Against our own bias*) and `00-process.md` (open designs, Stages 4–6) alone on 12-18,
 on the owner's word. Read `git diff d793eaa -- ` those two files. Blocking points only, with
 evidence, written here for the owner. None: say so here. When both have, this paragraph goes.
 
@@ -243,6 +243,13 @@ folder. A model that finds the brief hinting at an answer says so before it desi
 ### Step 3b — Depth + verification + merge
 
 Besides S1–S14, it takes the list of where the open designs and today's system differ.
+
+**Code the projects have in common** (S2, S14; no baseline covers it). One model reads, another
+verifies: what do at least two projects do for the same reason, in screens (loading, errors, saved
+state), calls to services or behind them? The strongest evidence is the same mistake mended
+separately in two projects. For each: how alike it really is, whether a library does it, what
+sharing would cost to keep, and whether a shared rule or test case would do instead of shared code.
+*Nothing worth sharing* is a full answer.
 
 **A lead from the owner (12-18), to confirm and not to follow as an answer:** the web apps' prototypes
 differ in how they look and are controlled. *Read:* each has its own controls: Agora

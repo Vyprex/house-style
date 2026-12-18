@@ -187,11 +187,15 @@ At least, wherever the data supports them:
 
 ## Out of scope
 
-- New product features in any project, H10 and kit batches, and `kit/android/`.
+- New product features in any project, H10 and kit batches, and `kit/android/`. **Except** (12-18, left
+  to Claude by the owner) a few shared parts Stage 4 may propose, each the owner's to approve by
+  name: at least two projects need it now, it serves one of the agreed numbers, and no library or
+  simpler way does it as well. It is proven in one project's real work before a second takes it.
 - `COLLECT.md`'s run (stage 7) and redoing closed stages.
 - Staged bake-offs as primary evidence (§ Decisions 2 is not one).
 - Rebuilding apps wholesale. Project changes only as approved Stage 4 items, and per-project code
-  cleanup remains project work.
+  cleanup remains project work. An item that replaces what an app stands on (the kit, say) names in
+  the plan who moves each app, when and at what cost, or says the app stays as it is and why.
 - Changing the CLIs themselves; purchases; installing global CLIs or plugins, or changing
   `~/.claude`, `~/.gemini` or `~/.codex`, without the owner's approval.
 - Any new script or check that does not trace to a measured Stage 3 finding and justify its
