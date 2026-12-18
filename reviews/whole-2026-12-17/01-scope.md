@@ -209,3 +209,32 @@ At least, wherever the data supports them:
    `COLLECT.md`, the H9 carries and H10 resume.
 6. Stage 4 names when and how the real test runs: the next new project, or the next quality pass
    after the round, finds markedly less than the baseline.
+
+### What makes it worth it (12-18, left to Claude by the owner)
+
+The owner hopes that the full restructure, many small gains together, helps significantly, that the
+structure's own upkeep makes another of this size needless, and that managed roles and models make
+the workflows themselves better. Each is shown, not assumed:
+
+7. **Targets before building.** At the Stage 4 gate the owner agrees what *significant* is: a few
+   numbers for the whole, each with its baseline and the value aimed at. At least the owner's
+   corrections after a delivery, the owner's messages that only move work on (`go`, `continue`),
+   the plans' usage per accepted piece, and what a session reads at its start.
+8. **The design is judged whole, its parts by group.** Small gains count together: an item may be too
+   small to show alone if its group has a target. Each group says what it saves, what it costs to
+   build and to keep, and what it removes. An item that only adds, and serves no target, is left out.
+9. **Built in usable waves, all of it.** The first holds what the rest stands on and the largest
+   gains. One project then resumes ordinary work on it as the trial in real use, while the next
+   waves are built and corrected by what it shows. No wave leaves the projects half moved.
+10. **Roles are a working path, not a table.** Stage 4 designs how a piece of work goes from the
+    owner's words to accepted: who plans, builds and checks, what passes between them, what starts
+    the next, and how little the owner has to switch. The cheap form comes first (other models,
+    efforts and fresh contexts within one CLI); crossing CLIs must earn its re-reading. The fixed
+    task set (S9 point 8) runs some tasks both ways, one top model alone as today and the new path,
+    each with its whole chain counted. The path stays only for the kinds of work where it wins.
+11. **The upkeep runs before the round closes.** Stage 4 designs one small loop: the targets' numbers
+    read by a tool without a turn of its own, a line for each that calls for a step when crossed, one
+    small change, then the number read again. A rule that no longer earns its place goes by the same
+    loop. Stage 6 closes only after it has gone round once on a real case, a removal included.
+12. **A missed target** has its cause found and is mended once. Missed again, what was built for it
+    is taken out, unless the owner keeps it with a reason.
