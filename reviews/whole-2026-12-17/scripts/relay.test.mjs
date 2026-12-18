@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { CLIS, next, relay } from './relay.mjs';
+import { basename, join } from 'node:path';
+import { CLIS, GO, next, relay, start } from './relay.mjs';
 
 // Each test has its own clone and origin, and turns that are functions: no CLI is ever started.
 const top = mkdtempSync(join(tmpdir(), 'relay-'));
@@ -104,6 +104,22 @@ test('it stops at the most turns asked for, and names the next', async () => {
   const r = await run(c, [turn(c, '**Relay:** turn 4, claude')], 1);
   assert.equal(r.ran, 1);
   assert.match(r.why, /next is turn 4, claude/);
+});
+
+test('a command runs in the clone, not where the relay was started, and its ending is told', async () => {
+  const c = clone('**Relay:** turn 3, codex');
+  assert.notEqual(process.cwd(), c.root);
+  const inClone = "process.exit(require('fs').existsSync('reviews/whole-2026-12-17/STATE.md') "
+    + `&& require('path').basename(process.cwd()) === '${basename(c.root)}' ? 0 : 9)`;
+  assert.equal(await start(c.root, process.execPath, ['-e', inClone]), 0);
+  assert.equal(await start(c.root, process.execPath, ['-e', 'process.exit(7)']), 7);
+  assert.equal(await start(c.root, 'no-such-cli', []), 'ENOENT');
+});
+
+test('every CLI is told of the Relay line, in one argument', () => {
+  assert.match(GO, /^go /);
+  assert.match(GO, /\*\*Relay:\*\* line/);
+  for (const [cli, args] of Object.entries(CLIS)) assert.equal(args.filter((a) => a === GO).length, 1, cli);
 });
 
 test('no CLI is started in a mode that skips the asking', () => {

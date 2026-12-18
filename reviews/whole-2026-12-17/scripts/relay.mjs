@@ -18,10 +18,16 @@ import { fileURLToPath } from 'node:url';
 
 const STATE = 'reviews/whole-2026-12-17/STATE.md';
 
+// Said to every session, not left for it to find: a turn that forgets the line ends the relay.
+export const GO = `go (house-style's review, ${STATE}. The relay started this turn, so nobody is there to `
+  + 'answer: ask nothing in the chat. Before your last commit rewrite the **Relay:** line of STATE.md as '
+  + '*Every turn, last* there says: the next turn, or stop and why if anything waits for the owner. Then '
+  + 'commit and push, and leave nothing uncommitted.)';
+
 export const CLIS = {
-  claude: ['-p', 'go', '--model', 'claude-opus-5-5', '--effort', 'high', '--permission-mode', 'auto'],
-  agy: ['-p', 'go', '--effort', 'high', '--mode', 'auto'],
-  codex: ['exec', '--approve-for-me', 'go'],
+  claude: ['-p', GO, '--model', 'claude-opus-5-5', '--effort', 'high', '--permission-mode', 'auto'],
+  agy: ['-p', GO, '--effort', 'high', '--mode', 'auto'],
+  codex: ['exec', '--approve-for-me', GO],
 };
 
 /** What the state file says is next: { line, cli } or { stop }. */
@@ -60,9 +66,10 @@ export async function relay({ root, max, launch, say = console.log }) {
   }
 }
 
-function start(root, cli) {
+/** Runs a command in the clone, wherever the relay was started, and gives back how it ended. */
+export function start(root, command, args) {
   return new Promise((done) => {
-    const child = spawn(cli, CLIS[cli], { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] });
+    const child = spawn(command, args, { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] });
     child.on('error', (e) => done(e.code ?? 'an error'));
     child.on('exit', (code, signal) => done(code ?? signal));
   });
@@ -83,9 +90,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const why = notReady(root);
     const now = next(readFileSync(join(root, STATE), 'utf8'));
     console.log(why || now.stop ? `[relay] would not start: ${why ?? now.stop}`
-      : `[relay] would start ${now.line}: ${now.cli} ${CLIS[now.cli].join(' ')}`);
+      : `[relay] would start ${now.line}, in ${root}: ${now.cli} ${CLIS[now.cli].join(' ')}`);
   } else {
-    const { ran, why } = await relay({ root, max, launch: (cli) => start(root, cli) });
+    const { ran, why } = await relay({ root, max, launch: (cli) => start(root, cli, CLIS[cli]) });
     console.log(`\n\x07[relay] stopped after ${ran} turn(s): ${why}`);
   }
 }
