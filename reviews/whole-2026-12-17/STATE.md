@@ -69,7 +69,10 @@ Codex joins at the Stage 3 boundary (`00-process.md`, *When ChatGPT Plus (Codex)
 2. Update **Next** and `## Files` here (and `STATUS.md § Now`), commit and push.
 
 **When all three 3a files exist:** the third author to finish checks all three whole views and sets
-**Next** to:
+**Next** to the first that applies below. In comparing them, the three ran at settings that share the
+name *High* but are not matched across providers (Codex's `gpt-6.3-astra` at `high` was set on 12-17
+by analogy, not researched: S9, Stage 4), so a difference between the views is not read as a
+difference between the models alone.
 - Owner call first if any author raised a **scope-widening gap** or triggered the **conditional pause**
   (major root-cause disagreement between models or challenge to an established owner preference);
 - Otherwise **Step 3a top-up** (if any evidence gaps need new extraction scripts — one top-up round,
