@@ -40,7 +40,7 @@ never output. `events` are in time order, and `t` is epoch milliseconds.
 | `call` | `id`, `model`, `context`, `output` | one model call, a streamed call once. `context` = input + cache read + cache write |
 | `say` | `text` | the model's visible words |
 | `tool` | `id`, `tool`: `read` / `search` / `edit` / `write` / `shell` / `agent` / `other`, `path?`, `command?` | one use |
-| `result` | `id`, `ok`, `text`, `refusal`: null / `guard` / `otherHook` / `declined` / `denied`, `truncated?` | its answer, paired by `id`. `declined` is the owner's no, `denied` the CLI's own (its permission check, a blocked command). `truncated`: the record holds less than the model was given |
+| `result` | `id`, `ok`, `text`, `refusal`: null / `guard` / `otherHook` / `declined` / `denied` / `invalid`, `truncated?`, `pending?` | its answer, paired by `id`. `declined` is the owner's no, `denied` the CLI's own (its permission check, a blocked command), `invalid` a shell call that never ran because its input was wrong or a call beside it failed (counted apart, `b.invalid`). `truncated`: the record holds less than the model was given. `pending: true`, only with a null refusal: the command was started and its end is not in the answer, so it is an attempt, neither passed nor failed |
 | `warning` | — | the context hook's 150k line |
 
 `opening` = `{ instructions, skills, mcp, toolNames, agents, system, toolSchemas }` in characters,
@@ -71,6 +71,10 @@ device's files since 11-14). The points marked (both) hold for `agy` too:
   such a pair's later file may open on a large context and without its opening parts.
 - A slash command is written twice: the `<command-name>` tag counts, `commandRun` does not.
 - Claude's records hold what the model was given, a long output's preview included: never `truncated`.
+- `pending` (12-18): a result with a `backgroundTaskId` (asked for, or moved there by the CLI: about 690
+  since 11-14) and every `Monitor` that started (591).
+- `<tool_use_error>` on a shell call is `denied` after `Blocked:` (15 of 27), else `invalid` (12).
+- The CLI's own messages and side chains neither end the opening nor add to it.
 - The opening is what stands before the first call. `toolSchemas` adds the tools given whole beside
   the request and leaves out deferred ones; it is null where the request's shape was not kept.
 - Sessions ending over 14 days before window B are left out, as the git index reads no further.
@@ -167,11 +171,15 @@ the join is by time:
     "Caught by" is no finding: here it tells of planted faults.
   - *observed*: the **earliest** signal in the session since the commit before: an owner's defect
     report, a failed check, a gate's miss, or a review. The earliest, because a check failing while
-    an owner's report is being mended did not find it.
+    an owner's report is being mended did not find it. A report only the wide words tell is
+    `ownerWide`, and stands only where the span holds no other signal. With a message naming the
+    owner it gives `both`; it contradicts no message.
   - Result: `both`, `stated`, `observed`, `conflict`, `carriedOver` (the session opened on a
     resume and shows nothing), or `unclear`. The time gap is neither consent nor minutes spent.
 - **Defect report:** `strict` is the Stage 2 rubric's corrections and asking again. `wide` adds a
-  lexicon of visible faults (*gap, jumps, overlaps, cut off, misaligned, inconsistent* …). Wide holds
+  lexicon of visible faults (*gap, jumps, overlaps, cut off, misaligned, inconsistent* …). A negation
+  counts only with what a screen does or is (*doesn't open*, *isn't visible*), and *no problem* is
+  none. Wide holds
   the strict ones and is an upper bound until sampled, so the two are never added.
 - **Short approvals** split, in this order: `resume` (the session's first typed words), `signoff`
   (the words before it showed something), `answer` (the words before it asked), `continue`.
@@ -211,7 +219,8 @@ and Codex is not ranked. Settled by `topup-compare.mjs` (12-18):
   `push`, **whatever its exit code**: a piped or chained commit is refused with `is_error` false,
   which Stage 2 could not see. By reason (trailers, subject length, no body, status budget, rule 4
   text, large file, carry record, fault numbers, planted, run record, tool proof, other) and by what
-  mended it (content, message only, bypassed, none seen).
+  mended it (content, message only, bypassed, none seen). A next commit that failed or is `pending`
+  mends nothing.
 - **First reads:** everything read before the first edit, write or commit, by document class, with
   characters and the context at both ends. Tokens from characters (÷ 4) are marked as an estimate.
 - **Rules: opportunity, then evidence.** Neither figure alone is a breach.
@@ -219,7 +228,7 @@ and Codex is not ranked. Settled by `topup-compare.mjs` (12-18):
 | Rule | Opportunity | Evidence counted |
 |---|---|---|
 | 7 | a run of reads and searches over more than 5 files that the session does not later edit, the prescribed start files left out | a subagent in it or within 3 tool uses after |
-| 9 | a transcript showing after a commit since the owner's last words | numbered steps, a passing test command, a push, `STATUS.md` rewritten |
+| 9 | a transcript showing after a commit since the owner's last words | numbered steps, a passing test command, a push that went through, `STATUS.md` rewritten |
 | 11 | a session reaching 150k; apart, each return to the owner past opening + 50k (new subject or not is unknown) | calls after 150k, `STATUS.md` written after it, end context |
 | 14 | a commit adding a UI file outside the kit copy, from the commit that brought the rule into each repository, read from git (house-style 2026-12-01 19:03 UTC, Manhwara 12-01, Agora 12-02) | `own-parts.mjs` run earlier in the joined session, *Own parts* touched in the commit |
 | Stillness | a commit touching UI styles or scripts outside the kit copy | added `transition`, `animation` or `@keyframes` other than `none`; apart, a message about holding still |

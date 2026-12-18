@@ -23,19 +23,30 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next — Step 3a top-up, turn 4, second half. Opus 5.5 (`go` in `claude`)** mends its own
-scripts: Neon's B1–B6 (`03-topup-review-neon.md`) and the three shared fields Codex's B1–B3
-need, all settled in the table of `03-topup-review-opus.md` (read that first; the C/D scripts
-need no second reading). Each mend gets a case seen failing first and its fault in
-`topup-plant.mjs` (`ab`, `git`, `claude`). Update the contract for `a.commits`, `b.rule14.rows`,
-episode `hashes`, `pending`, `invalid` and `ownerWide`. Then, one at a time:
-1. **Neon (`go` in `agy`)** checks those mends against its six points, then mends Codex's B1–B5
-   (`03-topup-review-codex.md`) on the new fields.
+**Next — Step 3a top-up, turn 4, the git half. Opus 5.5 (`go` in `claude`)** mends
+`topup-git.mjs`: Neon's B1–B4, Codex's B1 (`a.commits`) and B2 (episode `hashes`, an unmatched
+confirmation kept), and N1's `phase` after a deferral. All are settled in the table of
+`03-topup-review-opus.md`. **Read only** that table, B1–B4 and N1 in `03-topup-review-neon.md`,
+B1–B2 in `03-topup-review-codex.md`, `topup-git.mjs` with its test, and the `git` list of
+`topup-plant.mjs`: reading everything took the last session past 150k. Each mend gets a case seen
+failing first and its fault in that list. Add `a.commits`, `b.rule14.rows` and `hashes` to the
+contract's *Output*. Then, one at a time:
+1. **Neon (`go` in `agy`)** checks the mends against its six points, then mends Codex's B1–B5
+   (`03-topup-review-codex.md`) on the new fields: `pending: true` for `RUNNING` and refusal
+   `invalid` for `INVALID` in `topup-agy.mjs`. In `topup-compare.mjs`, decide how a finder's
+   `ownerWide` is counted: today it is not `owner`.
 2. **Codex (`go` in `codex`)** checks Neon's mends against its five points, mends Opus's B1
    (`03-topup-review-opus.md`) and runs `topup-runners.mjs` once more for
    `data/topup-runners.json`.
 3. One extraction per source on this device: Claude, `agy`, then `topup-compare.mjs`. The
    older device's two readers go into `DEVICES.md` § `older`. Then turn 5.
+
+Turn 4, shared half done (12-18, Opus 5.5): Neon's B5 and B6, Codex's B3 on the shared and Claude
+side, and N2/N3 as the table takes them, in `topup-ab.mjs`, `topup-claude.mjs` and `finderOf`. New
+cases seen failing first, then all seven suites passed (68/68). Plants: ab 38, claude 46, git 24:
+108 ran, 108 caught, 0 missed. Beyond the table: a negation still counts with a screen's verb
+(*doesn't open*), as without it wide would be no upper bound; a push or commit whose failure a pipe
+hid counts as failed; a side chain's records add nothing to the opening. No live extraction.
 
 Turn 4, first half done (12-18, Opus 5.5): `03-topup-review-opus.md`, one blocking point (C
 calls Manhwara's desktop tests unlinked though `gradlew build` runs them) and four notes. The

@@ -295,10 +295,11 @@ export function statedFinders(message) {
   return STATED.filter(([, re]) => re.test(flat)).map(([who]) => who);
 }
 
-/** The two sources kept apart, and what they come to together. */
+/** The two sources kept apart, and what they come to together; wide words contradict no message. */
 export function finderOf(stated, observed, carriedOver) {
   const said = stated.length > 1 ? 'several' : stated[0] ?? null;
-  const result = said && observed ? (stated.includes(observed) ? 'both' : 'conflict')
+  const agrees = stated.includes(observed === 'ownerWide' ? 'owner' : observed);
+  const result = said && observed ? (agrees ? 'both' : observed === 'ownerWide' ? 'stated' : 'conflict')
     : said ? 'stated' : observed ? 'observed' : carriedOver ? 'carriedOver' : 'unclear';
   return { result, stated: said, observed };
 }

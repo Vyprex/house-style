@@ -23,7 +23,8 @@ const AGENT_WITHIN = 3; // a subagent this many tool uses after a wide read stil
 
 const VIA = ['typed', 'queued', 'question'];
 const TOOLS = ['read', 'search', 'edit', 'write', 'shell', 'agent', 'other'];
-const REFUSALS = [null, 'guard', 'otherHook', 'declined', 'denied']; // the owner declines, the CLI itself denies
+// The owner declines, the CLI itself denies; `invalid` never ran because its input or a sibling failed.
+const REFUSALS = [null, 'guard', 'otherHook', 'declined', 'denied', 'invalid'];
 export const OPENING_PARTS = ['instructions', 'skills', 'mcp', 'toolNames', 'agents', 'system', 'toolSchemas'];
 
 // ---------------------------------------------------------------------------------------------
@@ -40,7 +41,9 @@ const EVENT_CHECKS = {
     isText(e.id) && TOOLS.includes(e.tool) &&
     (e.path === undefined || isText(e.path)) && (e.command === undefined || isText(e.command)) &&
     (e.tool !== 'shell' || isText(e.command)),
-  result: (e) => isText(e.id) && typeof e.ok === 'boolean' && isText(e.text) && REFUSALS.includes(e.refusal),
+  result: (e) =>
+    isText(e.id) && typeof e.ok === 'boolean' && isText(e.text) && REFUSALS.includes(e.refusal) &&
+    (e.pending === undefined || (e.pending === true && e.refusal === null)),
   warning: () => true,
 };
 
@@ -110,6 +113,7 @@ export function segmentsOf(command) {
   let word = '';
   let started = false;
   let quote = '';
+  let inner = 0; // a '(' within a word, as $( has, whose ')' stays with it
   const endWord = () => {
     if (started) words.push(word);
     word = '';
@@ -151,9 +155,11 @@ export function segmentsOf(command) {
       endSegment();
     } else if (/\s/.test(ch)) {
       endWord();
-    } else if ((ch === '(' || ch === ')') && !started) {
+    } else if (ch === '(' ? !started : ch === ')' && !inner) {
       endSegment();
     } else {
+      if (ch === '(') inner++;
+      if (ch === ')') inner--;
       word += ch;
       started = true;
     }
@@ -238,8 +244,10 @@ export function readTargets(e) {
     if (READERS.has(name)) out.push(...plain.filter((w) => !w.startsWith('-') && FILE_LIKE.test(normPath(w))));
     else if (PATTERN_READERS.has(name)) {
       if (name === 'sed' && plain.some((w) => /^-[Enrsu]*i|^--in-place/.test(w))) continue;
-      // With -e or -f the word after it is the pattern; else the first word is. jq's -e takes none.
-      const takes = (w) => name !== 'jq' && /^-[A-Za-z]*[ef]$|^--(?:regexp|expression|file)$/.test(w ?? '');
+      // With -e or -f the word after it is the pattern; else the first word is. jq's -e takes none,
+      // and PowerShell's own command names it -Pattern.
+      const option = ['select-string', 'sls'].includes(name) ? /^-pattern$/i : /^-[A-Za-z]*[ef]$|^--(?:regexp|expression|file)$/;
+      const takes = (w) => name !== 'jq' && option.test(w ?? '');
       const given = plain.some(takes);
       const files = plain.filter((w, i) => !w.startsWith('-') && !takes(plain[i - 1]));
       out.push(...(given ? files : files.slice(1)).filter((w) => FILE_LIKE.test(normPath(w))));
@@ -345,7 +353,8 @@ export function docClass(path) {
 // The owner's words
 
 // Words for a visible fault, beside the Stage 2 rubric's corrections: an upper bound until sampled.
-export const VISIBLE_FAULT_RE = /\b(?:gaps?|jump(?:s|ed|ing|y)?|shift(?:s|ed|ing)|flicker(?:s|ed|ing)?|overlap(?:s|ped|ping)?|cut\s?off|clipped|mis-?align(?:ed|ment)|off[- ]?cent(?:er|re)(?:ed)?|not\s+(?:aligned|cent(?:er|re)ed|working|showing|visible|consistent)|inconsisten(?:t|cy)|too\s+(?:big|small|wide|narrow|close|far|long|short|much|many|tall|cluttered|packed|slow|fast|dark|bright)|weird|strange|odd(?:ly)?|ugly|blurry|cluttered|unclustered|missing|doesn'?t|didn'?t|does\s+not|did\s+not|isn'?t|can'?t\s+(?:see|click|read|find|scroll)|stuck|lag(?:s|gy|ging)?|bugs?|bugg(?:y|ed)|issues?|problems?|wrong|broken|redundant|unnecessary)\b/i;
+// A negation counts with what a screen does or is, never alone, and "no problem" is none.
+export const VISIBLE_FAULT_RE = /\b(?:gaps?|jump(?:s|ed|ing|y)?|shift(?:s|ed|ing)|flicker(?:s|ed|ing)?|overlap(?:s|ped|ping)?|cut\s?off|clipped|mis-?align(?:ed|ment)|off[- ]?cent(?:er|re)(?:ed)?|not\s+(?:aligned|cent(?:er|re)ed|working|showing|visible|consistent)|inconsisten(?:t|cy)|too\s+(?:big|small|wide|narrow|close|far|long|short|much|many|tall|cluttered|packed|slow|fast|dark|bright)|weird|strange|odd(?:ly)?|ugly|blurry|cluttered|unclustered|missing|(?:do(?:es)?n'?t|didn'?t|do(?:es)?\s+not|did\s+not)\s+(?:\w+ly\s+)?(?:work|show|appear|open|close|load|fit|align|line\s+up|match|respond|update|move|scroll|stay|look)|(?:isn'?t|aren'?t)\s+(?:\w+ly\s+)?(?:aligned|cent(?:er|re)ed|working|showing|visible|consistent|right)|can'?t\s+(?:see|click|read|find|scroll)|stuck|lag(?:s|gy|ging)?|bugs?|bugg(?:y|ed)|(?<!\b(?:no|not\s+an?|without(?:\s+any)?)\s+(?:(?:more|other|further|big|real)\s+)?)(?:issues?|problems?)|wrong|broken|redundant|unnecessary)\b/i;
 // Words about holding still (the Stillness rule), counted apart from faults.
 export const STILL_RE = /\b(?:jump(?:s|ed|ing|y)?|shift(?:s|ed|ing)|flicker(?:s|ed|ing)?|hold(?:s|ing)?\s+still|stay(?:s)?\s+(?:still|put|in\s+place)|mov(?:es|ing)\s+(?:around|when|while|on\s+hover)|steady|bounc(?:e|es|ing)|jitter(?:s|y|ing)?)\b/i;
 
@@ -416,7 +425,7 @@ function nextWords(m) {
 // ---------------------------------------------------------------------------------------------
 // Checks, gates and commits in a session
 
-const TEST_RE = /\bfaults?(?:-\w+)*\.(?:mjs|sh)\b|\.test\.mjs\b|\bnode\s+--test\b|\bnpm\s+(?:run\s+)?(?:test|check|build)\b|\bgradlew\b|\bplaywright\b|\btests\/\S+\.(?:mjs|sh)\b|\bcheck-shared\b|\b(?:align|tokens|kit-parts|closing-layout)\.mjs\b/i;
+const TEST_RE = /\bfaults?(?:-\w+)*\.(?:mjs|sh)\b|\.test\.mjs\b|\bnode\s+--test\b|\bnpm\s+(?:run\s+)?(?:test|check|build)\b|\bgradlew\b|\bplaywright\b|\btests[\\/]\S+\.(?:mjs|sh)\b|\bcargo\s+test\b|(?<!\binstall\b[^\n;|&]*)\bpytest\b(?!\.)|\bcheck-shared\b|\b(?:align|tokens|kit-parts|closing-layout)\.mjs\b/i;
 const GATE_RE = /\bfaults?(?:-\w+)*\.(?:mjs|sh)\b|\S\.log\b/i;
 const FAIL_WORD_RE = /\b(?:FAIL(?:ED|URE|URES)?)\b(?!\s*[:=]?\s*0\b)|\bAssertionError\b|^not ok \d/m;
 const FAIL_COUNT_RE = /\b[1-9]\d*\s+(?:failed|failing|failures?|off)\b|^# fail [1-9]/im;
@@ -446,9 +455,15 @@ function written(use) {
 }
 const writesRepo = (use) => written(use).some((p) => placeOf(p) === 'repo');
 const hasRun = (use) => use.result !== null && use.result.refusal === null;
-const failed = (use) => hasRun(use) && (!use.result.ok || FAIL_WORD_RE.test(use.result.text) || FAIL_COUNT_RE.test(use.result.text));
+/** It ran to its end: a command still running has neither passed nor failed. */
+const hasEnded = (use) => hasRun(use) && !use.result.pending;
+const failed = (use) => hasEnded(use) && (!use.result.ok || FAIL_WORD_RE.test(use.result.text) || FAIL_COUNT_RE.test(use.result.text));
 const isCheck = (use) => use.tool === 'shell' && TEST_RE.test(withoutHeredocs(use.command)) && !onlyLooks(use.command);
 const HOOK_LINE_RE = /^\s*(?:pre-commit|commit-msg): /m;
+// Git's own failures, which a pipe hides from the exit code.
+const GIT_FAILED_RE = /^\s*! \[|^(?:fatal|error): /m;
+const gitWentThrough = (use) =>
+  hasEnded(use) && use.result.ok && !HOOK_LINE_RE.test(use.result.text) && !GIT_FAILED_RE.test(use.result.text);
 
 /** The commits a session called for, each with the span the commit must lie in (topup-git.mjs). */
 export function commitCalls(session) {
@@ -468,16 +483,16 @@ export function commitCalls(session) {
 }
 
 /**
- * What could have found a fault, in time order: the owner's report, a failed check, a gate's miss,
- * a review read. A check made to fail on purpose counts as a failed check: the records cannot tell.
+ * What could have found a fault, in time order: the owner's report (`ownerWide` where only the wide
+ * words tell it), a failed check, a gate's miss, a review read. A check made to fail on purpose counts as a failed check: the records cannot tell.
  */
 export function findSignals(session) {
   const out = [];
   for (const m of ownerMessages(session)) {
-    if (!m.question && m.wide) out.push({ t: m.t, who: 'owner', strict: m.strict });
+    if (!m.question && m.wide) out.push({ t: m.t, who: m.strict ? 'owner' : 'ownerWide' });
   }
   for (const u of toolUses(session)) {
-    if (u.tool === 'shell' && hasRun(u)) {
+    if (u.tool === 'shell' && hasEnded(u)) {
       const missed = GATE_RE.test(u.command) && parseFaultRunsInText(u.result.text).some((r) => r.missed > 0);
       if (missed) out.push({ t: u.result.t, who: 'gate' });
       else if (isCheck(u) && failed(u)) out.push({ t: u.result.t, who: 'check' });
@@ -489,9 +504,13 @@ export function findSignals(session) {
   return out.sort((a, b) => a.t - b.t);
 }
 
-/** Who found it, by the record: the earliest signal after `from` and before `to`, or null. */
+/**
+ * Who found it, by the record: the earliest signal after `from` and before `to`, or null. The wide
+ * words are an upper bound, so a report by them alone stands only where nothing else does.
+ */
 export function observedFinder(signals, from, to) {
-  return signals.find((s) => s.t > from && s.t < to)?.who ?? null;
+  const open = signals.filter((s) => s.t > from && s.t < to);
+  return (open.find((s) => s.who !== 'ownerWide') ?? open[0])?.who ?? null;
 }
 
 /** True when the session opens on a resume and gives no signal before `to`. */
@@ -614,7 +633,7 @@ export function gitRefusals(session) {
           break;
         }
         content ||= writesRepo(next);
-        if (!HOOK_LINE_RE.test(next.result.text)) {
+        if (gitWentThrough(next)) {
           mend = content ? 'content' : 'messageOnly';
           break;
         }
@@ -718,8 +737,8 @@ export function showings(session) {
         next: nextWords(messages[n]),
         afterCommit: commits.some((c) => c.index > from && c.index < to),
         numberedSteps: NUMBERED_RE.test(last.text),
-        testsPassed: turn.some((u) => isCheck(u) && hasRun(u) && !failed(u)),
-        pushed: turn.some((u) => u.tool === 'shell' && hasRun(u) && gitCalls(u.command).some((c) => c.verb === 'push')),
+        testsPassed: turn.some((u) => isCheck(u) && hasEnded(u) && !failed(u)),
+        pushed: turn.some((u) => u.tool === 'shell' && gitWentThrough(u) && gitCalls(u.command).some((c) => c.verb === 'push')),
         statusRewritten: turn.some((u) => writesStatus(u)),
       });
     }
@@ -812,6 +831,7 @@ export function aggregate(sessions) {
     otherHookRefusals: 0,
     declined: 0,
     denied: 0,
+    invalid: 0,
     opening: Object.fromEntries(OPENING_PARTS.map((p) => [p, []])),
     firstReads: { reachedWork: 0, truncated: 0, byClass: {}, openingContext: [], contextAtWork: [], characters: [] },
     rule7: { opportunities: 0, withAgent: 0, files: [] },
@@ -877,6 +897,7 @@ export function aggregate(sessions) {
       if (e.refusal === 'otherHook') b.otherHookRefusals++;
       if (e.refusal === 'declined') b.declined++;
       if (e.refusal === 'denied') b.denied++;
+      if (e.refusal === 'invalid') b.invalid++;
     }
     for (const w of wideReads(s).filter((x) => x.t >= WINDOW_B)) {
       b.rule7.opportunities++;

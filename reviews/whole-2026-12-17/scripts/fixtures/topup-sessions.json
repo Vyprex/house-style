@@ -154,6 +154,7 @@
   "otherHookRefusals": 0,
   "declined": 0,
   "denied": 0,
+      "invalid": 0,
   "opening": {
    "instructions": {
     "recorded": 3,

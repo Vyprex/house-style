@@ -150,6 +150,8 @@ test('who refused a tool, told by the error\'s first words', () => {
     ['PowerShell', 'Permission to use PowerShell with command x has been denied.', true, 'denied'],
     ['PowerShell', 'Remove-Item on system path \'x\' is blocked. This path is protected.', true, 'denied'],
     ['Bash', '<tool_use_error>Blocked: sleep 60 followed by: node --test</tool_use_error>', true, 'denied'],
+    ['Bash', '<tool_use_error>InputValidationError: Bash failed</tool_use_error>', true, 'invalid'],
+    ['Bash', '<tool_use_error>Sibling tool call errored</tool_use_error>', true, 'invalid'],
     ['Edit', '<tool_use_error>String to replace not found in file.</tool_use_error>', true, null],
     ['Bash', `Exit code 1\n${guard}`, true, null],
     ['Read', guard, undefined, null],
@@ -160,7 +162,18 @@ test('who refused a tool, told by the error\'s first words', () => {
   assert.deepEqual(results.map((e) => e.refusal), cases.map((c) => c[3]));
   assert.deepEqual(results.map((e) => e.ok), cases.map((c) => !c[2]));
   assert.equal(results[0].text, 'Do not edit files in place with sed -i (x).');
-  assert.equal(results[9].text, cases[9][1]);
+  assert.equal(results[11].text, cases[11][1]);
+});
+
+test('a command sent to the background, or watched, is pending', () => {
+  const started = (name, text, toolUseResult, err) => readOne([
+    reply(T + 1, 'm1', [use('t1', name, { command: 'npm test' })]),
+    result(T + 2, 't1', text, err, { toolUseResult }),
+  ]).at(-1).pending;
+  assert.equal(started('Bash', 'Command running in background with ID: b1.', { stdout: '', backgroundTaskId: 'b1' }), true);
+  assert.equal(started('Monitor', 'Monitor started (task m1)', { taskId: 'm1' }), true);
+  assert.equal(started('Bash', '94 passed', { stdout: '94 passed' }), undefined);
+  assert.equal(started('Monitor', 'PreToolUse:Monitor hook error: Do not watch logs with tail -f', 'Error: x', true), undefined);
 });
 
 test('each tool has its kind, its path and its command', () => {
@@ -230,6 +243,13 @@ test('the opening: what stands before the first call, null where nothing was rec
   const tools = [{ name: 'A' }];
   const whole = openingOf([...start, shape(T - 1, [{ text: '123' }], tools), shape(T - 1, [{ text: '12345' }], []), first]);
   assert.deepEqual([whole.system, whole.toolSchemas], [3, 50 + JSON.stringify(tools).length]);
+  // Neither the CLI's own message nor a side chain's is the first call, and a prompt may be one string.
+  const own = reply(T - 12, 'm9', [{ type: 'text', text: 'API Error' }], { model: '<synthetic>' });
+  const side = { ...reply(T - 11, 'm8', []), isSidechain: true };
+  assert.deepEqual(openingOf([own, side, ...start, first]), { ...none, mcp: 0, toolNames: 4, agents: 5, system: 6 });
+  const aside = { ...att(T - 9, { type: 'skill_listing', content: 'not its own' }), isSidechain: true };
+  assert.equal(openingOf([aside, first]).skills, null);
+  assert.equal(openingOf([att(T - 9, { type: 'prompt_snapshot', systemPrompt: '1234' }), first]).system, 4);
 });
 
 test('sessions left out are counted, copied records taken once', () => {

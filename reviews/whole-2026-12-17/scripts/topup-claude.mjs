@@ -53,7 +53,9 @@ function refusalOf(text, tool) {
   if (HOOK_RE.test(text)) return isGuardText(text) ? 'guard' : 'otherHook';
   if (/^The user doesn't want to (?:proceed|take this action)/.test(text)) return 'declined';
   if (/^Permission (?:for this action was|to use \S+[\s\S]* has been) denied|^[^\n]* on system path [^\n]* is blocked/.test(text)) return 'denied';
-  return tool === 'shell' && text.startsWith('<tool_use_error>') ? 'denied' : null;
+  // A command the CLI blocked; its other errors here are a wrong input or a sibling's failure.
+  if (tool === 'shell' && text.startsWith('<tool_use_error>')) return text.startsWith('<tool_use_error>Blocked:') ? 'denied' : 'invalid';
+  return null;
 }
 
 /** The opening's parts in characters, from the records before the first call; null where none is there. */
@@ -63,6 +65,7 @@ function openingOf(records) {
   let prompt = null;
   let shape = null;
   for (const o of records) {
+    if (o.isSidechain || o.message?.model === '<synthetic>') continue; // not this session's, or no call
     if (o.type === 'assistant') break;
     if (o.type === 'api-request-shape') shape ??= o.shape;
     const a = o.type === 'attachment' ? o.attachment : null;
@@ -79,7 +82,7 @@ function openingOf(records) {
   }
   if (shape?.tools) add('toolSchemas', lengthOf([shape.tools.filter((t) => !t.defer_loading)]));
   else opening.toolSchemas = null; // the surfaced ones alone are not the whole
-  const system = shape?.system ? list(shape.system).map((x) => x.text ?? '') : prompt;
+  const system = shape?.system ? list(shape.system).map((x) => x.text ?? '') : isText(prompt) ? [prompt] : prompt;
   if (system) add('system', lengthOf(system));
   return opening;
 }
@@ -113,15 +116,17 @@ function eventsOf(records, dropped) {
     }
   };
 
-  const readResult = (t, x, answers) => {
+  const readResult = (t, x, more) => {
     if (!tools.has(x.tool_use_id)) return bump(dropped, 'resultsWithoutUse');
     const name = tools.get(x.tool_use_id);
     const text = textOf(x.content);
     const ok = !x.is_error;
     const refusal = ok ? null : refusalOf(text, TOOL_KINDS[name]);
-    events.push({ t, kind: 'result', id: x.tool_use_id, ok, text: refusal ? text.replace(HOOK_RE, '') : text, refusal });
+    // Sent to the background, by its call or by the CLI, or watched: the answer is only that it started.
+    const pending = ok && TOOL_KINDS[name] === 'shell' && (name === 'Monitor' || isText(more?.backgroundTaskId));
+    events.push({ t, kind: 'result', id: x.tool_use_id, ok, text: refusal ? text.replace(HOOK_RE, '') : text, refusal, ...(pending ? { pending } : {}) });
     if (name !== 'AskUserQuestion' || !ok) return;
-    const words = [...Object.values(answers?.answers ?? {}).flat(), ...Object.values(answers?.annotations ?? {}).map((n) => n?.notes)];
+    const words = [...Object.values(more?.answers ?? {}).flat(), ...Object.values(more?.annotations ?? {}).map((n) => n?.notes)];
     ownerSays(t, words.filter(isText).join('\n'), 'question');
   };
 

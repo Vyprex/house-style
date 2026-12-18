@@ -188,7 +188,8 @@ test('the join: window by repository, interval, ambiguous, unmatched', () => {
 
 test('finders: both sources kept apart, the signal since the commit before', () => {
   const list = tg.findFinders(index(), sessions);
-  assert.deepEqual(bySubject(list, 'Cards keep').finder, { result: 'both', stated: 'owner', observed: 'owner' });
+  // The owner's words there are a report by the wide lexicon alone, so the failed check stands.
+  assert.deepEqual(bySubject(list, 'Cards keep').finder, { result: 'conflict', stated: 'owner', observed: 'check' });
   // The owner's report and the failed check came before the last commit, so nothing is observed.
   assert.deepEqual(bySubject(list, 'Fix the cut').finder, { result: 'stated', stated: 'check', observed: null });
   assert.equal(bySubject(list, 'Cards for').finder, undefined);
@@ -197,6 +198,11 @@ test('finders: both sources kept apart, the signal since the commit before', () 
   assert.deepEqual(tg.statedFinders('19 ran, 19 caught, 0 missed'), []);
   assert.deepEqual(tg.finderOf(['check'], 'owner', false).result, 'conflict');
   assert.deepEqual(tg.finderOf(['check', 'owner'], 'owner', false), { result: 'both', stated: 'several', observed: 'owner' });
+  assert.deepEqual(tg.finderOf(['owner'], 'owner', false).result, 'both');
+  // Wide words agree with a message naming the owner, and contradict none.
+  assert.deepEqual(tg.finderOf(['owner'], 'ownerWide', false), { result: 'both', stated: 'owner', observed: 'ownerWide' });
+  assert.deepEqual(tg.finderOf(['check'], 'ownerWide', false).result, 'stated');
+  assert.deepEqual(tg.finderOf([], 'ownerWide', false).result, 'observed');
   assert.deepEqual(tg.finderOf([], null, true).result, 'carriedOver');
   assert.deepEqual(tg.finderOf([], null, false).result, 'unclear');
 });
@@ -245,7 +251,7 @@ test('the report: windows, rows, rules, and nothing of the input', () => {
   const total = (key) => Object.values(out.a.git).reduce((n, c) => n + c[key], 0);
   assert.equal(total('commits'), 10 + 7); // no Start, no merge
   assert.deepEqual(out.a.git['Agora|2026-12-H1|checks_and_tests'].byJoin, { window: 3, interval: 1 });
-  const row = out.a.rows.find((r) => r.finder?.result === 'both');
+  const row = out.a.rows.find((r) => r.finder?.result === 'conflict');
   assert.deepEqual([row.project, row.unit, row.roles, row.join, row.when], ['Agora', 'screen-3', ['rework'], 'window', '2026-12-H1']);
   assert.equal(out.a.rows.length, 8);
   assert.deepEqual(out.a.episodes.byProject, { Agora: { corrected: 1 }, Manhwara: { deferred: 1, unmatched: 1 } });

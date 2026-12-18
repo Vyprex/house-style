@@ -66,6 +66,8 @@ test('a session breaking the contract is named and never counted', () => {
     (s) => { s.events.find((e) => e.kind === 'owner').via = 'guessed'; },
     (s) => { s.events.find((e) => e.kind === 'result').id = 'nobody'; },
     (s) => { s.events.find((e) => e.kind === 'result').refusal = undefined; },
+    (s) => { s.events.find((e) => e.kind === 'result').pending = 'yes'; },
+    (s) => { Object.assign(s.events.find((e) => e.refusal === 'guard'), { pending: true }); },
     (s) => { const c = s.events.filter((e) => e.kind === 'call'); c[1].id = c[0].id; },
   ];
   for (const [i, change] of broken.entries()) {
@@ -82,6 +84,12 @@ test('files read and written are found in both shells\' commands', () => {
   assert.deepEqual(reads('grep -n "x.y" src/a.ts src/b.ts'), ['src/a.ts', 'src/b.ts']);
   assert.deepEqual(reads('grep -e "x.y" src/a.ts'), ['src/a.ts']);
   assert.deepEqual(reads('Get-Content "docs\\a.md" -TotalCount 20'), ['docs\\a.md']);
+  // PowerShell names its pattern, before or after the file.
+  assert.deepEqual(reads('Select-String -Path a.js -Pattern x'), ['a.js']);
+  assert.deepEqual(reads('Select-String -Pattern x.y -Path a.js -CaseSensitive b.js'), ['a.js', 'b.js']);
+  assert.deepEqual(reads('Select-String x.y a.js'), ['a.js']);
+  assert.deepEqual(reads('(cat a.md)'), ['a.md']);
+  assert.deepEqual(ab.segmentsOf('(npm test); cp $(ls x) out'), [['npm', 'test'], ['cp', '$(ls', 'x)', 'out']]);
   assert.deepEqual(reads("sed -i 's/a/b/' ui/app.js"), []);
   assert.deepEqual(reads("cat > notes.md <<'EOF'\ncat STATUS.md\nEOF"), []);
   const writes = (c) => ab.writeTargets(c).map((p) => [p, ab.placeOf(p)]);
@@ -116,7 +124,42 @@ test('what the CLI denied or an edit that failed wrote nothing, and is no failed
   const denied = ran('shell', { command: 'node --test a.test.mjs' }, false, 'denied');
   assert.deepEqual(ab.findSignals(denied), []);
   const { b } = ab.aggregate([denied]);
-  assert.deepEqual([b.denied, b.declined, b.otherHookRefusals, b.guard.total], [1, 0, 0, 0]);
+  assert.deepEqual([b.denied, b.invalid, b.declined, b.otherHookRefusals, b.guard.total], [1, 0, 0, 0, 0]);
+  // A call that never ran because its input was wrong is neither a denial nor a failed check.
+  const invalid = ran('shell', { command: 'node --test a.test.mjs' }, false, 'invalid');
+  assert.deepEqual(ab.findSignals(invalid), []);
+  const counted = ab.aggregate([invalid]).b;
+  assert.deepEqual([counted.denied, counted.invalid], [0, 1]);
+});
+
+test('a command still running has neither passed nor failed; a push counts where it went through', () => {
+  const shown = (command, result) => {
+    const s = copy(one);
+    s.events = [
+      { t: 1, kind: 'tool', id: 'a', tool: 'shell', command },
+      { t: 2, kind: 'result', id: 'a', ok: true, text: '', refusal: null, ...result },
+      { t: 3, kind: 'say', text: 'Please have a look.' },
+    ];
+    assert.deepEqual(ab.checkSession(s), []);
+    const [x] = ab.showings(s);
+    return { tests: x.testsPassed, pushed: x.pushed, who: ab.findSignals(s).map((f) => f.who), kind: ab.workKind(s) };
+  };
+  assert.deepEqual(shown('npm test', {}), { tests: true, pushed: false, who: [], kind: 'checks_and_tests' });
+  assert.deepEqual(shown('npm test', { pending: true }), { tests: false, pushed: false, who: [], kind: 'checks_and_tests' });
+  assert.deepEqual(shown('npm test', { pending: true, text: '1 failed' }).who, []);
+  assert.deepEqual(shown('node faults.mjs', { pending: true, text: '20 ran, 18 caught, 2 missed' }).who, []);
+  const pushed = (result) => shown('git push -q 2>&1 | tail -3', result).pushed;
+  assert.equal(pushed({}), true);
+  assert.equal(pushed({ ok: false }), false);
+  assert.equal(pushed({ pending: true }), false);
+  assert.equal(pushed({ text: ' ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs' }), false);
+  assert.equal(pushed({ text: 'pre-commit: STATUS.md is over its budget' }), false);
+});
+
+test('a visible fault is said of something, not any negation', () => {
+  const wide = (text) => ab.readOwnerText(text).wide;
+  for (const text of ['no problem, take the next part', 'there are no other issues', "I didn't try that yet", "it doesn't need to be in this part", "that isn't for now"]) assert.equal(wide(text), false, text);
+  for (const text of ['the issue is in the header', "the menu doesn't open", 'the two rows do not line up', "the label isn't visible", 'there is a gap']) assert.equal(wide(text), true, text);
 });
 
 test('a short approval is sorted by what stood before it', () => {
@@ -136,6 +179,11 @@ test('the finder is the earliest signal, a failed check and a gate\'s miss told 
   assert.equal(ab.observedFinder(signals, -Infinity, Infinity), 'owner');
   assert.equal(ab.observedFinder(signals, signals[0].t, Infinity), 'check');
   assert.equal(ab.observedFinder(signals, signals[1].t, Infinity), null);
+  // A report by the wide words alone gives way to any other signal, whichever came first.
+  assert.deepEqual(ab.findSignals(one).map((s) => s.who), ['ownerWide']);
+  const at = (t, who) => ({ t, who });
+  assert.equal(ab.observedFinder([at(1, 'ownerWide'), at(2, 'check'), at(3, 'owner')], 0, 9), 'check');
+  assert.equal(ab.observedFinder([at(1, 'ownerWide'), at(2, 'check')], 0, 2), 'ownerWide');
   const run = (command, text, ok = true) => {
     const s = copy(two);
     s.events = [{ t: 1, ...shell(command) }, { t: 2, kind: 'result', id: 'x', ok, text, refusal: null }];
@@ -146,6 +194,8 @@ test('the finder is the earliest signal, a failed check and a gate\'s miss told 
   assert.deepEqual(run('npm test', '94 passed, 0 failed'), []);
   assert.deepEqual(run('npm test', '93 passed, 1 failed'), ['check']);
   assert.deepEqual(run('cat tests/a.test.mjs', 'throw new AssertionError'), []);
+  for (const command of ['node tests\\run.mjs', 'cargo test', 'python -m pytest -q', '(npm test)']) assert.deepEqual(run(command, '1 failed'), ['check'], command);
+  assert.deepEqual(run('pip install -q pytest', '1 failed'), []);
   assert.deepEqual(run('cat reviews/x/part.md', 'text'), ['review']);
   assert.ok(ab.isCarriedOver(one, [], Infinity));
   assert.ok(!ab.isCarriedOver(three, [], Infinity));
@@ -156,9 +206,9 @@ test('a refused commit is mended in its content, its message, past the hook, or 
   const mend = (...steps) => {
     const s = copy(one);
     let t = 0;
-    s.events = [['git commit -qm a', refusal], ...steps].flatMap(([c, text = ''], i) => [
+    s.events = [['git commit -qm a', refusal], ...steps].flatMap(([c, text = '', more = {}], i) => [
       { t: ++t, kind: 'tool', id: `u${i}`, ...(c.startsWith('edit ') ? { tool: 'edit', path: c.slice(5) } : { tool: 'shell', command: c }) },
-      { t: ++t, kind: 'result', id: `u${i}`, ok: true, text, refusal: null },
+      { t: ++t, kind: 'result', id: `u${i}`, ok: true, text, refusal: null, ...more },
     ]);
     return ab.gitRefusals(s)[0];
   };
@@ -169,6 +219,11 @@ test('a refused commit is mended in its content, its message, past the hook, or 
   assert.equal(mend(['git commit -qm b', refusal], ['edit STATUS.md'], ['git commit -qm b']).mend, 'content');
   assert.equal(mend(['edit /tmp/m.txt'], ['git commit -qF /tmp/m.txt']).mend, 'messageOnly');
   assert.equal(mend(['git commit --no-verify -qm a']).mend, 'bypassed');
+  // A commit that failed on something else, or is not known to have been made, mends nothing.
+  assert.equal(mend(['git commit -qm b', 'nothing to commit', { ok: false }]).mend, 'noneSeen');
+  assert.equal(mend(['git commit -qm b | tail -3', 'fatal: unable to write']).mend, 'noneSeen');
+  assert.equal(mend(['git commit -qm b', '', { pending: true }]).mend, 'noneSeen');
+  assert.equal(mend(['git commit -qm b', '', { ok: false }], ['edit STATUS.md'], ['git commit -qm b']).mend, 'content');
 });
 
 test('a wide read leaves out the start files and what the session edits later', () => {
