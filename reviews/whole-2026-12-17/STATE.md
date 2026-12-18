@@ -23,12 +23,55 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next:** **Step 3a — Blind whole views**, continued: **Codex (`go` in `codex`)** writes
-`03-whole-codex.md` blind (and as the third author to finish, checks all three whole views and sets
-**Next** per the dispatch rule below). Opus 5.5's part (`03-whole-opus.md`, confirming the two Stage
-2d mends: B1 raw 17,997 upper bound, four restating commits, ceiling ≤ 8,910 ran / ≤ 88 missed; B2
-12.5–97.3% range, five of eight at ≥ 82.4%) and Neon's part (`03-whole-neon.md`, blind) are done
-(2026-12-18).
+**Next — owner call. Stop here until answered.** All three 3a views committed blind on 12-18.
+Codex compared them after pushing `41cb0b7`. All three raise scope questions and challenge
+standing practice. Record the owner's answers below before dispatching the one 3a top-up.
+No 3b, planning, changes to standing rules or resumption of paused work yet.
+
+### Owner call after the blind views
+
+All three want earlier checks of what reaches the owner, simpler updates, less repeated
+handover work and independent eyes where mistakes cost most. Opus emphasises fixing after
+the fact, Neon enforcing process over product, Codex gaps between component checks and use.
+These can coexist. One consequential split remains over Agora. The three High settings
+are unmatched. These are hypotheses for verification, not findings merged ahead of 3b.
+
+Recommended scope for investigation only, with alternatives. O, N, C refer to the three
+whole views (Opus §3–4, Neon §3, Codex W1–W2 and problems 1–10).
+
+1. **Portfolio (O2, N1, C1).** Include when shared upkeep is worth doing, including deferral
+   of nonessential syncs until next use. Five H0 projects still incur sync work (B4–5).
+   Leave product priorities and hard time budgets out. B6 lacks the older device.
+2. **Owner review and recovery (O3, N2–3, C2).** Include low-effort visual review, reporting
+   a real-use failure and a read-only inventory of update, backup and recovery evidence.
+   Rule 9 covers the target but leaves the return path project-specific. Defer deployments,
+   access to personal data and feature work.
+3. **Infrastructure (O1, O4, N4–5).** Keep the house usable locally and independent of Agora.
+   Consider quota overflow, shared CLI checks and cross-stack verification under S1/9/10/14,
+   Android design only. Defer hosted CI and making Agora a prerequisite. Remote capacity
+   could relieve B8's memory pressure but adds an external dependency.
+4. **Standing choices.** Let 3b compare alternatives to the custom kit and configurator,
+   same-go copying, slow tag gate, direct-to-main for UI or high-risk work and rule 11's
+   handover thresholds, clear/compact policy and rewrites. Keep all current rules in force
+   until decided at Stage 4. Name any protected choices now. The alternatives range from
+   pinned local copies (C) to packages (O/N), narrower gates (O/N), and independent review
+   where warranted (all). Compare against current cost and owner escapes before changing.
+5. **Agora cause.** Keep model attribution open (O10, C2/9). Neon P4 infers a model effect
+   even across shared projects. B6/B11 do not match tasks or review opportunities. Check
+   like work and leave unresolved cases unclear, rather than routing by that inference.
+
+**Evidence cautions for 3b.** Opus 5 conflates the fast kit commit check with executing
+faults. `kit/web/test/faults.mjs:34–47` says `--planted` runs none. Review the separate
+tag gate. The 104/129 historical false refusals in S6/B7 concern the retired fault-run
+Stop hook (`reviews/whole-2026-11-28/step1.md:75,143`), so measure shell-guard separately.
+Manhwara's two health commits cover one pass (C6). Preserve the blind originals.
+
+**After the call**, group overlapping requests once before assigning authors and reviewers.
+Cover delivery, finder, owner-message calibration and matched work (O1/N3/C-T1), refusal
+quality (O2/N2), start reads and overhead (O3/N5), rule adherence (O4), runner reach and
+versions (N4/C-T2), gate cost, yield and recurrence (N1/C-T3). O declines exact historical
+fault totals, N requests them. Use bounds where identities or time cannot be recovered.
+The older-device collection is already queued. Follow the top-up rules below.
 
 ### Step 3a — Blind whole views (all three, blind)
 
@@ -122,7 +165,8 @@ models marked strongest; duplicates listed).
 - Stage 3: `03-whole-opus.md` (done 12-18: 11 problems, one root named, 4 top-up and 4
   scope-widening gaps, one owner preference challenged), `03-whole-neon.md` (done 12-18: 10
   problems, one root named, 5 top-up + 1 queued `older` and 5 scope-widening gaps, 4 owner
-  preferences challenged), `03-whole-codex.md` (next).
+  preferences challenged), `03-whole-codex.md` (done 12-18, `41cb0b7`, 10 problems, 3 top-up
+  and 2 scope-widening gaps, same-go sync challenged). Comparison and owner call above.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
