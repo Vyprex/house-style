@@ -64,8 +64,44 @@ So Plus held about as much of this work as one Gemini Pro account, and about two
 Pro. Rough: three turns each, not the same size, effort settings not matched, quality not weighed,
 Codex's meter in whole per cents.
 
-**Proposed, not yet agreed:** the capacity table counts a plan by the share of its week an accepted
-piece of work takes. API dollars stay only for splitting one plan's use between its sessions.
+### How plans and models are compared (proposed 12-18, not yet agreed)
+
+No one number does it, as three different questions are asked:
+
+1. **Is the model good enough for this kind of work?** Asked first (`01-scope.md`, Decisions 1:
+   right when delivered, then usage). Told by what the owner had to correct and what a reviewer
+   found. A model that is not is out, however cheap.
+2. **What does a piece of work take from its plan?** A share of the plan's week, read from the
+   plan's own meter. No dollars.
+3. **Is the plan worth its fee?** Euros over the accepted work it really did, and what would not
+   have been done without it. Room that lapses unused is worth nothing, so a large plan half used
+   is not better than a small one.
+
+Rules that keep the second honest:
+- **Read the five-hour meter before and after**, then divide by the five-hour windows a week holds
+  (about 7.4 Claude, 3.8 Gemini, 6.5 Plus: the sizes above over each other). The week's meter moves
+  in whole per cents on Claude and Codex, too coarse for one piece. Nothing else runs on the account
+  meanwhile. A piece over a reset is split by tokens.
+- **The whole chain counts.** Finding and mending a mistake is charged to the piece that held it,
+  whoever mends it. On two plans, the two shares are given side by side, never added.
+- **Like with like.** Best is the same task done blind by each, which this review's blind passes
+  give. Else the same kind of work, five pieces or more each. With fewer, less than 1.5 times apart
+  counts as equal. Routing hard work to one model makes it look dear, so kinds are never pooled.
+- **Model and effort are one choice**, each reading is dated, and a change of either or of a plan's
+  limits starts its count anew.
+- **Both limits are told.** The five-hour one decides what fits in a sitting: the script turn above
+  took about 25% of Claude's, 18% of Gemini's, 30% of Plus's.
+
+Tested on Codex, which writes its meter beside each call: the three turns moved the five-hour meter
+11, 29 and 11 points, so 1.7%, 4.5% and 1.7% of a week, as in the table. The API-price split gave
+$0.188, $0.181 and $0.177 a point, the same within rounding: good enough for splitting old work
+inside one plan and model, where no meter was read. All three had a like mix of tokens, so it does
+not show that cached or output tokens are weighed as the API does.
+
+Not known yet: quality per kind of work (3b and Stage 4 judge it), any model but these three, and
+whether the three plans' order holds past three turns. To find out, each further turn of this review
+reads its meter at its start and end and leaves one line: kind, model and effort, share, and later
+what had to be mended. Stage 4 decides on that, not on the table above.
 
 ## Agreed
 

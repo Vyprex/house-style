@@ -48,8 +48,9 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review,
-3a top-up turn 4, Opus 5.5 (`go` in `claude`).** `03-plan-capacity.md` agreed by the owner's `go` (12-18), in
-`01-scope.md` under S9; `tools/usage.mjs` built (its test's faults: 30 ran, 30 caught, 0 missed).
+3a top-up turn 4, Opus 5.5 (`go` in `claude`).** `03-plan-capacity.md` agreed (12-18, in `01-scope.md` S9), `tools/usage.mjs` built. **First the
+owner's answer** on its *How plans and models are compared* (proposed: no API dollars; on a yes,
+into S9, the meter read at each turn's ends).
 Agora's parts 2–5 before this round: offered by the owner, advised for after Stage 4, theirs to choose. Follow `reviews/whole-2026-12-17/STATE.md` for
 live A/B extraction and comparison, then turn 5. Done (12-18) through step 2, A/B fixes checked,
 C/D extracted, 78 tests passed. Of the synthetic runner faults, 26 ran, 26 caught, 0 missed.
