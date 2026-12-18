@@ -1,7 +1,7 @@
 // Plants each fault in a copy of the top-up's scripts and says whether that script's test sees it.
-// Usage, from the repository's root: node reviews/whole-2026-12-17/scripts/topup-plant.mjs <ab>
+// Usage, from the repository's root: node reviews/whole-2026-12-17/scripts/topup-plant.mjs <ab|git>
 // A new script adds its own list under its name (topup-<name>.mjs, topup-<name>.test.mjs).
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -29,39 +29,76 @@ const FAULTS = {
     ['free text let through', "if (!WORD_RE.test(text)) refuse('free text', where);", ''],
     ['window A not held', "if (m.t < WINDOW_A) continue;\n      const c", "const c"],
   ],
+  git: [
+    ['a wrapped line begins an item', "else if (open) open.text += ` ${line.trim()}`;", ''],
+    ['an old item answers for many', "    if (at !== -1) left.splice(at, 1);\n    return at === -1;\n  });\n}", "    return at === -1;\n  });\n}"],
+    ['the widest kind names the unit', "const NARROWEST = ['screen', 'round', 'stage', 'part'];", "const NARROWEST = ['part', 'stage', 'round', 'screen'];"],
+    ['a merge has roles', "if (commit.parents.length > 1) return [];", ''],
+    ['a plan agreed confirms', " && !PLAN_RE.test(subject)", ''],
+    ['no look asked is a word', " && !NO_LOOK_RE.test(i.text)) || (touches", ") || (touches"],
+    ['feedback in a code subject', "touchesStatus && (FEEDBACK_RE.test(subject)", "(FEEDBACK_RE.test(subject)"],
+    ['rework after the word', "if (c.roles.includes('confirmed')) phase.set(c.unit, 'confirmed');\n    else if", "if"],
+    ['a call takes any repository in its time', "call.repos.length ? call.repos.includes(project) : ", ''],
+    ['the author time left out', "[c.at, c.ct].some(", "[c.ct].some("],
+    ['several sessions, the first taken', "if (found.length !== 1) c.join", "if (!found.length) c.join"],
+    ['a session of another project is near', "if (s.project !== c.project) return [];", ''],
+    ['signals from before the last commit', "last.get(s) ?? -Infinity", "-Infinity"],
+    ['caught by a check is a finding', "\\b(?:found|finds|showed|shows|fails?|failed)\\b|", "\\b(?:found|finds|showed|shows|fails?|failed)\\b|\\bcaught by\\b|"],
+    ['an outcome in the showing itself', "const later = list.slice(first + 1);", "const later = list.slice(first);"],
+    ['both in one commit is the owner\'s no', "has('corrected') && has('confirmed') ? 'ambiguous'", "false ? 'ambiguous'"],
+    ['the kit copy is a screen', "!KIT_RE.test(path) && ", ''],
+    ['moved motion is new', " && !gone.has(l)", ''],
+    ['reading own-parts is running it', "const at = words.findIndex((w) => /^(?:.*\\/)?node(?:\\.exe)?$/.test(normPath(w)));", "const at = 0;"],
+    ['rule 14 before it was there', "c.ct > reached && ", ''],
+    ['window A not held for commits', "if (c.ct < WINDOW_A || c.parents.length > 1) continue;", "if (c.parents.length > 1) continue;"],
+    ['the output not checked', "return assertClean({", "return ((x) => x)({"],
+  ],
 };
 
 const name = process.argv[2];
 if (!Object.hasOwn(FAULTS, name)) throw new Error(`name one of: ${Object.keys(FAULTS).join(', ')}`);
+const AT_ONCE = 4; // light tests, each in a copy of its own
 const here = dirname(fileURLToPath(import.meta.url));
-const root = mkdtempSync(join(tmpdir(), 'topup-plant-'));
-let ended = 1;
-try {
+const roots = [];
+
+/** A copy of the scripts: `passes(text)` puts the text in the script's place and runs its test. */
+function makeCopy() {
+  const root = mkdtempSync(join(tmpdir(), 'topup-plant-'));
+  roots.push(root);
   // As deep as here, so the scripts find the hooks; a .git, so the copy is a repository to them.
   const dir = join(root, 'reviews', 'whole', 'scripts');
   mkdirSync(join(root, '.git'));
   cpSync(here, dir, { recursive: true });
   cpSync(join(here, '../../../.claude/hooks'), join(root, '.claude', 'hooks'), { recursive: true });
-  const file = join(dir, `topup-${name}.mjs`);
-  const good = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-  const passes = () => spawnSync(process.execPath, ['--test', join(dir, `topup-${name}.test.mjs`)]).status === 0;
-  if (!passes()) throw new Error('the unchanged copy fails its test');
+  return (text) => new Promise((done, fail) => {
+    writeFileSync(join(dir, `topup-${name}.mjs`), text);
+    spawn(process.execPath, ['--test', join(dir, `topup-${name}.test.mjs`)], { stdio: 'ignore' })
+      .on('error', fail).on('close', (code) => done(code === 0));
+  });
+}
+
+let ended = 1;
+try {
+  const good = readFileSync(join(here, `topup-${name}.mjs`), 'utf8').replace(/\r\n/g, '\n');
   const missed = [];
   const notPlanted = [];
-  for (const [what, from, to] of FAULTS[name]) {
-    if (good.split(from).length !== 2) {
-      notPlanted.push(what);
-      continue;
+  const waiting = [];
+  for (const fault of FAULTS[name]) (good.split(fault[1]).length === 2 ? waiting : notPlanted).push(fault);
+  const ran = waiting.length;
+  const copies = Array.from({ length: AT_ONCE }, makeCopy);
+  // Every copy unchanged first, all at once, so a test failing under that load is no catch.
+  if ((await Promise.all(copies.map((passes) => passes(good)))).includes(false)) throw new Error('the unchanged copy fails its test');
+  await Promise.all(copies.map(async (passes) => {
+    for (let fault = waiting.shift(); fault; fault = waiting.shift()) {
+      const [what, from, to] = fault;
+      if (await passes(good.replace(from, () => to))) missed.push(what);
     }
-    writeFileSync(file, good.replace(from, () => to));
-    if (passes()) missed.push(what);
-  }
-  const ran = FAULTS[name].length - notPlanted.length;
+  }));
   console.log(`${ran} ran, ${ran - missed.length} caught, ${missed.length} missed, ${notPlanted.length} not planted`);
   for (const x of missed) console.log(`missed: ${x}`);
-  for (const x of notPlanted) console.log(`not planted: ${x}`);
+  for (const [x] of notPlanted) console.log(`not planted: ${x}`);
   ended = missed.length || notPlanted.length ? 1 : 0;
 } finally {
-  rmSync(root, { recursive: true, force: true });
+  for (const root of roots) rmSync(root, { recursive: true, force: true });
 }
 process.exit(ended);

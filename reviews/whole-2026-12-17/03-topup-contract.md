@@ -1,7 +1,7 @@
 # Stage 3a top-up — A/B definitions and input contract (`topup-ab/1`)
 
-Written 2026-12-18 by Opus 5.5 (top-up turn 1, first half), mended where `topup-ab.mjs` showed it
-wrong or open (same day). Both readers (Claude, `agy`) turn their
+Written 2026-12-18 by Opus 5.5 (top-up turn 1, first half), mended where `topup-ab.mjs` and
+`topup-git.mjs` showed it wrong or open (same day). Both readers (Claude, `agy`) turn their
 own records into the **same event stream**. One shared module does every count, so that a
 difference between the CLIs is never a difference between two definitions. No live extraction has
 been run. The record shapes below were read from this device's files (*read*). The word lists and
@@ -77,29 +77,36 @@ and stays unchanged: `topup-git.mjs` reads its own log (`%H %at %ct %P`, subject
 `workKind`, `halfMonth`, `aggregate`, `guardBlob`, `NOTES` and `assertClean`.
 
 Windows: **A from 2026-12-01**, **B from 2026-11-28**, UTC. All commits reachable from `HEAD` in
-house-style and the seven projects, merges kept but given no role.
+house-style and the seven projects, merges kept but given no role. They are read from 14 days before
+B, so a unit shown before a window is known as such (`startedBeforeWindow`) and not counted in it.
+`topup-git.mjs`'s word lists were written from subjects read in Agora and Manhwara and have run on
+invented repositories alone: how they do on the real ones is the reviewer's to ask first.
 
-- **Unit:** `Round` / `Screen` / `Part` / `Stage` + its number from the subject or body; else from
-  § Now's `**Round:**` in that commit; else none. Free-text units are output as `unit-<n>`.
+- **Unit:** `Round` / `Screen` / `Part` / `Stage` + its number from the subject; else from the body
+  where it names one alone (a body names others in passing); else from § Now's `**Round:**` in that
+  commit; else none. Of several kinds the narrowest holds: screen, round, stage, part. Free-text
+  units are output as `unit-<n>`, one while the words stay the same item.
 - **Status diff:** `STATUS.md` at the commit against its first parent, by section and by item (a
   list item or paragraph, wrapping undone). Two items sharing at least half their words are the
   same item reworded, so a reflow is no change.
 - **Roles** (a commit may have several):
   - `shown`: an item new under *Not yet confirmed by the owner*, or the subject says it is ready for
     the owner's check or look.
-  - `corrected`: the subject or a new § Now item records the owner's feedback, rejection, rework or
-    report.
+  - `corrected`: the subject or a new § Now item records the owner's feedback, rejection or report,
+    in a commit that touches `STATUS.md`.
   - `confirmed`: § Done gains an item that carries the owner's word (*confirmed*, *agreed*, *signed
-    off*, *works*), or the subject closes the unit on it.
+    off*, *works*), or the subject closes the unit on it. A plan agreed is none.
   - `deferred`: closed with *no look asked* or *without trying*, or moved to § Next's *Waiting checks*.
-  - `fix`: worded as a fix. `rework`: a code commit on a unit between its first `shown` and its
-    `confirmed`. Agora's subjects state the new state and seldom say *fix*, so `fix` alone would
+  - `fix`: its subject worded as a fix, a file other than a document in it. `rework`: a commit
+    touching what is delivered (no document, test, check or hook) on a unit between its first `shown`
+    and its `confirmed`. Agora's subjects state the new state and seldom say *fix*, so `fix` alone would
     miss them.
 
 **Commit to session.** Commits here are made with `-q` and print no hash (2 of 287 sampled did), so
 the join is by time:
 1. `window`: the commit's author or committer time lies between a `git commit` call and its result
-   (±2 s). If several repositories match, the one the command names, else the session's own.
+   (±2 s). A command that names repositories made commits in those alone. If it names none and
+   several match, the session's own.
 2. `interval`: exactly one session of that project has events on both sides within 5 minutes.
 3. `ambiguous` (several) or `unmatched` (none). Both are counted, never dropped. A commit unmatched
    in one CLI's output may be matched in the other's, so rows are merged by hash afterwards.
@@ -108,9 +115,13 @@ the join is by time:
 
 - **Episode:** a unit's first `shown` to its first outcome: `corrected`, `clean` (confirmed, no
   correction between), `deferred`, `open`, or `ambiguous` (both in one commit). Units confirmed
-  with no `shown` on record are counted as unmatched.
+  with no `shown` on record are counted as unmatched. An outcome counts from the commit after the
+  first `shown`. A unit confirmed with some states kept as checks is `clean`, marked
+  `partlyDeferred`. As a unit can go round several times, each episode also carries its `corrected`
+  and `rework` commits until `confirmed`.
 - **Finder** of each `fix` or `rework` commit, from two sources kept apart:
   - *stated*: the message says who found it (owner, check, gate, review; more than one is `several`).
+    "Caught by" is no finding: here it tells of planted faults.
   - *observed*: the **earliest** signal in the session since the commit before: an owner's defect
     report, a failed check, a gate's miss, or a review. The earliest, because a check failing while
     an owner's report is being mended did not find it.
@@ -154,7 +165,7 @@ and Codex is not ranked.
 | 7 | a run of reads and searches over more than 5 files that the session does not later edit, the prescribed start files left out | a subagent in it or within 3 tool uses after |
 | 9 | a transcript showing after a commit since the owner's last words | numbered steps, a passing test command, a push, `STATUS.md` rewritten |
 | 11 | a session reaching 150k; apart, each return to the owner past opening + 50k (new subject or not is unknown) | calls after 150k, `STATUS.md` written after it, end context |
-| 14 | a commit adding a UI file outside the kit copy, from 2026-12-01 19:03 UTC in house-style and from the day the rule reached each project (Agora 12-02, Manhwara 12-01) | `own-parts.mjs` run earlier in the joined session, *Own parts* touched in the commit |
+| 14 | a commit adding a UI file outside the kit copy, from the commit that brought the rule into each repository, read from git (house-style 2026-12-01 19:03 UTC, Manhwara 12-01, Agora 12-02) | `own-parts.mjs` run earlier in the joined session, *Own parts* touched in the commit |
 | Stillness | a commit touching UI styles or scripts outside the kit copy | added `transition`, `animation` or `@keyframes` other than `none`; apart, a message about holding still |
 
 Added motion is a candidate only. A subagent not used may be the CLI's own instruction rather than
@@ -171,8 +182,11 @@ refusals as `justified`, `false` or `unclear`.
 
 ## Output
 
-Counts by stratum, and rows of `{ project, hash, unit, roles, join, finder }` for showing, outcome,
-`fix` and `rework` commits only. The writer **refuses to write** if the output holds a drive or home
+`a.strata` (sessions) and `a.git` (commits: join, roles, finders; those no session holds under the
+work kind `unjoined`), `a.episodes`, `a.rows` and `b`. Rows are
+`{ project, hash, unit, roles, join, when, kind, finder }`, for showing, outcome, `fix` and `rework`
+commits only. Both CLIs' outputs hold every commit: merge by hash, never add. The same holds for
+`b.rule14` and `b.stillness`, whose opportunities are the repositories'. The writer **refuses to write** if the output holds a drive or home
 path, a mail address, a session id or any of the input's own text (rule 4).
 
 ## What cannot be told

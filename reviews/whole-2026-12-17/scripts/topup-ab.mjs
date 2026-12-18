@@ -1027,7 +1027,7 @@ export function assertClean(output, sessions = []) {
   const keys = new Set(sessions.map((s) => s.key));
   const refuse = (what, where) => { throw new Error(`not written: ${what} at ${where}`); };
   const check = (text, where) => {
-    if (notes.has(text)) return;
+    if (notes.has(text) || text === CONTRACT) return;
     if (/(?:^|[^A-Za-z])[A-Za-z]:[\\/]|[\\/](?:Users|home)[\\/]|^~[\\/]/.test(text)) refuse('a device path', where);
     if (/[\w.+-]+@[\w-]+\.[A-Za-z]{2,}/.test(text)) refuse('a mail address', where);
     if (/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(text)) refuse('a session id', where);

@@ -23,15 +23,18 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next — Step 3a top-up, turn 1, items 2 and 3. Opus 5.5 (`go` in `claude`)** writes the code
+**Next — Step 3a top-up, turn 1, item 3. Opus 5.5 (`go` in `claude`)** writes the Claude reader
 to `03-topup-contract.md` (the definitions and input contract, 12-18). Read that file, *Step 3a
-top-up* below and `scripts/topup-ab.mjs` (its exports are what items 2 and 3 build on), plus
-`readSession` in `transcripts-claude.mjs` at item 3. The rest stays closed: this session and the one
-before passed 150k reading it. In order:
+top-up* below, `fixtures/topup-sessions.json`, `buildReport` in `scripts/topup-git.mjs`,
+`checkSession` and `drawSamples` / `writeSamples` in `scripts/topup-ab.mjs`, and `readSession` in
+`transcripts-claude.mjs`. The rest stays closed: three sessions passed 150k reading it. In order:
 1. Done 12-18: `scripts/topup-ab.mjs`, `fixtures/topup-sessions.json`, its test, and
    `topup-plant.mjs` (its 18 faults: 18 ran, 18 caught, 0 missed).
-2. `scripts/topup-git.mjs` with a test on a small repository it makes itself; commit.
-3. `scripts/topup-claude.mjs` with its test on synthetic records; commit.
+2. Done 12-18: `scripts/topup-git.mjs` and its test on two repositories it makes itself (its 22
+   faults: 22 ran, 22 caught, 0 missed). It has not run on the real repositories. Neon's review
+   starts with its word lists (`READY_RE`, `FEEDBACK_RE`, `WORD_RE`, `STATED`).
+3. `scripts/topup-claude.mjs` with its test on synthetic records: the records to normalized
+   sessions, then `buildReport({ cli, device, sessions, repos })`; commit.
 Each test is seen to fail on planted faults first, its list added to `topup-plant.mjs` (the numbers
 in the commit). **No live
 extraction:** Neon reviews first (turn 2). Where the code shows the contract wrong, mend the
@@ -199,8 +202,8 @@ models marked strongest; duplicates listed).
   preferences challenged), `03-whole-codex.md` (done 12-18, `41cb0b7`, 10 problems, 3 top-up
   and 2 scope-widening gaps, same-go sync challenged). Comparison and owner call above.
   `03-topup-contract.md` (done 12-18: top-up A/B definitions and the readers' input contract;
-  `scripts/topup-ab.mjs`, its fixture, test and `topup-plant.mjs` done 12-18; `topup-git.mjs` and
-  `topup-claude.mjs` not yet written).
+  `scripts/topup-ab.mjs`, its fixture, test and `topup-plant.mjs`, and `topup-git.mjs` with its test
+  done 12-18; `topup-claude.mjs` not yet written).
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
