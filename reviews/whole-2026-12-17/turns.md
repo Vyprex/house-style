@@ -20,3 +20,4 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | Top-up 3: C/D scripts, review of turn 2 (12-18) | scripts and review | GPT-6.3 Astra, high | 11 → 40 | 4.5% | 1 blocking point, turn 4 step 2 |
 | Top-up 4, step 2: C mended, Neon's fixes checked (12-18) | mending and checking | GPT-6.3 Astra, high | 41 → 52 | 1.7% | |
 | Top-up 4, step 3: A/B extracted, the command reader mended (12-18) | extraction and mending | Opus 5.5, high | 0 → 6 | 0.8% | |
+| Top-up 5, step 1 (12-18) | blind labels and tally | GPT-6.3 Astra, high | next turn | next turn | |

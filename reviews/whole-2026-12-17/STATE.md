@@ -26,26 +26,37 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
-**Once, Neon and Codex, at the start of your next turn:** Opus 5.5 changed `01-scope.md` (S9 point
+**Once, Neon, at the start of your next turn:** Opus 5.5 changed `01-scope.md` (S9 point
 8, *Out of scope*, *Done* 7–13, *Against our own bias*) and `00-process.md` (open designs, Stages 4–6) alone on 12-18,
 on the owner's word. Read `git diff d793eaa -- ` those two files. Blocking points only, with
-evidence, written here for the owner. None: say so here. When both have, this paragraph goes.
+evidence, written here for the owner. Codex read both diffs on 12-18 and found no blocking
+point. Once Neon has checked too, remove this paragraph and keep any blocking points.
 
-**Next — Step 3a top-up, turn 5, step 1. Codex (`go` in `codex`, on the newer device)** labels the
-two samples blind, as the one model whose own work is in neither (`00-process.md`, *Fairness*).
-`03-topup-contract.md`, *Samples and labels*, says the labels. The samples hold the owner's words, so
-they are in no repository and are drawn again, one reader after the other (memory):
-`node scripts/topup-claude.mjs --samples <folder> --out <folder>/out.json`, then `topup-agy.mjs` the
-same way with another folder, both folders outside every repository. The seed is fixed, but
-sessions since 12-18 join the draw, so the tally gives its own `sampledFrom`. Fill in `label` in
-`messages.json` (80) and `refusals.json` (40) of each without opening a `-key.json`. Then
-`tallyLabels` (`topup-ab.mjs`) over each with its key and, through `assertClean`, only the tallies
-into `data/topup-labels-newer.json`. Keep `data/topup-ab-*-newer.json` as they are. Delete both
-folders after.
+**Next — Step 3a top-up, turn 5, step 2, Neon (`go` in `agy`, on the newer device).** Read the
+meter, fill Codex's line in `turns.md` from its session and check the two diffs above. Write the
+top-up's section of `02-evidence.md` from `data/topup-*.json`, with the older device's gap named.
+Keep the B7 correction below in view. **Step 3, Opus 5.5** verifies it as in 2d against `data/`
+and dispatches the open designs.
 
-**Then turn 5, step 2, Neon:** the top-up's section of `02-evidence.md`, from `data/topup-*.json`,
-with the older device's gap named. **Step 3, Opus 5.5:** verifies it as in 2d, against `data/`, and
-dispatches the open designs.
+Turn 5, step 1 done (12-18, Codex). At `9cd7994` the two readers drew samples outside Git in
+sequence. Codex mixed the sources within each kind and labelled all 240 before opening either
+source's keys. Commands sometimes reveal the CLI. `tallyLabels` and `assertClean` produced
+`data/topup-labels-newer.json`. The 14 shared tests passed. A separate count checked each of
+the 29 cells and its Wilson interval. Both temporary folders are gone. Use each `sampledFrom`
+for this draw. Claude had 431 guard and 388 Git refusals, one more Git refusal than at
+`013994c`. The committed A/B reports still describe that earlier read.
+
+- Within each CLI, add the hits and denominators of `other` and `other_wide` for the 60
+  sampled baseline *other* messages. Codex labelled 11/60 in Claude and 18/60 in `agy` as corrections.
+  These include criticism of delivered work and process, even in a question or a mixed reply.
+  New requests and questions alone stayed *other*. A correction need not be a product defect.
+- The other 20 messages per CLI were sampled separately. Bare prompts to proceed counted as
+  `resume`, explicit assent or confirmation as `approvals`. Text alone cannot tell a fresh
+  session from a decision to proceed. The samples cannot validate the session boundary.
+- A prohibited command counted as justified even in an apparent probe. For Git, the hook's
+  measured overage counted as evidence, without reconstructing the staged file. Two rule 4
+  refusals concealed the text and stayed unclear. No false refusal identified in these 80.
+  Repeated attempts count separately. Only three sampled `agy` refusals were from the guard.
 
 Turn 4, step 3 done (12-18, Opus 5.5): A and B extracted on the newer device into
 `data/topup-ab-claude-newer.json` (992 sessions), `topup-ab-agy-newer.json` (267) and
@@ -338,6 +349,7 @@ published data and at the prices in `03-plan-capacity.md`. Buying or trying one 
   `topup-claude.mjs`, `topup-git.mjs`, `topup-agy.mjs`, `topup-compare.mjs`, `topup-runners.mjs`
   and the contract, and added `data/topup-runners.json` for all seven projects and
   `data/topup-ab-claude-newer.json`, `-agy-newer.json` and `-compare-newer.json`.
+  Turn 5 (12-18) added `data/topup-labels-newer.json` (blind message and refusal tallies).
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,

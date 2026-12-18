@@ -1,0 +1,259 @@
+{
+  "contract": "topup-ab/1",
+  "device": "newer",
+  "claude": {
+    "sampledFrom": {
+      "other": 392,
+      "shortApprovals": 424,
+      "refusals": 819
+    },
+    "messages": {
+      "resume": {
+        "resume": {
+          "hits": 16,
+          "n": 16,
+          "share": 100,
+          "low": 80.6,
+          "high": 100
+        }
+      },
+      "other": {
+        "other": {
+          "hits": 24,
+          "n": 56,
+          "share": 42.9,
+          "low": 30.8,
+          "high": 55.9
+        },
+        "decisions": {
+          "hits": 15,
+          "n": 56,
+          "share": 26.8,
+          "low": 17,
+          "high": 39.6
+        },
+        "corrections": {
+          "hits": 9,
+          "n": 56,
+          "share": 16.1,
+          "low": 8.7,
+          "high": 27.8
+        },
+        "approvals": {
+          "hits": 5,
+          "n": 56,
+          "share": 8.9,
+          "low": 3.9,
+          "high": 19.3
+        },
+        "waiting": {
+          "hits": 3,
+          "n": 56,
+          "share": 5.4,
+          "low": 1.8,
+          "high": 14.6
+        }
+      },
+      "signoff": {
+        "approvals": {
+          "hits": 2,
+          "n": 2,
+          "share": 100,
+          "low": 34.2,
+          "high": 100
+        }
+      },
+      "other_wide": {
+        "re_explaining": {
+          "hits": 1,
+          "n": 4,
+          "share": 25,
+          "low": 4.6,
+          "high": 69.9
+        },
+        "corrections": {
+          "hits": 2,
+          "n": 4,
+          "share": 50,
+          "low": 15,
+          "high": 85
+        },
+        "other": {
+          "hits": 1,
+          "n": 4,
+          "share": 25,
+          "low": 4.6,
+          "high": 69.9
+        }
+      },
+      "answer": {
+        "resume": {
+          "hits": 1,
+          "n": 2,
+          "share": 50,
+          "low": 9.5,
+          "high": 90.5
+        },
+        "approvals": {
+          "hits": 1,
+          "n": 2,
+          "share": 50,
+          "low": 9.5,
+          "high": 90.5
+        }
+      }
+    },
+    "refusals": {
+      "guard": {
+        "justified": {
+          "hits": 24,
+          "n": 24,
+          "share": 100,
+          "low": 86.2,
+          "high": 100
+        }
+      },
+      "git": {
+        "justified": {
+          "hits": 16,
+          "n": 16,
+          "share": 100,
+          "low": 80.6,
+          "high": 100
+        }
+      }
+    }
+  },
+  "agy": {
+    "sampledFrom": {
+      "other": 203,
+      "shortApprovals": 292,
+      "refusals": 83
+    },
+    "messages": {
+      "other": {
+        "re_explaining": {
+          "hits": 2,
+          "n": 57,
+          "share": 3.5,
+          "low": 1,
+          "high": 11.9
+        },
+        "waiting": {
+          "hits": 5,
+          "n": 57,
+          "share": 8.8,
+          "low": 3.8,
+          "high": 18.9
+        },
+        "other": {
+          "hits": 25,
+          "n": 57,
+          "share": 43.9,
+          "low": 31.8,
+          "high": 56.7
+        },
+        "corrections": {
+          "hits": 16,
+          "n": 57,
+          "share": 28.1,
+          "low": 18.1,
+          "high": 40.8
+        },
+        "decisions": {
+          "hits": 6,
+          "n": 57,
+          "share": 10.5,
+          "low": 4.9,
+          "high": 21.1
+        },
+        "approvals": {
+          "hits": 3,
+          "n": 57,
+          "share": 5.3,
+          "low": 1.8,
+          "high": 14.4
+        }
+      },
+      "resume": {
+        "resume": {
+          "hits": 16,
+          "n": 16,
+          "share": 100,
+          "low": 80.6,
+          "high": 100
+        }
+      },
+      "other_wide": {
+        "corrections": {
+          "hits": 2,
+          "n": 3,
+          "share": 66.7,
+          "low": 20.8,
+          "high": 93.9
+        },
+        "other": {
+          "hits": 1,
+          "n": 3,
+          "share": 33.3,
+          "low": 6.1,
+          "high": 79.2
+        }
+      },
+      "answer": {
+        "approvals": {
+          "hits": 1,
+          "n": 1,
+          "share": 100,
+          "low": 20.7,
+          "high": 100
+        }
+      },
+      "signoff": {
+        "approvals": {
+          "hits": 1,
+          "n": 1,
+          "share": 100,
+          "low": 20.7,
+          "high": 100
+        }
+      },
+      "continue": {
+        "resume": {
+          "hits": 2,
+          "n": 2,
+          "share": 100,
+          "low": 34.2,
+          "high": 100
+        }
+      }
+    },
+    "refusals": {
+      "git": {
+        "justified": {
+          "hits": 35,
+          "n": 37,
+          "share": 94.6,
+          "low": 82.3,
+          "high": 98.5
+        },
+        "unclear": {
+          "hits": 2,
+          "n": 37,
+          "share": 5.4,
+          "low": 1.5,
+          "high": 17.7
+        }
+      },
+      "guard": {
+        "justified": {
+          "hits": 3,
+          "n": 3,
+          "share": 100,
+          "low": 43.9,
+          "high": 100
+        }
+      }
+    }
+  }
+}
