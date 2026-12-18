@@ -244,6 +244,13 @@ folder. A model that finds the brief hinting at an answer says so before it desi
 
 Besides S1–S14, it takes the list of where the open designs and today's system differ.
 
+**A lead from the owner (12-18), to confirm and not to follow as an answer:** the web apps' prototypes
+differ in how they look and are controlled. *Read:* each has its own controls: Agora
+`ui/proto/bar.js` (`9f02487`), Manhwara `web/src/proto/Switcher.tsx` and `SyncSwitcher.tsx`
+(`8d2ab7e`), Vocara its own `concept/` (`316c557`). Both Agora's and Manhwara's manifests call the bar
+a kit part, the project's own until the kit has it, and the kit has none (H10). *To find:* what that
+costs, and where else a shared part promised for later left each project to make its own.
+
 Scope areas S1–S14 split across all three models (equally and by measured strength where data
 supports it), sized below ~150k per turn. Each audits its areas in depth; another model **verifies**
 every finding's evidence pointer and **samples the area for misses** (unreproducible findings marked,
