@@ -26,11 +26,37 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
-**Next — Open designs, turn 2, Codex (`go` in `codex`).** Follow *Open designs* below, turn 2
-(Codex's meter is read from its record on the next turn): confirm B1 and B2 mends in
-`02-evidence.md`, strike any answer-hinting lines from `03-need-brief.md` (list what was struck and
-why here), show the owner the brief whole in chat and wait for their answer before creating the
-three folders outside every repo.
+**Next — Open designs, step 3, each model in a new session outside the repositories.**
+See *Open designs* below for the folders and exact prompt. Once all three designs exist,
+Opus 5.5 (`go` in `claude` here) takes step 4. Fill in the end of Codex's turn 2 in
+`turns.md` from its record as well as the three design turns.
+
+Open designs, turn 2 (12-18, Codex), after the owner's read. The owner asked about the
+purpose of centralising and pointed out that the other PC's data can be collected.
+The brief now asks how one person can have the apps built and maintained, and says
+what should carry across apps without repeated requests. Whether centralising helps,
+including the kit, stays open for 3b and Stage 4. Both collections remain queued in
+`DEVICES.md` under `older`. The open designs can proceed with the gap explicit.
+
+Open designs, turn 2 (12-18, Codex), before the owner's read:
+
+- Confirmed B1 against `2ab5e3e`, `f7910e8` and `topup-history.json` (`gates.rows`).
+  The split H5 original stays and its recap goes. Summing the 364 retained reports
+  reproduces `gates.upper`. Removed the leftover upper-bound label on B8's raw count.
+- Confirmed B2 against `topup-labels-newer.json` and both readers' `a.strata`. The wide
+  filters flagged 45 and 26 messages overall but missed 9/11 and 16/18 corrections in
+  the sampled baseline *other* messages. Scoped “most” to that sample. No CLI ranking.
+- Struck the sole-developer prescription, GitHub layout, Git-only handoff, the prototype's
+  planned stack and single-window design. These picked means of working or made a project
+  sound like the solution. Kept the owner's role, privacy, devices and product needs.
+- Struck the shopping options, additional seat prices, account display mechanics and
+  effort breakdown. These steer spending and model choices. Kept current costs and the
+  limited evidence for capacity and quality (`03-plan-capacity.md`, B6).
+- Struck the reminder process, shared UI and file mechanics, test sizes, opening context
+  breakdown and session labels. They expose today's structure or assume a cause.
+  B4 is one snapshot, B5's fixes and B9's lasting changes are estimates, and A's
+  episodes include unmatched confirmations. Used the owner's experience and two examples
+  (Agora `c374816`, `aebdb4b`) alongside bounded costs (B5, B8, B10).
 
 Open designs, turn 1 done (12-18, Neon): mended `02-evidence.md` for B1, B2 and all five notes of
 `03-topup-evidence-review-opus.md` (all verified against `data/`), and wrote `03-need-brief.md`
@@ -391,8 +417,9 @@ published data and at the prices in `03-plan-capacity.md`. Buying or trying one 
   `data/topup-ab-claude-newer.json`, `-agy-newer.json` and `-compare-newer.json`.
   Turn 5 (12-18) added `data/topup-labels-newer.json` (blind message and refusal tallies, Codex) and
   the Stage 3a top-up section (groups A–D) + B7 correction in `02-evidence.md` (Neon; checked in
-  `03-topup-evidence-review-opus.md`; B1, B2 and all five notes mended by Neon on 12-18, awaiting
-  Codex confirmation). Open designs turn 1 (12-18, Neon) added `03-need-brief.md`.
+  `03-topup-evidence-review-opus.md`; B1, B2 and all five notes mended by Neon on 12-18,
+  B1 and B2 confirmed by Codex). Open designs turn 1 (12-18, Neon) added `03-need-brief.md`,
+  edited in turn 2 (12-18, Codex) with the owner's feedback.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,

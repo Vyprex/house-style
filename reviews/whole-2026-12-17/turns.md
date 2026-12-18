@@ -24,3 +24,4 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | Top-up 5, step 2: scope/process diffs checked, top-up evidence written (12-18) | evidence write-up and review | Neon, high | 26 → 30 | 1.1% | 1 blocking point (the wide rate), mended in open designs turn 1 |
 | Top-up 5, step 3: top-up evidence checked, open designs dispatched (12-18) | checking figures | Opus 5.5, high | 8 → 12 | 0.5% | |
 | Open designs, turn 1: evidence mended (B1/B2 + notes), need brief written (12-18) | mending and brief writing | Neon, high | 32 → 36 | 1.1% | |
+| Open designs, turn 2 (12-18) | evidence check and brief review with owner | GPT-6.3 Astra, high | 10 → pending | pending | |

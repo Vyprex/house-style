@@ -1,47 +1,76 @@
 # Need brief
 
-## The owner
+## What the owner wants
 
-One solo owner builds and maintains personal software using **AI coding tools as the sole developer**. The owner does not write code: they state goals, judge look and behaviour, test running apps on their Windows PCs and Android phone, and report results in plain language. They care closely about visual consistency and UX polish, want minimal time spent policing mistakes or doing routine upkeep, and want a setup that adapts as models, tools, and projects change.
+How should one person get a growing set of apps built, improved and maintained?
+
+One person wants good personal software with little of their own time spent getting it made
+or keeping it working. The owner describes what they want in plain language, tries the apps
+and decides what feels right. AI coding tools currently do the programming. The owner does
+not write code.
+
+The first priority is getting work right when the owner first sees it. The next is how much
+useful work the money buys. There is always more to build. Long waits that interrupt the owner
+matter too. The work needs to stay manageable as projects age, tools change and models improve
+or regress.
+
+When several apps have the same need, the owner wants to explain it once. A fix or a
+good idea in one app should benefit the others wherever it fits, without the owner having
+to find the same problem again or repeat the request for each app.
 
 ## What gets made
 
-Seven active private, single-user, local-first apps in private GitHub repositories (plus three older personal utilities/game mods set aside for now, possibly brought in later):
+Seven private, single-user projects are at different stages of development.
 
-- **Three Android apps (Kotlin / Jetpack Compose):** a double-entry personal finance ledger with bank import; an EPUB/PDF book reader with text-to-speech; an offline map tracking walked paths.
-- **One desktop + Android comic reader (Java/Kotlin backend, web UI, Android app):** offline chapters and external-account sync.
-- **Two Windows desktop apps:** a real-time microphone audio processor and per-app volume mixer (Rust; CLI working, GUI planned); a webnovel-to-EPUB converter (Python + local browser UI).
-- **One desktop CLI manager (planned Rust + embedded web view; clickable prototype only):** one window to run multiple AI coding CLI accounts and see their usage and limits together.
+- Three Android apps cover personal finances and bank imports, reading books aloud, and
+  mapping paths the owner has walked.
+- A desktop and Android comic reader supports offline reading and syncs reading progress
+  with external accounts.
+- One Windows app processes live microphone audio and mixes app volumes. Another turns
+  web novels into EPUB books.
+- A desktop prototype is for managing AI coding sessions and subscription usage.
 
-**Constraints:** no app cloud backend; no machine-specific paths/names or secrets (passwords, keys, tokens) in Git. The owner wants a coherent look and feel across apps (dark/light themes, consistent controls, calm UI without unrequested motion); how to achieve that is open.
+The projects span Kotlin, Java, Rust, Python and web interfaces. Three older utilities and
+game mods may come back into use. The owner cares about how the apps look and behave together,
+down to how controls line up, how light and dark themes look and whether anything moves
+unexpectedly.
 
-## Devices and environment
+## Where the work happens
 
-Two Windows PCs (newer primary, older secondary) and one Android phone (USB/wireless install and emulator). The owner switches PCs between sittings (never mid-sitting) via Git, so work state must live in Git or be rebuildable from it; personal app data stays on its device. PC RAM runs tight under heavy browser or parallel runs, and Windows shell quirks cause friction.
+The owner needs to stop on either of two Windows PCs and pick up on the other without
+losing work, decisions or the next step. They also use an Android phone. The apps run locally
+without a cloud backend of their own. Personal data must stay private. Secrets and details
+specific to one device must stay out of version control.
 
-## Money and subscriptions (paid for today, open to change)
+## What the owner pays today
 
-Out-of-pocket spend today (~51 €/month across entry-tier plans):
+About €51 a month in total at the owner's current prices. The subscriptions and tools can change.
 
-- **Claude Pro (~22 €/mo)** via Claude Code CLI (plus occasional access to a 0 € Claude Team seat of uncertain size/reliability; an unreliable second Claude Pro seat is not counted).
-- **Two Google AI Pro accounts (6 € and 0 €/mo on existing accounts; a new one costs ~22 €/mo)** via Antigravity CLI (`agy`).
-- **ChatGPT Plus (~23 €/mo)** via Codex CLI (just added; no project history yet).
+- Claude Pro with Claude Code costs €22. Occasional access to a free Claude Team seat is
+  unreliable.
+- Two Google AI Pro accounts with Antigravity CLI cost €6 and €0.
+- ChatGPT Plus with Codex CLI costs €23 and is new to this work.
 
-Everything here is open to change — adding accounts, upgrading tiers, dropping a provider, or trying others — if accepted work justifies the fee. More usable capacity is always valuable because there is always more to build.
+Five-hour and weekly limits constrain how much gets done. On one day, nine pieces of review
+work each used an estimated 1–5% of the relevant plan's weekly allowance. Tasks varied in
+size and effort. There is little evidence yet about what the same money buys in everyday
+app work.
 
-**Capacity limits (rough one-day reading on the newer PC, 3 turns per CLI; chat-app and older-PC use unseen, effort unmatched):** each plan caps a rolling 5-hour window and a weekly allowance; one turn used ~1–5% of a week (~18–30% of a 5-hour window for a heavy turn).
+## What has gone wrong
 
-## What is scarce (priority order)
-
-1. **Owner time:** catching obvious mistakes on delivery, re-explaining requirements, resuming interrupted sessions, and routine upkeep.
-2. **Subscription capacity:** rolling 5-hour and weekly plan caps.
-3. **Wall-clock time (hard constraint):** long blocking runs interrupt the owner; heavy browser/parallel runs fail or stall on tight RAM.
-4. **Adaptability:** models, CLIs, and quotas shift; new models arrive and existing ones can regress.
-
-## What went wrong so far (with limits of the figures)
-
-- **Obvious mistakes reaching the owner, especially on UI:** the newest web-UI app repeatedly delivered screens with visual and interaction defects caught immediately by eye. In December on the newer PC (44 tracked delivery-to-signoff cycles; 39 earlier ones excluded), 8 ended in corrections, 4 stayed open, and 12 of 18 marked clean still needed 1–8 rework commits; on that UI app, 6 of 12 ended in corrections and 3 stayed open. *(Limits: older-PC logs are absent, leaving 5 apps without session logs; a blind sample of 120 unclassified owner messages found 18–30% were missed corrections [overlapping 95% CIs; not all product defects]; apps and CLIs were unevenly paired, leaving causes unresolved.)*
-- **Repeated mistakes and cross-repo drift:** the same UI and delivery slips recurred. Over six weeks, only ~20% (29/142) of logged written reminders produced a lasting fix (median wait ~10 days; 136 cleared in one bulk cleanup). Syncing shared UI code and conventions across repositories took 9.5% of 3,638 commits (25% followed by fixes), yet 5 of 7 apps lagged on shared UI updates and all 7 drifted whenever shared files changed. *(Limits: repos span different eras from August to December; batched syncs inflate per-repo counts.)*
-- **Slow, fragile checks misaligned with real defects:** automated tests on shared UI code grew to ~2.5× the code's bytes (~1.84 MB vs. ~0.74 MB), with large runs taking hours (e.g., 4.6 hours for 297 checks) and hitting low-memory or timeout failures across 41 commits — while real app UIs still reached the owner with obvious mistakes. *(Limits: total historical hours are unknown because many runs were untimed; real-defect yield is unaudited.)*
-- **Session restarts and bookkeeping churn:** in December on the newer PC, ~73–74% of short owner replies were session resumes rather than sign-offs; 36% of 3,638 commits touched only progress notes; one CLI opened at ~48–51k tokens median before reading project files (project docs were ~15% of recorded opening text, though ~1/3 of opening tokens are unattributed). *(Limits: newer PC only; text alone cannot always separate a resume from an approval.)*
-- **Split quota visibility and narrow usage baseline:** each CLI shows limits only for the single account signed in. Nearly all recorded calls on the newer PC (~99% on each used CLI) ran on one flagship model per provider (99% at highest effort on one CLI; effort unlogged per call on the other), and the third provider has no project history yet.
+- The owner repeatedly saw obvious problems on first opening a screen and had to ask for
+  another look. In one dialog, three controls in the same row had three different heights
+  even though the automated checks had passed. On another screen, text got cut off and the
+  figures disagreed with the time elapsed.
+- Mistakes recur, and improvements reach projects unevenly. Of 3,638 recorded changes
+  across the work from August to December 2026, 344 concerned keeping projects in step.
+  A single update can count several times. The count says little about hours spent.
+- Picking work back up takes attention. In the same history, 1,309 changes touched only
+  progress notes. How much time those notes saved or cost is unknown.
+- Some checks take hours. One took about four and a half hours on the newer PC. Heavy
+  browser use and simultaneous jobs can exhaust memory. The records do not show how many
+  problems these checks prevented.
+- Most recorded work used very few models. The tools handled different projects. Only the
+  newer PC's sessions have been studied so far. Records from the older PC can still be
+  collected. It is hard to tell which differences in results came from the tools, the
+  tasks or the circumstances.

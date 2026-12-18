@@ -4,7 +4,7 @@ Written 2026-12-18 by Neon (`agy`) from the seven committed `data/` files (`02-i
 `02-codex-setup.md`; mended 2026-12-18 for both blocking points and all five notes in
 `02-evidence-review-opus.md`; Stage 3a top-up section added 2026-12-18 by Neon from the six
 `data/topup-*.json` files, verified in `03-topup-evidence-review-opus.md` and mended 2026-12-18 for
-B1, B2 and all five notes (awaiting Codex confirmation of B1 and B2). Covers every baseline in `01-scope.md`
+B1, B2 and all five notes (B1 and B2 confirmed by Codex on 2026-12-18). Covers every baseline in `01-scope.md`
 (§ Baselines) plus supplementary facts for S5, S8, S10, S12, the two outside-view doc-limit
 verifications (`02-inventory.md` § 7), and Stage 3a top-up groups A–D. Every figure is *read* from a
 named `data/` key unless marked *inferred* or *adjusted*; causes stay *unclear* until Stage 3 reads
@@ -350,7 +350,7 @@ subagents = 433 calls / 3.9% of device calls).
   across 9 `tests/*-faults.sh` files (`faults-tool-faults.sh` 85, `session-start-faults.sh` 39,
   `statusline-faults.sh` 31, 6 others 104).
 - **Fault-run history in `house-style` (`checks-and-gates.json` `gitFaultHistory`):**
-  - Raw parser totals (**upper bound**, includes restatements): **333** commits, **456** runs counted
+  - Raw parser totals (includes restatements and omits some reports): **333** commits, **456** reports
     (**354** `runsNonZero`, **102** `zero_ran` — Opus note 1; scale: 170 small 1–10, 157 medium 11–50,
     17 large 51–200, 10 >200), **17,997** ran, **17,802** caught, **125** missed (0.69%), **34** not
     run (0.19%), **57** commits with misses.
@@ -641,7 +641,7 @@ strata = 33 sessions / 52 msgs, led by `Agora|2026-12-H2|coding` with 17 session
 |---|---:|---:|---|
 | Sessions / owner msgs / showings / joined commits | 337 / 783 / 194 / 580 | 221 / 513 / 126 / 281 | Unbalanced stratum weights (see below) |
 | `defectStrictRate` (95% CI) | **1.7%** (13/783; 1.0–2.8%) | **3.1%** (16/513; 1.9–5.0%) | Overlapping 95% CIs |
-| `defectWideRate` (95% CI) | **5.2%** (41/783; 3.9–7.0%) | **4.3%** (22/513; 2.8–6.4%) | Overlapping 95% CIs; **not an upper bound** — transcript rates miss most corrections (see A.3) |
+| `defectWideRate` (95% CI) | **5.2%** (41/783; 3.9–7.0%) | **4.3%** (22/513; 2.8–6.4%) | Overlapping 95% CIs. The blind sample rules out treating this as an upper bound on corrections (see A.3). |
 | `showingDefectStrictRate` / `showingDefectWideRate` | 1.5% (3/194) / 4.6% (9/194) | 4.8% (6/126) / 7.1% (9/126) | `showingNext`: Claude 105 `none`, `agy` 26 `none` |
 | `fixOrReworkRate` (95% CI) | **4.8%** (28/580; 3.4–6.9%) | **22.8%** (64/281; 18.3–28.0%) | Driven by Agora (`52/133` in `agy`) |
 | `ownerFoundAnyRate` (strict) / `WideRate` | 3.6% (1/28; 0.6–17.7%) / 3.6% (1/28) | 4.7% (3/64; 1.6–12.9%) / 6.3% (4/64; 2.5–15.0%) | Too few to compare (9/28 & 33/64 `carriedOver`) |
@@ -679,8 +679,9 @@ strata = 33 sessions / 52 msgs, led by `Agora|2026-12-H2|coding` with 17 session
     that projects to about **72 (42–117)** and **61 (40–86)** corrections, whereas `wide` counts **45**
     and **26** messages across all window-A strata (strict included). A correction need not be a product
     defect (labels include criticism of delivered work or process in questions/mixed replies), so this
-    does not give the true defect rate; it does show that `wide` bounds neither corrections nor, as far
-    as tested, defects, and that transcript defect rates miss most corrections. **Stage 3b must not rank
+    gives no true defect rate or validated upper bound on defects. The filters missed most corrections
+    in the sampled *other* messages (9/11 and 16/18). The share missed across all messages is unknown.
+    **Stage 3b must not rank
     the CLIs or judge S9's *owner's corrections* on these transcript rates** (CIs also overlap between CLIs).
 - **Sampled short approvals (20 per CLI; `sampledFrom.shortApprovals`: Claude 424, `agy` 292):**
   Claude **17/20** `resume` (16/16 auto-`resume`, 1/2 `answer`) and **3/20** `approvals` (2/2 `signoff`,
