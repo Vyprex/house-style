@@ -1,5 +1,5 @@
 // Plants each fault in a copy of the top-up's scripts and says whether that script's test sees it.
-// Usage, from the repository's root: node reviews/whole-2026-12-17/scripts/topup-plant.mjs <ab|git|claude>
+// Usage, from the repository's root: node reviews/whole-2026-12-17/scripts/topup-plant.mjs <ab|git|claude|agy>
 // A new script adds its own list under its name (topup-<name>.mjs, topup-<name>.test.mjs).
 import { spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -95,6 +95,39 @@ const FAULTS = {
     ['other projects read', "group !== 'house' || ", ''],
     ['samples always drawn', "if (samples) {", "if (true) {"],
     ['a mistyped option let through', "else throw new Error(`not an option", "else if (false) throw new Error(`not an option"],
+  ],
+  agy: [
+    ['Specs left out of house projects', "if (/(?:^|[\\\\/])Coding[\\\\/]Specs$/i.test(s)) return { project: 'Specs', group: 'house' };", ''],
+    ['unknown USER_INPUT source counted as owner', "if (src && src !== 'USER_EXPLICIT' && src !== 'USER_QUEUED') continue;", ''],
+    ['unlabelled system noise counted as owner', "if (!src && isSystemNoise(raw)) continue;", ''],
+    ['queued words told as typed', "via: src === 'USER_QUEUED' ? 'queued' : 'typed'", "via: 'typed'"],
+    ['events left out of time order', "return events.sort((a, b) => a.t - b.t);", "return events;"],
+    ['slash commands from history dropped', "for (const s of slashes) events.push(s);", ''],
+    ['slash command keeps leading slash', ".replace(/^\\//, '').toLowerCase()", ".toLowerCase()"],
+    ['cache reads left out of context', " + (o.cache_read_tokens || 0)", ''],
+    ['tool results paired LIFO instead of FIFO', "const use = pending.shift();", "const use = pending.pop();"],
+    ['orphan result not counted', "bump(dropped, 'resultsWithoutUse');", ''],
+    ['every hook refusal is the guard', "isGuardText(text) ? 'guard' : 'otherHook'", "'guard'"],
+    ['hook heading kept in refusal text', "const text = refusal ? rawText.replace(HOOK_RE, '') : rawText;", "const text = rawText;"],
+    ['empty hook error ignores content fallback', "if (HOOK_RE.test(err) && !err.replace(HOOK_RE, '').trim() && content.trim()) {", "if (false) {"],
+    ['refusal classified even on ok result', "const refusal = ok ? null : refusalOf(rawText);", "const refusal = refusalOf(rawText);"],
+    ['user decline not classified', "return 'declined';", "return null;"],
+    ['CLI permission denial not classified', "return 'denied';", "return null;"],
+    ['run_command non-zero exit_code ignored', "if (exitCode !== null && exitCode !== 0) ok = false;", ''],
+    ['run_command exit code in text ignored', "const m = EXIT_RE.exec(content);", "const m = null;"],
+    ['run_command without CommandLine stays shell', "isText(args.CommandLine) ? { tool: 'shell', command: args.CommandLine } : { tool: 'other' }", "{ tool: 'shell', command: '' }"],
+    ['truncated_fields content ignored', "const truncated = Array.isArray(o.truncated_fields) && o.truncated_fields.includes('content');", "const truncated = false;"],
+    ['ask_question answers lost', "if (use.name === 'ask_question' && ok) {", "if (false) {"],
+    ['declined ask_question emits owner words', "if (use.name === 'ask_question' && ok) {", "if (use.name === 'ask_question') {"],
+    ['below-limit context line warns', ": past \\d+k/; // context.mjs", "/; // context.mjs"],
+    ['non-SDK system message warns', "o.source === 'SYSTEM_SDK' && isText(o.content)", "isText(o.content)"],
+    ['compact log chosen over full log', "const logPath = existsSync(fullPath) ? fullPath : existsSync(compactPath) ? compactPath : null;", "const logPath = existsSync(compactPath) ? compactPath : existsSync(fullPath) ? fullPath : null;"],
+    ['missing opening parts become 0', "OPENING_PARTS.map((p) => [p, null])", "OPENING_PARTS.map((p) => [p, 0])"],
+    ['subagent sessions included', "if (meta && (meta.parentId || meta.nestingDepth > 0)) {", "if (false) {"],
+    ['old sessions kept', "else if (events.at(-1).t < SINCE) leftOut.beforeWindow++;", ''],
+    ['other projects read', "if (group !== 'house') continue;", ''],
+    ['samples always drawn', "if (samples) {", "if (true) {"],
+    ['mistyped CLI option let through', "else throw new Error(`not an option", "else if (false) throw new Error(`not an option"],
   ],
 };
 

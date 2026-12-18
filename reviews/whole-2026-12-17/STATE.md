@@ -23,20 +23,19 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next — Step 3a top-up, turn 2 (part 2 of 3). Neon (`go` in `agy`)** writes `scripts/topup-agy.mjs`
-and `scripts/topup-compare.mjs`. Part 1 done (12-18, Neon): `03-topup-review-neon.md` (6 blocking
-points B1–B6 for Opus 5.5 to mend, 3 note groups N1–N3; turn 1's 3 synthetic suites verified green).
+**Next — Step 3a top-up, turn 2 (part 3 of 3). Neon (`go` in `agy`)** writes `scripts/topup-compare.mjs`
+with its synthetic test over two outputs and adds its planted-fault list to `topup-plant.mjs`
+(no live extraction before turn 4), then sets **Next** to turn 3, Codex. Part 1 done (12-18, Neon):
+`03-topup-review-neon.md` (6 blocking points B1–B6 for Opus 5.5 to mend, 3 note groups N1–N3; turn 1's
+3 synthetic suites verified green). Part 2 done (12-18, Neon): `scripts/topup-agy.mjs` and
+`scripts/topup-agy.test.mjs` (9/9 pass; fixture-three and Claude fixture sessions match aggregates
+except all-null `opening`, `03-topup-contract.md` `agy` section settled), `agy` list added to
+`topup-plant.mjs` (31 ran, 31 caught, 0 missed; first run 31 ran, 30 caught, 1 missed, test mended).
 Turn 1 (12-18, Opus 5.5): `scripts/topup-ab.mjs`, `topup-git.mjs` and `topup-claude.mjs`, each with
 its test on invented records, and `topup-plant.mjs` (ab 20 faults, git 22, claude 39: 81 ran, 81
 caught, 0 missed). None has run on real records or repositories. Read `03-topup-contract.md` and
-*Step 3a top-up* below first. Remaining in turn 2, a commit and this paragraph rewritten after each:
-2. `scripts/topup-agy.mjs` with its test: `agy`-shaped records giving the fixture's third session, and
-   the same sessions as `topup-claude.mjs` where the shapes allow (`recordsFor` in its test shows how).
-   It ends in `buildReport` and adds `reader`, as `reportClaude` does.
-3. `scripts/topup-compare.mjs` with its test, over two outputs.
-Each test is seen to fail on planted faults first, its list added to `topup-plant.mjs` (the numbers
-in the commit). **No live extraction** before turn 4. Where the code shows the contract wrong, mend the
-contract in the same commit. Then set **Next** to turn 3, Codex. All three 3a views committed blind on 12-18, compared after
+*Step 3a top-up* below first. Where the code shows the contract wrong, mend the contract in the same
+commit. All three 3a views committed blind on 12-18, compared after
 `41cb0b7`. The owner approved all five recommendations on 12-18. The conditional pause is
 closed. Read the decisions below alongside `01-scope.md` through the remaining stages.
 
@@ -199,10 +198,10 @@ models marked strongest; duplicates listed).
   problems, one root named, 5 top-up + 1 queued `older` and 5 scope-widening gaps, 4 owner
   preferences challenged), `03-whole-codex.md` (done 12-18, `41cb0b7`, 10 problems, 3 top-up
   and 2 scope-widening gaps, same-go sync challenged). Comparison and owner call above.
-  `03-topup-contract.md` (done 12-18: top-up A/B definitions and the readers' input contract;
-  `scripts/topup-ab.mjs`, its fixture, `topup-git.mjs`, `topup-claude.mjs`, their tests and
-  `topup-plant.mjs` done 12-18; `03-topup-review-neon.md` done 12-18 with 6 blocking points B1–B6;
-  `topup-agy.mjs` and `topup-compare.mjs` not yet written).
+  `03-topup-contract.md` (done 12-18, `agy` section settled 12-18: top-up A/B definitions and input
+  contract; `scripts/topup-ab.mjs`, its fixture, `topup-git.mjs`, `topup-claude.mjs`, `topup-agy.mjs`,
+  their tests and `topup-plant.mjs` done 12-18; `03-topup-review-neon.md` done 12-18 with 6 blocking
+  points B1–B6; `topup-compare.mjs` not yet written).
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,

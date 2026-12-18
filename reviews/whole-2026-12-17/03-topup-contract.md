@@ -73,9 +73,33 @@ device's files since 11-14). The points marked (both) hold for `agy` too:
   the request and leaves out deferred ones; it is null where the request's shape was not kept.
 - Sessions ending over 14 days before window B are left out, as the git index reads no further.
 
-**`agy`, seen but for Neon to settle:** results (`GENERIC`) have no id and follow their call in
-order; `truncated_fields` sets `truncated`; times are whole seconds; a command may return before it
-ends (`WaitMsBeforeAsync`), so the commit window can miss and the interval join applies.
+**Settled by `topup-agy.mjs`** (12-18, read as field names, counts and CLI fixed phrases across this
+device's 337 conversations; no live extraction run):
+- `transcript_full.jsonl` sits beside `transcript.jsonl` with matching step counts and no
+  `truncated_fields`; the reader prefers `transcript_full.jsonl` (avoiding truncated `CommandLine`
+  and `read_file` previews) and falls back to `transcript.jsonl`, setting `truncated: true` whenever
+  `truncated_fields` includes `'content'`.
+- `opening`: `agy` does not record any of the seven opening parts in its logs or database, so all
+  seven stay `null` (never `0`).
+- `USER_INPUT` carries `source: 'USER_EXPLICIT'` (`typed`) or `'USER_QUEUED'` (`queued`); wrappers
+  (`<USER_REQUEST>`, `<ADDITIONAL_METADATA>`, `<USER_SETTINGS_CHANGE>`) are stripped via
+  `unwrapOwnerText`. `SYSTEM_MESSAGE` `[Message]` notifications (subagents/tasks/system) and
+  `SessionStart` hooks are not owner words; only `source: 'SYSTEM_SDK'` matching `past \d+k` emits
+  `warning`.
+- `PLANNER_RESPONSE` writes one record per call (`context = input_tokens + cache_read_tokens`);
+  `tool_calls` carry no id and pair FIFO with subsequent `GENERIC` records. Times are whole seconds.
+- `GENERIC` results mark `ok: false` on `status: 'ERROR' | 'INVALID'`, non-empty `error`, or (for
+  `run_command`) non-zero `exit_code` or multiline `^Command exited with code (\d+)\b`. A
+  `WaitMsBeforeAsync` command returns `status: 'RUNNING'` (`ok: true`), so the commit window can
+  miss and the interval join applies. Hook refusal heading is `tool call denied by pre-tool hook: `
+  (stripped; falls back to `content` when empty after the colon); CLI permission denials
+  (`permission check failed ... Permission denied`) map to `denied`; `ask_question` `ok` results
+  extract `A\d+:` lines as `via: 'question'`.
+- Slash commands (`/clear`, `/usage`, …) live in `history.jsonl` (`type: 'slash_command'`,
+  `conversationId`, epoch-ms `timestamp`) and are merged into their session in time order.
+- Subagent sessions (`parent_conversation_id` or `nesting_depth > 0` in
+  `conversation_summaries.db`) are left out and counted. `Coding/Specs` maps to `Specs` (`house`),
+  matching `topup-claude.mjs`.
 
 **Seen on 12-18 for `topup-claude.mjs`** (*read*, field names only): an owner's message is a `user`
 record with `origin.kind: 'human'`, its `content` a string or a list (text beside images); other
