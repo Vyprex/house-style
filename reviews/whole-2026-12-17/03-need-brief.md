@@ -14,9 +14,11 @@ useful work the money buys. There is always more to build. Long waits that inter
 matter too. The work needs to stay manageable as projects age, tools change and models improve
 or regress.
 
-When several apps have the same need, the owner wants to explain it once. A fix or a
-good idea in one app should benefit the others wherever it fits, without the owner having
-to find the same problem again or repeat the request for each app.
+The owner wants to avoid designing, building and maintaining the same thing separately
+for each app. This matters especially for the user interface. Common controls like
+buttons, menus and dialogs should look and behave consistently across apps. If a menu
+gets better keyboard navigation, every app that uses it should benefit from that work
+without anyone having to implement the improvement again.
 
 ## What gets made
 
@@ -31,9 +33,8 @@ Seven private, single-user projects are at different stages of development.
 - A desktop prototype is for managing AI coding sessions and subscription usage.
 
 The projects span Kotlin, Java, Rust, Python and web interfaces. Three older utilities and
-game mods may come back into use. The owner cares about how the apps look and behave together,
-down to how controls line up, how light and dark themes look and whether anything moves
-unexpectedly.
+game mods may come back into use. The owner cares about details such as how controls
+line up, how light and dark themes look and whether anything moves unexpectedly.
 
 ## Where the work happens
 

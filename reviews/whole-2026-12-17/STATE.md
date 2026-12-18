@@ -33,8 +33,10 @@ Opus 5.5 (`go` in `claude` here) takes step 4. Fill in the end of Codex's turn 2
 
 Open designs, turn 2 (12-18, Codex), after the owner's read. The owner asked about the
 purpose of centralising and pointed out that the other PC's data can be collected.
-The brief now asks how one person can have the apps built and maintained, and says
-what should carry across apps without repeated requests. Whether centralising helps,
+The brief now asks how one person can have the apps built and maintained. On the
+owner's follow-up about UI parts, replaced “explain it once” with the cost of designing,
+building and maintaining the same controls separately. Keyboard navigation is an example
+of an improvement that should reach every use of a menu. Whether centralising helps,
 including the kit, stays open for 3b and Stage 4. Both collections remain queued in
 `DEVICES.md` under `older`. The open designs can proceed with the gap explicit.
 

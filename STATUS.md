@@ -48,7 +48,7 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review,
-open designs, step 3.** B1/B2 confirmed, brief edited after the owner's read. Each model
+open designs, step 3.** B1/B2 confirmed. The brief now covers reuse of UI parts. Each model
 works in a fresh session in its own folder outside Git, one at a time (prompt in
 `reviews/whole-2026-12-17/STATE.md`, *Open designs*). Once all three designs exist,
 `go` in `claude` here for Opus 5.5 to take step 4.
