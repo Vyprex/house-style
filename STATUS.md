@@ -50,11 +50,10 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural
-review, 3a top-up turn 4, Opus 5.5.** Follow `reviews/whole-2026-12-17/STATE.md`.
-Review Codex's C/D scripts and resolve blockers by author before live extraction (Neon B1–B6,
-Codex B1–B5). Turn 3 done (12-18), 65/65 synthetic tests passed. Runner faults 16 ran,
-16 caught, 0 missed. History faults 18 ran, 18 caught, 0 missed, then 21 ran, 21 caught,
-0 missed with baseline checks. Stages 0–2 done (`older` in `DEVICES.md`). `COLLECT.md` held.
+review, 3a top-up turn 4, second half, Opus 5.5.** Follow `reviews/whole-2026-12-17/STATE.md`:
+mend Neon's B1–B6 and add the shared fields Codex's B1–B3 need, as the table in its
+`03-topup-review-opus.md` settles; then Neon, Codex and the live A/B extraction. First half done
+(12-18): C/D reviewed, D run. Stages 0–2 done (`older` in `DEVICES.md`). `COLLECT.md` held.
 Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
 prototype bar, Agora's shell with no top bar, Manhwara's failed reader page and placeholder note,
 mark on `.hk-progress` for Agora; to sort: Manhwara's *a short wait shows nothing*) paused until

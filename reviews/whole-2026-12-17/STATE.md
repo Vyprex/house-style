@@ -23,13 +23,25 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next — Step 3a top-up, turn 4. Opus 5.5 (`go` in `claude`)** reviews turn 3,
-including the C/D additions to `03-topup-contract.md`, the two scripts, tests and plant
-lists, and the two changes in `topup-git.mjs`. Record blockers separately from notes.
-Resolve blockers by author under *Anti-loop*. Opus takes Neon's B1–B6. Coordinate the
-shared commit denominator and pending command status with Neon (Codex B1 and B3).
-Dispatch Neon for Codex B1–B5 and Codex for any C/D blockers. Only after resolution
-dispatch one extraction per source as below, accounting for the older device.
+**Next — Step 3a top-up, turn 4, second half. Opus 5.5 (`go` in `claude`)** mends its own
+scripts: Neon's B1–B6 (`03-topup-review-neon.md`) and the three shared fields Codex's B1–B3
+need, all settled in the table of `03-topup-review-opus.md` (read that first; the C/D scripts
+need no second reading). Each mend gets a case seen failing first and its fault in
+`topup-plant.mjs` (`ab`, `git`, `claude`). Update the contract for `a.commits`, `b.rule14.rows`,
+episode `hashes`, `pending`, `invalid` and `ownerWide`. Then, one at a time:
+1. **Neon (`go` in `agy`)** checks those mends against its six points, then mends Codex's B1–B5
+   (`03-topup-review-codex.md`) on the new fields.
+2. **Codex (`go` in `codex`)** checks Neon's mends against its five points, mends Opus's B1
+   (`03-topup-review-opus.md`) and runs `topup-runners.mjs` once more for
+   `data/topup-runners.json`.
+3. One extraction per source on this device: Claude, `agy`, then `topup-compare.mjs`. The
+   older device's two readers go into `DEVICES.md` § `older`. Then turn 5.
+
+Turn 4, first half done (12-18, Opus 5.5): `03-topup-review-opus.md`, one blocking point (C
+calls Manhwara's desktop tests unlinked though `gradlew build` runs them) and four notes. The
+seven suites passed (65/65). D has no blocking point and was run once:
+`data/topup-history.json`, B8's totals and miss pointers reconciled. C was run too, which is how
+its fault showed, and its output not kept.
 
 Turn 3 done (12-18, Codex). `03-topup-review-codex.md` gives five blocking points and
 four notes. C adds the project inventory and counts runner requests during the A/B reads.
@@ -221,7 +233,8 @@ reason, and mark any judged from published data alone.
   `topup-claude.mjs`, `topup-agy.mjs`, `topup-compare.mjs`, their 5 test suites and
   `topup-plant.mjs` done 12-18; `03-topup-review-neon.md` done 12-18 with 6 blocking points B1–B6).
   Turn 3 (12-18) added `03-topup-review-codex.md`, `scripts/topup-runners.mjs`,
-  `scripts/topup-history.mjs`, their two test suites, plant lists and C/D contract.
+  `scripts/topup-history.mjs`, their two test suites, plant lists and C/D contract. Turn 4's first
+  half (12-18) added `03-topup-review-opus.md` and `data/topup-history.json`.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
