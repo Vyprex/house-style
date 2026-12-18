@@ -47,13 +47,11 @@ in on the newer device (12-17), by hand, not `--apply` (left to Claude by the ow
 step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the shared
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (both
 devices named), or asks a device with none to be named; the projects' copies of the check follow
-at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review,
-step 3b, turn 2 of 17.** The audit is split into twelve areas, each read by one model
-and checked by another (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*). Turn 1 done (Neon,
-`03-depth-A.md`: 8 findings A1–A8, D3 & D11 verdicts, 4-path routine). `go` in `agy` on the newer
-device: Neon reads and writes Area G, *Gates and planted faults* (records only, no fault/kit runs;
-≤ 12 KB `03-depth-G.md`). Turn 3 is Codex (check A's Manhwara carries & idle projects, then B). The
-older device's data is in (12-18; STATE.md, *The `older` device's data*), so no turn waits for it.
+at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review, step 3b, turn 2 of 17 (part 2).** Twelve areas, each read by one
+model and checked by another (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*). Turn 1 done (Neon,
+`03-depth-A.md`: A1–A8, D3 & D11). Turn 2 part 1 done (Neon, `03-depth-G.md` draft: 61/61 misses
+read & classified, handed over past 150k). `go` in `agy`: Neon finishes Area G (`03-depth-G.md`
+≤ 12 KB; records only, no runs). Turn 3 is Codex (check A, then B). `older` data is in (12-18).
 Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
 Stages 0–2 done. `COLLECT.md` held.

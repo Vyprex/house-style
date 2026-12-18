@@ -38,14 +38,7 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
   and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
   one whose text the hook hides. One message drawn is the task that asked for this collection.
 
-**Next — 3b, turn 2: Neon (`go` in `agy` here).** Read and write Area G, *Gates and planted faults*
-(S7, D7; B8, Top-up D): read the 61 miss commits (48 still *unclear*) to see whether a mended check
-later stopped a real fault or would have prevented one reaching an app, separate what the kit's
-plain suites caught before a tag from what the gate caught, read Top-up D's recurrence samples,
-weigh what the hours bought against D7's designs and today's system, and write `03-depth-G.md`
-(≤ 12 KB, ≤ 10 findings `G1`–`G10`, D7 verdict, *What could not be seen*). *No fault or kit run:*
-records only; Decision 4's cautions hold (`--planted` runs none; separate the tag gate). Then hand
-over to turn 3 (Codex: check A's Manhwara carries and idle projects, then read and write B).
+**Next — 3b, turn 2, part 2: Neon (`go` in `agy` here).** Part 1 (`03-depth-G.md` draft, handed over past 150k) read all 61 miss commits and verified gate mechanisms (`faults.mjs:34-54`, `.githooks/pre-commit`). Part 2 finishes Area G, *Gates and planted faults* (S7, D7; B8, Top-up D): (1) inspect the 3 source commits behind handover/restatement miss entries (`71fb836`, `90e8778`, `2339e7f`'s Stop-hook fix); (2) reconcile `topup-history.json` `possiblePrior` / `residual` rows and add `older` device transcript hours; (3) separate plain-suite catches from planted-fault gate catches and owner/project kit fixes; (4) read Top-up D's recurrence samples (`04bbeac`, `e85318f`, `5581276`, lesson #131); (5) finalize `03-depth-G.md` (≤ 12 KB, ≤ 10 findings `G1`–`G10`, D7 verdict against every design and today's system, *What could not be seen*). *No fault or kit run:* records only. Then hand over to turn 3 (Codex: check A's Manhwara carries and idle projects, then read and write B).
 
 Open designs closed 12-18 (Opus 5.5): the three designs are compared in `03-design-differences.md`
 and S1–S14 and D1–D14 are split into the twelve areas below. The logs and dispatches of the closed
@@ -250,7 +243,9 @@ dispatch of Stage 4 (`00-process.md`).
   `03-design-opus.md`, `03-design-neon.md` and `03-design-codex.md`, as their authors left them, and
   `03-design-differences.md`.
 - Stage 3b: `03-depth-A.md` (done, turn 1, Neon 12-18: 8 findings A1–A8, D3 & D11 verdicts, 4-path
-  routine); rest pending (`03-depth-*.md`, `03-check-*.md`, then `03-findings.md`).
+  routine); `03-depth-G.md` (in progress, turn 2 part 1 draft, Neon 12-18: 61/61 miss commits read &
+  classified, handed over past 150k); rest pending (`03-depth-*.md`, `03-check-*.md`, then
+  `03-findings.md`).
 - `STATE-log.md`: the closed steps, moved out of this file 12-18. `turns.md`: what each turn took.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
