@@ -23,8 +23,17 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next — Step 3a top-up, turn 1. Opus 5.5 (`go` in `claude`)** writes the shared rubric
-and Claude extraction below. All three 3a views committed blind on 12-18, compared after
+**Next — Step 3a top-up, turn 1, second half. Opus 5.5 (`go` in `claude`)** writes the code
+to `03-topup-contract.md` (the definitions and input contract, done 12-18). Read that file and
+*Step 3a top-up* below; of the scripts, only `owner-kinds.mjs`, `transcripts-claude.mjs`
+(`readSession`) and `git-histories.mjs` (`readCommits`) are needed, the rest stays closed (the
+first half reached 157k reading it all). In order:
+1. `scripts/topup-ab.mjs` with `fixtures/topup-sessions.json` and its test; commit.
+2. `scripts/topup-git.mjs` with a test on a small repository it makes itself; commit.
+3. `scripts/topup-claude.mjs` with its test on synthetic records; commit.
+Each test is seen to fail on planted faults first (the numbers in the commit). **No live
+extraction:** Neon reviews first (turn 2). Where the code shows the contract wrong, mend the
+contract in the same commit. Then set **Next** to turn 2, Neon. All three 3a views committed blind on 12-18, compared after
 `41cb0b7`. The owner approved all five recommendations on 12-18. The conditional pause is
 closed. Read the decisions below alongside `01-scope.md` through the remaining stages.
 
@@ -187,6 +196,8 @@ models marked strongest; duplicates listed).
   problems, one root named, 5 top-up + 1 queued `older` and 5 scope-widening gaps, 4 owner
   preferences challenged), `03-whole-codex.md` (done 12-18, `41cb0b7`, 10 problems, 3 top-up
   and 2 scope-widening gaps, same-go sync challenged). Comparison and owner call above.
+  `03-topup-contract.md` (done 12-18: top-up A/B definitions and the readers' input contract;
+  its scripts not yet written).
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,

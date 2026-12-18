@@ -50,10 +50,10 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural
-review, 3a top-up turn 1.** On `go` in `claude`, Opus 5.5 reads `reviews/whole-2026-12-17/STATE.md`
-and writes the shared rubric, git joins and Claude reader. Stages 0–2 done 12-17..18 (`older`
-in `DEVICES.md`). All three blind views compared after `41cb0b7`, all five recommendations
-approved 12-18 for investigation. One top-up before 3b. `COLLECT.md` held. Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
+review, 3a top-up turn 1, second half.** On `go` in `claude`, Opus 5.5 reads `reviews/whole-2026-12-17/STATE.md`
+and writes the three scripts (shared rubric, git joins, Claude reader) to `03-topup-contract.md`
+(done 12-18). Stages 0–2 done (`older` in `DEVICES.md`), the five recommendations approved 12-18 for
+investigation. `COLLECT.md` held. Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
 prototype bar, Agora's shell with no top bar, Manhwara's failed reader page and placeholder note,
 mark on `.hk-progress` for Agora; to sort: Manhwara's *a short wait shows nothing*) paused until
 the Stage 4 plan (Opus 5.5's call on the owner's word, 12-17). House-rules entries waiting for the
