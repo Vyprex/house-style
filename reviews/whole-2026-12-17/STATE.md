@@ -11,9 +11,8 @@ Closed stages:
 - **Stage 1 — Interpretation** (closed 2026-12-17 at the owner's gate): **`01-scope.md`**, the
   scope every later stage works from (from `01-interpret-*.md`, `01-review-*.md`,
   `01-owner-answers.md`).
-- **Stage 2 — Evidence inventory, scripts and baselines** (closed 2026-12-18; Opus 5.5 confirms the
-  two 2d mends in `02-evidence.md` at the start of its 3a turn, a point still wrong going to the
-  owner per *Anti-loop* 4): `02-codex-setup.md` (Codex 0.178.0 ready), `02-inventory.md`, 7 extraction
+- **Stage 2 — Evidence inventory, scripts and baselines** (closed 2026-12-18; the two 2d mends in
+  `02-evidence.md` confirmed by Opus 5.5 at the start of its 3a turn, 12-18): `02-codex-setup.md` (Codex 0.178.0 ready), `02-inventory.md`, 7 extraction
   scripts under `scripts/` + `data/`, **`02-evidence.md`** (verified in `02-evidence-review-opus.md`,
   mended 2026-12-18 for B1, B2 and all 5 notes). `older` device transcripts (`transcripts-claude-older.json`,
   `transcripts-agy-older.json`) remain queued in `DEVICES.md` § `older`.
@@ -24,11 +23,12 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next:** **Step 3a — Blind whole views** (three blind authors: **Opus 5.5**, **Neon**, **Codex**;
-one session at a time). Start with **Opus 5.5 (`go` in `claude`)** so it confirms the two Stage 2d
-mends in `02-evidence.md` first, then writes `03-whole-opus.md` blind. After that, **Neon (`go` in
-`agy`)** writes `03-whole-neon.md` blind and **Codex (`go` in `codex`)** writes `03-whole-codex.md`
-blind (in either order).
+**Next:** **Step 3a — Blind whole views**, continued: **Neon (`go` in `agy`)** writes
+`03-whole-neon.md` blind and **Codex (`go` in `codex`)** writes `03-whole-codex.md` blind, in either
+order, one session at a time. Opus 5.5's part is done (2026-12-18): the two Stage 2d mends
+confirmed (B1: B8's raw 17,997 an upper bound, four restating commits named, ceiling ≤ 8,910 ran /
+≤ 88 missed recomputed; B2: B10's 12.5–97.3% range, five of eight at ≥ 82.4%, checked against the
+eight values), and `03-whole-opus.md` written blind and committed.
 
 ### Step 3a — Blind whole views (all three, blind)
 
@@ -116,7 +116,9 @@ models marked strongest; duplicates listed).
 
 ## Files
 
-- Stage 3: `03-whole-opus.md` (next), `03-whole-neon.md` (pending), `03-whole-codex.md` (pending).
+- Stage 3: `03-whole-opus.md` (done 12-18: 11 problems, one root named, 4 top-up and 4
+  scope-widening gaps, one owner preference challenged), `03-whole-neon.md` (next),
+  `03-whole-codex.md` (next, either order).
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
