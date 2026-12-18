@@ -50,7 +50,8 @@ named `newer`), or asks a device with none to be named; the projects' copies of 
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review,
 step 3b, turn 1 of 17.** The audit is split into twelve areas, each read by one model and checked by
 another (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*). `go` in `agy` here: Neon, area A, *Carries
-and idle projects*. Turn 2 is Neon's too, then Codex.
+and idle projects*. Turn 2 is Neon's too, then Codex. First the older device's two collection tasks
+(`DEVICES.md`), asked of the owner 12-18.
 Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
 Stages 0–2 done, `older` in `DEVICES.md`. `COLLECT.md` held.

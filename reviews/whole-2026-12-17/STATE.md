@@ -25,6 +25,13 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
+**Before turn 1: the `older` device's data.** The owner starts a session there whenever asked (their
+word, 12-18), and was asked 12-18: its two collection tasks in `DEVICES.md` § `older` (*The whole
+review's transcripts*, *The top-up's two readers*), pushed from there. No turn runs here meanwhile, as the
+readers need every repository still. In when `data/transcripts-claude-older.json` and
+`data/topup-ab-claude-older.json` exist: take this paragraph out then. Not in at a `go`: ask the owner
+whether to wait.
+
 **Next — 3b, turn 1: Neon (`go` in `agy` here).** Area A, *Carries and idle projects*. Read *Step 3b*
 below first, then only what it names for A.
 
