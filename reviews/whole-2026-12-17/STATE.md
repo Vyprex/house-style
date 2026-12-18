@@ -26,10 +26,24 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
-**Next — Open designs, step 3, each model in a new session outside the repositories.**
-See *Open designs* below for the folders and exact prompt. Once all three designs exist,
-Opus 5.5 (`go` in `claude` here) takes step 4. Fill in the end of Codex's turn 2 in
-`turns.md` from its record as well as the three design turns.
+**Next — Open designs, step 4, its second half: Opus 5.5 (`go` in `claude` here).**
+The designs are in, unchanged, as `03-design-opus.md`, `-neon.md` and `-codex.md`, and their
+lines are in `turns.md`. Left: read the three and `02-evidence.md`, write
+`03-design-differences.md` (what *Open designs*, 4 asks; nothing is chosen), then split S1–S14 and
+that list between the three models and dispatch 3b here.
+
+Open designs, step 4, first half (12-18, Opus 5.5). Handed over at 156k of context, before
+`02-evidence.md` was read and with no difference judged. Looked up for whoever compares:
+
+- **Independence holds as far as the records show.** The three briefs equal `03-need-brief.md`. In
+  their own records, Opus and Codex opened no file but their brief. Neon's database names none
+  outside its folder but `agy`'s own (its skills, its session folder). That is a search for paths in
+  it, not a reading of its calls. The models still share training and some sources (*Evaluating
+  AGENTS.md*, Anthropic's harness article), so the same idea in two designs is not two pieces of evidence.
+- **Their sources differ in how far they can be checked.** Opus says per source whether the page or
+  only an excerpt was read. Codex links every one. Neon gives titles, some arXiv numbers and no
+  links. Open a source before a difference rests on it. None has been opened here.
+- Neon's links to `brief.md` point into its design folder. Read them as `03-need-brief.md`.
 
 Open designs, turn 2 (12-18, Codex), after the owner's read. The owner asked about the
 purpose of centralising and pointed out that the other PC's data can be collected.
@@ -421,7 +435,8 @@ published data and at the prices in `03-plan-capacity.md`. Buying or trying one 
   the Stage 3a top-up section (groups A–D) + B7 correction in `02-evidence.md` (Neon; checked in
   `03-topup-evidence-review-opus.md`; B1, B2 and all five notes mended by Neon on 12-18,
   B1 and B2 confirmed by Codex). Open designs turn 1 (12-18, Neon) added `03-need-brief.md`,
-  edited in turn 2 (12-18, Codex) with the owner's feedback.
+  edited in turn 2 (12-18, Codex) with the owner's feedback. Steps 3 and 4 (12-18) added
+  `03-design-opus.md`, `03-design-neon.md` and `03-design-codex.md`, as their authors left them.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,

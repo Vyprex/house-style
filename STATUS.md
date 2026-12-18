@@ -48,11 +48,10 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review,
-open designs, step 3.** B1/B2 confirmed. The brief now covers reuse of UI parts. Each model
-works in a fresh session in its own folder outside Git, one at a time (prompt in
-`reviews/whole-2026-12-17/STATE.md`, *Open designs*). Once all three designs exist,
-`go` in `claude` here for Opus 5.5 to take step 4.
-Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built. Blind designs before 3b.
+open designs, step 4, second half.** The three blind designs are in
+(`reviews/whole-2026-12-17/03-design-*.md`). `go` in `claude` here: Opus 5.5 writes
+`03-design-differences.md` and dispatches 3b (that folder's `STATE.md`, *Next*).
+Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
 Stages 0–2 done, `older` in `DEVICES.md`. `COLLECT.md` held.
 Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
