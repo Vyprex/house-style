@@ -181,6 +181,11 @@ every finding's evidence pointer and **samples the area for misses** (unreproduc
 not argued over). Mechanical merge into `03-findings.md` (findings reached independently by multiple
 models marked strongest; duplicates listed).
 
+**S9's candidates** (12-18, left to Claude by the owner): for each row of S9's table, consider every
+current model and effort level each of the three plans offers, not only the three running this
+round. Read each provider's own model list and limits on the day, name those ruled out with the
+reason, and mark any judged from published data alone.
+
 ---
 
 ### Stage 2 log (archived for provenance)
