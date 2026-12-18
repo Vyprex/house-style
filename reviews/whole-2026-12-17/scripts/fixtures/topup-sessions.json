@@ -1,0 +1,281 @@
+{
+"sessions": [
+{"contract":"topup-ab/1","cli":"claude","project":"Agora","key":"fixture-one","opening":{"instructions":4000,"skills":1000,"mcp":null,"toolNames":null,"agents":null,"system":null,"toolSchemas":8000},"events":[
+{"t":1796205600000,"kind":"owner","text":"go","via":"typed"},
+{"t":1796205610000,"kind":"call","id":"c1","model":"model-x","context":20000,"output":100},
+{"t":1796205611000,"kind":"tool","id":"t2","tool":"read","path":"AGENTS.md"},
+{"t":1796205616000,"kind":"result","id":"t2","ok":true,"text":"rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules rules ","refusal":null},
+{"t":1796205620000,"kind":"tool","id":"t3","tool":"shell","command":"cat STATUS.md | head -50"},
+{"t":1796205625000,"kind":"result","id":"t3","ok":true,"text":"state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state state ","refusal":null},
+{"t":1796205630000,"kind":"tool","id":"t4","tool":"shell","command":"sed -i 's/a/b/' ui/app.js"},
+{"t":1796205635000,"kind":"result","id":"t4","ok":false,"text":"Do not edit files in place with sed -i (DEVELOPMENT.windows.md).","refusal":"guard"},
+{"t":1796205640000,"kind":"call","id":"c5","model":"model-x","context":60000,"output":100},
+{"t":1796205641000,"kind":"tool","id":"t6","tool":"edit","path":"ui/app.js"},
+{"t":1796205646000,"kind":"result","id":"t6","ok":true,"text":"updated","refusal":null},
+{"t":1796205650000,"kind":"tool","id":"t7","tool":"shell","command":"npm test"},
+{"t":1796205655000,"kind":"result","id":"t7","ok":true,"text":"94 passed, 0 failed","refusal":null},
+{"t":1796205660000,"kind":"tool","id":"t8","tool":"shell","command":"git commit -q -F message.txt 2>&1 | tail -5"},
+{"t":1796205665000,"kind":"result","id":"t8","ok":true,"text":"commit-msg: the message has no body: say what the situation was\ncommit-msg: see Commits in AGENTS.md","refusal":null},
+{"t":1796205670000,"kind":"tool","id":"t9","tool":"shell","command":"cat > /tmp/m.txt <<'EOF'\nThe pane keeps still\n\nWhy and how.\nEOF\ngit commit -q -F /tmp/m.txt && git push -q"},
+{"t":1796205675000,"kind":"result","id":"t9","ok":true,"text":"","refusal":null},
+{"t":1796205680000,"kind":"call","id":"c10","model":"model-x","context":75000,"output":100},
+{"t":1796205681000,"kind":"say","text":"The pane is fixed. Please check:\n1. Open the Sessions screen\n2. Click the plus button"},
+{"t":1796206000000,"kind":"owner","text":"there is a gap on the left and the row jumps when hovered","via":"typed"},
+{"t":1796206010000,"kind":"call","id":"c11","model":"model-x","context":80000,"output":100},
+{"t":1796206011000,"kind":"tool","id":"t12","tool":"edit","path":"STATUS.md"},
+{"t":1796206016000,"kind":"result","id":"t12","ok":true,"text":"updated","refusal":null},
+{"t":1796206020000,"kind":"tool","id":"t13","tool":"shell","command":"git -C ../Projects/Agora commit -qam \"The row keeps its place\""},
+{"t":1796206025000,"kind":"result","id":"t13","ok":true,"text":"","refusal":null},
+{"t":1796206030000,"kind":"say","text":"Mended. Please reload and have a look."},
+{"t":1796206200000,"kind":"owner","text":"works","via":"typed"},
+{"t":1796206201000,"kind":"slash","name":"clear"}
+]},
+{"contract":"topup-ab/1","cli":"claude","project":"Manhwara","key":"fixture-two","opening":{"instructions":6000,"skills":null,"mcp":null,"toolNames":null,"agents":null,"system":null,"toolSchemas":null},"events":[
+{"t":1796025600000,"kind":"owner","text":"why does the list wait on start?","via":"typed"},
+{"t":1796025605000,"kind":"call","id":"c14","model":"model-x","context":30000,"output":100},
+{"t":1796025610000,"kind":"tool","id":"t15","tool":"read","path":"src/a.ts"},
+{"t":1796025615000,"kind":"result","id":"t15","ok":true,"text":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","refusal":null},
+{"t":1796025620000,"kind":"tool","id":"t16","tool":"shell","command":"grep -n \"wait\" src/b.ts src/c.ts src/d.ts"},
+{"t":1796025625000,"kind":"result","id":"t16","ok":true,"text":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","refusal":null},
+{"t":1796025630000,"kind":"tool","id":"t17","tool":"shell","command":"sed -n '1,40p' src/e.ts; cat src/f.ts"},
+{"t":1796025635000,"kind":"result","id":"t17","ok":true,"text":"cccccccccccccccccccccccccccccccccccccccc","refusal":null},
+{"t":1796025635000,"kind":"call","id":"c18","model":"model-x","context":90000,"output":100},
+{"t":1796025640000,"kind":"tool","id":"t19","tool":"read","path":"STATUS.md"},
+{"t":1796025645000,"kind":"result","id":"t19","ok":true,"text":"dddddddddddddddddddddddddddddddddddddddd","refusal":null},
+{"t":1796025645000,"kind":"call","id":"c20","model":"model-x","context":155000,"output":100},
+{"t":1796025646000,"kind":"warning"},
+{"t":1796025650000,"kind":"tool","id":"t21","tool":"write","path":"STATUS.md"},
+{"t":1796025655000,"kind":"result","id":"t21","ok":true,"text":"written","refusal":null},
+{"t":1796025660000,"kind":"call","id":"c22","model":"model-x","context":158000,"output":100},
+{"t":1796025661000,"kind":"say","text":"It waits for the first answer. Shall I change it?"},
+{"t":1796025900000,"kind":"owner","text":"yes","via":"typed"},
+{"t":1796025910000,"kind":"call","id":"c23","model":"model-x","context":160000,"output":100}
+]},
+{"contract":"topup-ab/1","cli":"agy","project":"Agora","key":"fixture-three","opening":{"instructions":5000,"skills":null,"mcp":0,"toolNames":null,"agents":null,"system":null,"toolSchemas":null},"events":[
+{"t":1797498000000,"kind":"owner","text":"that's wrong, the pill is still broken","via":"typed"},
+{"t":1797498005000,"kind":"call","id":"c24","model":"model-x","context":25000,"output":100},
+{"t":1797498010000,"kind":"tool","id":"t25","tool":"read","path":"ui/a.js"},
+{"t":1797498012000,"kind":"tool","id":"t26","tool":"read","path":"ui/b.js"},
+{"t":1797498014000,"kind":"tool","id":"t27","tool":"read","path":"ui/c.js"},
+{"t":1797498015000,"kind":"result","id":"t25","ok":true,"text":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","refusal":null,"truncated":true},
+{"t":1797498016000,"kind":"tool","id":"t28","tool":"read","path":"ui/d.js"},
+{"t":1797498017000,"kind":"result","id":"t26","ok":true,"text":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","refusal":null},
+{"t":1797498018000,"kind":"tool","id":"t29","tool":"read","path":"ui/e.js"},
+{"t":1797498019000,"kind":"result","id":"t27","ok":true,"text":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","refusal":null},
+{"t":1797498020000,"kind":"tool","id":"t30","tool":"read","path":"ui/f.js"},
+{"t":1797498021000,"kind":"result","id":"t28","ok":true,"text":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","refusal":null},
+{"t":1797498023000,"kind":"result","id":"t29","ok":true,"text":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","refusal":null},
+{"t":1797498025000,"kind":"result","id":"t30","ok":true,"text":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","refusal":null},
+{"t":1797498030000,"kind":"tool","id":"t31","tool":"agent"},
+{"t":1797498035000,"kind":"result","id":"t31","ok":true,"text":"found it","refusal":null},
+{"t":1797498040000,"kind":"owner","text":"also the header","via":"queued"},
+{"t":1797498050000,"kind":"tool","id":"t32","tool":"shell","command":"node -e \"fs.writeFileSync('ui/a.js', x)\""},
+{"t":1797498055000,"kind":"result","id":"t32","ok":false,"text":"Do not write files from an inline node command","refusal":"guard"},
+{"t":1797498060000,"kind":"tool","id":"t33","tool":"write","path":"/tmp/mend.mjs"},
+{"t":1797498065000,"kind":"result","id":"t33","ok":true,"text":"written","refusal":null},
+{"t":1797498070000,"kind":"say","text":"Which one do you want?"},
+{"t":1797498090000,"kind":"owner","text":"The first","via":"question"},
+{"t":1797498100000,"kind":"tool","id":"t34","tool":"shell","command":"node --test tests/pill.test.mjs"},
+{"t":1797498105000,"kind":"result","id":"t34","ok":false,"text":"not ok 1 - pill\n# fail 1","refusal":null},
+{"t":1797498110000,"kind":"say","text":"One check fails still."},
+{"t":1797498120000,"kind":"owner","text":"continue","via":"typed"},
+{"t":1797498130000,"kind":"call","id":"c35","model":"model-x","context":40000,"output":100}
+]}
+],
+"aggregate": {
+ "strata": {
+  "Agora|2026-12-H1|coding": {
+   "sessions": 1,
+   "ownerMessages": 3,
+   "queuedMessages": 0,
+   "questionAnswers": 0,
+   "byKind": {
+    "approvals": 2,
+    "other": 1
+   },
+   "defectStrict": 0,
+   "defectWide": 1,
+   "approvals": {
+    "resume": 1,
+    "signoff": 1
+   },
+   "showings": 2,
+   "showingNext": {
+    "defectWideOnly": 1,
+    "approval": 1
+   }
+  },
+  "Agora|2026-12-H2|checks_and_tests": {
+   "sessions": 1,
+   "ownerMessages": 3,
+   "queuedMessages": 1,
+   "questionAnswers": 1,
+   "byKind": {
+    "corrections": 1,
+    "other": 1,
+    "approvals": 1
+   },
+   "defectStrict": 1,
+   "defectWide": 1,
+   "approvals": {
+    "continue": 1
+   },
+   "showings": 0,
+   "showingNext": {}
+  }
+ },
+ "b": {
+  "sessions": 3,
+  "guard": {
+   "total": 2,
+   "byRule": {
+    "sedInPlace": 1,
+    "inlineNodeWrite": 1
+   },
+   "target": {
+    "repo": 2
+   },
+   "next": {
+    "editor": 1,
+    "scriptFile": 1
+   },
+   "todayRefuses": 2
+  },
+  "git": {
+   "total": 1,
+   "byReason": {
+    "noBody": 1
+   },
+   "mend": {
+    "messageOnly": 1
+   },
+   "notFlaggedAsError": 1
+  },
+  "otherHookRefusals": 0,
+  "declined": 0,
+  "opening": {
+   "instructions": {
+    "recorded": 3,
+    "median": 5000,
+    "p90": 5000
+   },
+   "skills": {
+    "recorded": 1,
+    "median": 1000,
+    "p90": 1000
+   },
+   "mcp": {
+    "recorded": 1,
+    "median": 0,
+    "p90": 0
+   },
+   "toolNames": {
+    "recorded": 0
+   },
+   "agents": {
+    "recorded": 0
+   },
+   "system": {
+    "recorded": 0
+   },
+   "toolSchemas": {
+    "recorded": 1,
+    "median": 8000,
+    "p90": 8000
+   }
+  },
+  "firstReads": {
+   "reachedWork": 2,
+   "truncated": 1,
+   "byClass": {
+    "agents": {
+     "reads": 1,
+     "characters": 600,
+     "sessions": 1
+    },
+    "status": {
+     "reads": 2,
+     "characters": 340,
+     "sessions": 2
+    },
+    "code": {
+     "reads": 9,
+     "characters": 720,
+     "sessions": 2
+    }
+   },
+   "openingContext": {
+    "recorded": 3,
+    "median": 25000,
+    "p90": 25000
+   },
+   "contextAtWork": {
+    "recorded": 2,
+    "median": 60000,
+    "p90": 60000
+   },
+   "characters": {
+    "recorded": 3,
+    "median": 600,
+    "p90": 600
+   },
+   "tokensEstimated": 150
+  },
+  "rule7": {
+   "opportunities": 2,
+   "withAgent": 1,
+   "files": {
+    "recorded": 2,
+    "median": 6,
+    "p90": 6
+   }
+  },
+  "rule9": {
+   "opportunities": 2,
+   "numberedSteps": 1,
+   "testsPassed": 1,
+   "pushed": 1,
+   "statusRewritten": 1,
+   "all": 0
+  },
+  "rule11": {
+   "sessions": 3,
+   "past150k": 1,
+   "statusAfter": 1,
+   "warned": 1,
+   "callsAfter": {
+    "recorded": 1,
+    "median": 2,
+    "p90": 2
+   },
+   "endContext": {
+    "recorded": 3,
+    "median": 80000,
+    "p90": 80000
+   },
+   "grownReturns": 3
+  },
+  "stillMessages": 1,
+  "byProject": {
+   "Agora": {
+    "sessions": 2,
+    "guard": 2,
+    "git": 1,
+    "rule7": 1,
+    "rule7WithAgent": 1,
+    "rule9": 2,
+    "rule11Past": 0
+   },
+   "Manhwara": {
+    "sessions": 1,
+    "guard": 0,
+    "git": 0,
+    "rule7": 1,
+    "rule7WithAgent": 0,
+    "rule9": 0,
+    "rule11Past": 1
+   }
+  }
+ }
+}
+}

@@ -1,6 +1,7 @@
 # Stage 3a top-up — A/B definitions and input contract (`topup-ab/1`)
 
-Written 2026-12-18 by Opus 5.5 (top-up turn 1, first half). Both readers (Claude, `agy`) turn their
+Written 2026-12-18 by Opus 5.5 (top-up turn 1, first half), mended where `topup-ab.mjs` showed it
+wrong or open (same day). Both readers (Claude, `agy`) turn their
 own records into the **same event stream**. One shared module does every count, so that a
 difference between the CLIs is never a difference between two definitions. No live extraction has
 been run. The record shapes below were read from this device's files (*read*). The word lists and
@@ -11,7 +12,8 @@ thresholds are chosen here (*declared*) and are the reviewer's to challenge.
 | File (`scripts/`) | Holds | Author |
 |---|---|---|
 | `topup-ab.mjs` | this contract's check, every definition below, sampling, label tally, output guard | Opus 5.5 |
-| `topup-git.mjs` | the git index (commits, units, roles) and the join to sessions | Opus 5.5 |
+| `topup-git.mjs` | the git index (commits, units, roles), the join to sessions and `buildReport`, which both readers call for the whole output | Opus 5.5 |
+| `topup-plant.mjs` | plants each script's faults in a copy and runs its test (`node … topup-plant.mjs ab`) | each script's author adds its list |
 | `topup-claude.mjs` | Claude reader → sessions → `data/topup-ab-claude-<device>.json` | Opus 5.5 |
 | `topup-agy.mjs` | `agy` reader → the same sessions → `data/topup-ab-agy-<device>.json` | Neon |
 | `topup-compare.mjs` | matched comparison over the two outputs | Neon |
@@ -19,7 +21,8 @@ thresholds are chosen here (*declared*) and are the reviewer's to challenge.
 | `*.test.mjs` | one for each script, synthetic records only | its author |
 
 Neon's reader is accepted when an `agy`-shaped fixture gives the same normalized sessions as
-`topup-sessions.json`, and so the same aggregate. Stage 2 scripts and `data/` files stay unchanged.
+`topup-sessions.json`, and so the same `aggregate(sessions)`. Its figures are worked out by hand in `topup-ab.test.mjs`.
+Stage 2 scripts and `data/` files stay unchanged.
 
 ## The normalized session (in memory only, never written out)
 
@@ -57,7 +60,21 @@ never output. `events` are in time order, and `t` is epoch milliseconds.
 order; `truncated_fields` sets `truncated`; times are whole seconds; a command may return before it
 ends (`WaitMsBeforeAsync`), so the commit window can miss and the interval join applies.
 
+**Seen on 12-18 for `topup-claude.mjs`** (*read*, field names only): an owner's message is a `user`
+record with `origin.kind: 'human'`, its `content` a string or a list (text beside images); other
+origins are `task-notification` and `peer` (an agent's words handed back, also as a
+`queued_command` with `commandMode: 'prompt'`, so the origin decides, not the mode). `/clear` is
+a `system` / `local_command` record (`commandRun.command`) or a `<command-name>` text.
+`api-request-shape` records hold `shape.system[].text` and `shape.tools[]` with their schemas, beside
+`prompt_snapshot` (`systemPrompt`, `leadingTools`). The context line is in `hook_success`
+(UserPromptSubmit, a string) and `hook_additional_context` (PostToolUse, a list).
+
 ## The git index
+
+`git-histories.mjs`'s `readCommits` is not exported, reads the author's time alone and no parents,
+and stays unchanged: `topup-git.mjs` reads its own log (`%H %at %ct %P`, subject, body, files). From
+`topup-ab.mjs` it takes `commitCalls`, `findSignals`, `observedFinder`, `isCarriedOver`,
+`workKind`, `halfMonth`, `aggregate`, `guardBlob`, `NOTES` and `assertClean`.
 
 Windows: **A from 2026-12-01**, **B from 2026-11-28**, UTC. All commits reachable from `HEAD` in
 house-style and the seven projects, merges kept but given no role.
@@ -100,12 +117,12 @@ the join is by time:
   - Result: `both`, `stated`, `observed`, `conflict`, `carriedOver` (the session opened on a
     resume and shows nothing), or `unclear`. The time gap is neither consent nor minutes spent.
 - **Defect report:** `strict` is the Stage 2 rubric's corrections and asking again. `wide` adds a
-  lexicon of visible faults (*gap, jumps, overlaps, cut off, misaligned, inconsistent* …). Wide is
-  an upper bound until sampled. The two are never added.
+  lexicon of visible faults (*gap, jumps, overlaps, cut off, misaligned, inconsistent* …). Wide holds
+  the strict ones and is an upper bound until sampled, so the two are never added.
 - **Short approvals** split, in this order: `resume` (the session's first typed words), `signoff`
   (the words before it showed something), `answer` (the words before it asked), `continue`.
 - **Showing in a transcript:** the last `say` before the owner's next words, asking for a look, try
-  or check. The owner's next words are sorted: defect strict, defect wide, approval, decision,
+  or check. The owner's next words are sorted: defect strict, defect wide only, approval, decision,
   other, none.
 - **Strata:** project × half-month × work kind, per CLI, each with its denominators (sessions, typed
   messages, showings, joined commits). One work-kind rule for both CLIs.
@@ -116,11 +133,13 @@ and Codex is not ranked.
 
 ## B. Refusals, opening, rules
 
-- **Guard refusals:** by rule, with the target (`scratch`, `repo`, `mixed`, `unclear`), whether
+- **Guard refusals:** by rule, with the target (`scratch`, `repo`, `mixed`, `unclear`, and `none` for the two rules on commands that write
+  no file), whether
   **today's guard** still refuses the same command (its git blob named in the output), and what
   came next (editor, script file, refused again, another shell write, other). The shell guard
   began on 2026-12-01 (`3e01ad9`), so 11-28 to 11-30 holds the retired Stop hook only. The
   historical 104 of 129 is not its figure.
+  A refused command wrote nothing: it is no work, no edit and no first write anywhere below.
 - **Git refusals:** a result holding `pre-commit:` or `commit-msg:` lines from a `git commit` or
   `push`, **whatever its exit code**: a piped or chained commit is refused with `is_error` false,
   which Stage 2 could not see. By reason (trailers, subject length, no body, status budget, rule 4
@@ -132,7 +151,7 @@ and Codex is not ranked.
 
 | Rule | Opportunity | Evidence counted |
 |---|---|---|
-| 7 | a run of reads and searches over more than 5 files that the session does not later edit, the prescribed start files left out | a subagent in or right after it |
+| 7 | a run of reads and searches over more than 5 files that the session does not later edit, the prescribed start files left out | a subagent in it or within 3 tool uses after |
 | 9 | a transcript showing after a commit since the owner's last words | numbered steps, a passing test command, a push, `STATUS.md` rewritten |
 | 11 | a session reaching 150k; apart, each return to the owner past opening + 50k (new subject or not is unknown) | calls after 150k, `STATUS.md` written after it, end context |
 | 14 | a commit adding a UI file outside the kit copy, from 2026-12-01 19:03 UTC in house-style and from the day the rule reached each project (Agora 12-02, Manhwara 12-01) | `own-parts.mjs` run earlier in the joined session, *Own parts* touched in the commit |
