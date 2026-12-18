@@ -4,6 +4,7 @@
 // the whole output. Every count made from a session alone is in topup-ab.mjs.
 // It only reads the repositories. Word lists are declared here, upper-case, for the reviewer.
 import { execFileSync } from 'node:child_process';
+import { observed } from './topup-runners.mjs';
 import {
   aggregate, assertClean, bump, commitCalls, CONTRACT, findSignals, guardBlob, halfMonth, isCarriedOver, NOTES, normPath,
   observedFinder, segmentsOf, WINDOW_A, WINDOW_B, workKind,
@@ -29,10 +30,10 @@ function git(dir, args, input) {
 }
 
 /** The commits reachable from HEAD since a time, parents before children, with the files each touches. */
-export function readCommits(dir, since = WINDOW_B - LEAD) {
+export function readCommits(dir, since = WINDOW_B - LEAD, revision = 'HEAD') {
   const raw = git(dir, [
     'log', '--reverse', '--date-order', '--no-renames', '--name-status', `--since=${new Date(since).toISOString()}`,
-    '--format=%x1e%H%x1f%at%x1f%ct%x1f%P%x1f%s%x1f%b%x1f',
+    '--format=%x1e%H%x1f%at%x1f%ct%x1f%P%x1f%s%x1f%b%x1f', revision,
   ]);
   return raw.split('\x1e').slice(1).map((chunk) => {
     const [hash, at, ct, parents, subject, body, names] = chunk.split('\x1f');
@@ -471,6 +472,7 @@ export function buildReport({ cli, device, sessions, repos }) {
     windows: { a: new Date(WINDOW_A).toISOString().slice(0, 10), b: new Date(WINDOW_B).toISOString().slice(0, 10) },
     heads: Object.fromEntries(Object.entries(repos).map(([p, dir]) => [p, git(dir, ['rev-parse', 'HEAD']).trim().slice(0, 10)])),
     guard: guardBlob(),
+    runners: observed(sessions),
     notes: NOTES,
     a: { strata, git: gitStrata, episodes, rows },
     b: { ...b, ...uiRules(commits, sessions, repos) },

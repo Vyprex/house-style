@@ -1,5 +1,5 @@
 // Plants each fault in a copy of the top-up's scripts and says whether that script's test sees it.
-// Usage, from the repository's root: node reviews/whole-2026-12-17/scripts/topup-plant.mjs <ab|git|claude|agy|compare>
+// Usage, from the repository's root: node reviews/whole-2026-12-17/scripts/topup-plant.mjs <ab|git|claude|agy|compare|runners|history>
 // A new script adds its own list under its name (topup-<name>.mjs, topup-<name>.test.mjs).
 import { spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -9,6 +9,47 @@ import { fileURLToPath } from 'node:url';
 
 // [what is wrong, the text as it is, the text planted]
 const FAULTS = {
+  history: [
+    ["changed total accepted","b[key] !== expected","false"],
+    ["different commit accepted","m.hash.startsWith(p.commit.split('@')[1]) && ",""],
+    ["shorter pointer list accepted","length !== old.missCommitPointers.length","length < old.missCommitPointers.length"],
+    ["summary retained","id === 'da1072e'","false"],
+    ["tags counted twice","&& possiblePrior ? 'tag'","&& false ? 'tag'"],
+    ["equal outcomes merged","source ? 'earlier'","source || possiblePrior ? 'earlier'"],
+    ["missing original discarded","originals.has(expected + '.' + signature) ? expected : null","expected ?? null"],
+    ["zero counted as run","if (!run.ran)","if (false)"],
+    ["repeat pointer lost","seen.set(signature,ref);",""],
+    ["wrong seconds","minutes*60","minutes"],
+    ["hours treated as seconds","tail ? seconds","/\\d+ h\\b/.test(text) ? 3600 : tail ? seconds"],
+    ["split record skipped","id === '2ab5e3e'","false"],
+    ["suite runtime omitted","suiteTimes.push","[].push"],
+    ["faults counted as bugs","return 'weakCheck';","return 'productCandidate';"],
+    ["unknown becomes a check","[...hints][0] ?? 'unclear'","[...hints][0] ?? 'weakCheck'"],
+    ["adoption counts as opportunity","commits.slice(i+1)","commits.slice(i)"],
+    ["sync counted","!/^(?:sync|copy|carry|update)","!/^(?:copy|carry|update)"],
+    ["merge counted","c.parents.length < 2","true"],
+    ["wrong consumer revision","blobs.get(h)?.includes(marker)","true"],
+    ["sample too broad","next.slice(0,3)","next"],
+    ["future review leaks into baseline","project === 'house-style' ? revision : 'HEAD'","'HEAD'"],
+  ],
+  runners: [
+    ["old calls count","e.t < WINDOW_B || ",""],
+    ["guard counts as run"," && e.refusal === null",""],
+    ["missing result counts"," || !ran.has(e.id)",""],
+    ["manual counted as automatic","? 'manual'","? 'reachable'"],
+    ["prose lost","docs.includes(name)","false"],
+    ["sibling looks pinned","type:'live'","type:'pinned'"],
+    ["a copy looks live","type:'pinned'","type:'live'"],
+    ["nested scripts skipped","follow(next);","continue;"],
+    ["dead imports followed","clean(tree[file])","tree[file]"],
+    ["all folders discovered","file.startsWith(prefix) && ",""],
+    ["dynamic call lost","r.unresolved.push(here(m));\n        // Agora","void m;\n        // Agora"],
+    ["instrumentation folded into unit tests","set === 'test'","true"],
+    ["no shared tests","&& shared.test(config)","&& false"],
+    ["pytest outside testpaths","dirs.some(dir => p.startsWith(dir))));\n  }\n  for (const m of dev","true));\n  }\n  for (const m of dev"],
+    ["all crates count","p.endsWith('.rs') && dirs.some(dir => p.startsWith(dir))","p.endsWith('.rs')"],
+    ["unsafe relative pointer","s === '..' || ",""],
+  ],
   ab: [
     ['a refused command counts as written', "  if (use.result?.refusal) return [];\n", ''],
     ['heredoc bodies read as commands', "const s = withoutHeredocs(command);", "const s = command;"],

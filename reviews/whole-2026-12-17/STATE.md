@@ -23,12 +23,22 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next — Step 3a top-up, turn 3. Codex (`go` in `codex`)** reviews turn 2 (`scripts/topup-agy.mjs`,
-`scripts/topup-compare.mjs`, their synthetic tests and `topup-plant.mjs` fault lists; write
-`03-topup-review-codex.md` with blocking points separated from notes), and writes the Group C and
-Group D scripts from projects and git with synthetic tests and planted faults (inspect historical
-records only, no fault runs, no live extraction before turn 4), then sets **Next** to turn 4,
-Opus 5.5. Turn 2 done (12-18, Neon, parts 1–3): `03-topup-review-neon.md` (6 blocking points B1–B6
+**Next — Step 3a top-up, turn 4. Opus 5.5 (`go` in `claude`)** reviews turn 3,
+including the C/D additions to `03-topup-contract.md`, the two scripts, tests and plant
+lists, and the two changes in `topup-git.mjs`. Record blockers separately from notes.
+Resolve blockers by author under *Anti-loop*. Opus takes Neon's B1–B6. Coordinate the
+shared commit denominator and pending command status with Neon (Codex B1 and B3).
+Dispatch Neon for Codex B1–B5 and Codex for any C/D blockers. Only after resolution
+dispatch one extraction per source as below, accounting for the older device.
+
+Turn 3 done (12-18, Codex). `03-topup-review-codex.md` gives five blocking points and
+four notes. C adds the project inventory and counts runner requests during the A/B reads.
+D adds the baseline cross-check, gate history and recurrence sample. Seven synthetic suites
+passed (65/65). Synthetic mutations in `topup-plant.mjs runners` had 16 ran, 16 caught,
+0 missed. For `history`, 18 ran, 18 caught, 0 missed, then with the baseline checks
+21 ran, 21 caught, 0 missed. No live top-up extraction or kit runs.
+
+Turn 2 done (12-18, Neon, parts 1–3): `03-topup-review-neon.md` (6 blocking points B1–B6
 for Opus 5.5 to mend, 3 note groups N1–N3), `scripts/topup-agy.mjs` + `topup-agy.test.mjs` (9/9
 pass; `topup-plant.mjs agy`: 31 ran, 31 caught, 0 missed after 31 ran, 30 caught, 1 missed first
 run), and `scripts/topup-compare.mjs` + `topup-compare.test.mjs` (9/9 pass; `topup-plant.mjs
@@ -205,6 +215,8 @@ models marked strongest; duplicates listed).
   definitions and input contract; `scripts/topup-ab.mjs`, its fixture, `topup-git.mjs`,
   `topup-claude.mjs`, `topup-agy.mjs`, `topup-compare.mjs`, their 5 test suites and
   `topup-plant.mjs` done 12-18; `03-topup-review-neon.md` done 12-18 with 6 blocking points B1–B6).
+  Turn 3 (12-18) added `03-topup-review-codex.md`, `scripts/topup-runners.mjs`,
+  `scripts/topup-history.mjs`, their two test suites, plant lists and C/D contract.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,

@@ -50,10 +50,12 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural
-review, 3a top-up turn 3, Codex.** Turn 2 done (Neon): `03-topup-review-neon.md` (B1–B6 for
-Opus 5.5), `topup-agy.mjs` (31 ran, 31 caught, 0 missed) and `topup-compare.mjs` (29 ran, 29
-caught, 0 missed; first run 29 ran, 27 caught, 2 missed); all 5 A/B synthetic suites pass (53/53,
-not yet run on real records). Stages 0–2 done (`older` in `DEVICES.md`). `COLLECT.md` held. Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
+review, 3a top-up turn 4, Opus 5.5.** Follow `reviews/whole-2026-12-17/STATE.md`.
+Review Codex's C/D scripts and resolve blockers by author before live extraction (Neon B1–B6,
+Codex B1–B5). Turn 3 done (12-18), 65/65 synthetic tests passed. Runner faults 16 ran,
+16 caught, 0 missed. History faults 18 ran, 18 caught, 0 missed, then 21 ran, 21 caught,
+0 missed with baseline checks. Stages 0–2 done (`older` in `DEVICES.md`). `COLLECT.md` held.
+Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
 prototype bar, Agora's shell with no top bar, Manhwara's failed reader page and placeholder note,
 mark on `.hk-progress` for Agora; to sort: Manhwara's *a short wait shows nothing*) paused until
 the Stage 4 plan (Opus 5.5's call on the owner's word, 12-17). House-rules entries waiting for the

@@ -1,4 +1,4 @@
-# Stage 3a top-up — A/B definitions and input contract (`topup-ab/1`)
+# Stage 3a top-up — A/B definitions and input contract (`topup-ab/1`), C/D evidence
 
 Written 2026-12-18 by Opus 5.5 (top-up turn 1, first half), mended where the three
 scripts showed it wrong or open (same day). Both readers (Claude, `agy`) turn their
@@ -17,6 +17,8 @@ thresholds are chosen here (*declared*) and are the reviewer's to challenge.
 | `topup-claude.mjs` | Claude reader → sessions → `data/topup-ab-claude-<device>.json` | Opus 5.5 |
 | `topup-agy.mjs` | `agy` reader → the same sessions → `data/topup-ab-agy-<device>.json` | Neon |
 | `topup-compare.mjs` | matched comparison over the two outputs | Neon |
+| `topup-runners.mjs` | C, declared checks and observed requests | Codex |
+| `topup-history.mjs` | D, gate reports and later opportunities | Codex |
 | `fixtures/topup-sessions.json` | normalized sessions and the aggregate they must give | Opus 5.5 |
 | `*.test.mjs` | one for each script, synthetic records only | its author |
 
@@ -250,3 +252,83 @@ Why the owner did not answer; minutes the owner spent; defects never reported; w
 screen were read; anything on the older device until the scripts run there. A command sent to the
 background answers at once: how it ended reaches the model as a notification, which is no event, so a
 failure is seen only where its log is read afterwards.
+
+## C. Project runners
+
+Codex, 12-18. After review run `node scripts/topup-runners.mjs` from this review folder.
+It reads the seven project heads through Git without checking them out and writes
+`data/topup-runners.json`. Both C and D accept `--stdout` instead of writing. A missing
+clone stops the run. Neither script starts project code.
+
+- `roots` groups declarations in package scripts or DEVELOPMENT by command. Each gives
+  the declaration lines, files reached, copied kit inputs (`pinned` to the project tree),
+  sibling house-style paths (`live`) and unresolved sites. The latter include missing
+  local imports, dynamic imports and unsupported npm steps. The recognizer follows
+  literal npm calls, relative imports, Agora's resolve/runStep variables and Playwright's
+  local testDir and naming patterns. For examples see Agora `tests/run.mjs:10–15,91–96,102–156`
+  and Manhwara `web/package.json:8–11`. Reaching a helper says nothing about assertions.
+- Native discovery uses pytest testpaths and test functions, Rust workspace members
+  with test attributes, and Kotlin test annotations in the declared source sets.
+  Android instrumentation has a separate entry where documented. Manhwara's build
+  explicitly names the two test reports (`DEVELOPMENT.md:123–131`,
+  `core/build.gradle.kts:37–50`). Other assembly tasks imply no test execution.
+  `flags` points to enabled compiler and lint settings or documented command options.
+- `files` classifies candidate check files in order of precedence. Reachable means
+  static evidence from a root, manual means a direct command in Markdown, prose means
+  only a filename mention found in Markdown, and unlinked means none of those.
+  `recovery` points to the first update or recovery keyword per topic in a file
+  (line 1 for a filename alone). Read the assertion in 3b. Restoring a UI selection
+  and recovering stored data can both match.
+- `buildReport` in `topup-git.mjs` now calls `observed` during each A/B read.
+  Compare the per-project `runners` counts on each original CLI output with these roots.
+  Since window B, one count per recognized command segment or named Gradle task with
+  a non-refused shell result. Only fixed labels leave the reader. A request can be
+  backgrounded, fail, or follow a failed step in a chain. Session project is a proxy
+  for directory. Historical revisions may differ from the head. No count establishes
+  a particular test ran or passed. Absence of observations includes missing coverage.
+
+This is a static inventory tailored to the checked-in forms. Conditions, generated
+tasks, filters, arbitrary shell wrappers, aliased imports and computed filenames can
+defeat it. Unresolved sites are a lower bound. No claim about installed dependencies
+or the device is made.
+
+## D. Gate history and later opportunities
+
+After review run `node scripts/topup-history.mjs` here for `data/topup-history.json`.
+House history ends at `835cacc`, the parent of the Stage 2 extraction commit. Project
+histories end at the recorded heads. `readCommits` takes an optional revision for this.
+The CLI checks B8's five raw totals and every baseline miss pointer before writing.
+
+- `gates.baseline` reuses Stage 2's parser unchanged. `rows` identifies each nonzero
+  report by commit and ordinal. The second pass splits adjacent reports, also accepts
+  “N faults ran” and restores the split H5 whole-run report in `2ab5e3e`. `extra` holds
+  those forms separately. The two parses can differ at a boundary. `residual` flags
+  counts that do not balance. Check them before using the figures.
+- `excluded` removes the aggregate in `da1072e`, H6/H7 tag recaps with an earlier equal
+  tuple (`f7910e8`, `a09f0eb`), and named references with matching counts. H7 A
+  (`c89cf68`) restates `a21986c`, `86ee80d` and `30433d3`. `d021a2e` cites the third
+  again. H7 D (`b2cae95`) repeats `8ec3609`. H9 (`b39da9a`) repeats `5581276`.
+  The H5 run is also cited in H6. Elsewhere `possiblePrior` only points to the most
+  recent retained equal tuple. Keep those rows until identity is established. H8's
+  `00a5fb7` is the first report of its 263. Its separate 12 stays in the ceiling.
+- `anchors` gives a conservative floor from five distinct read-back runs at H5,
+  H7 D, H8 themes (`d50a805`), H8 tag and H9. `upper` is a ceiling for represented
+  reports only. This expanded population differs from B8. `time.anchorSeconds` is
+  documented run time for those anchors. The parser accepts attached seconds, a
+  same-day gate clock and the split H5 record. `timedReportSeconds` may repeat time.
+  `untimed` reports have no measured duration and the time ceiling stays null.
+  `suiteTimes` collects explicit named clean passes in run reports separately.
+- `misses` is per commit. Causes are candidates. For example `5581276` documents
+  two weak checks alongside separate feature work. `e85318f` combines a real slowdown
+  found by a clean suite and weak checks. `d39e72d` drops a fault. Neither a planted
+  miss nor a product edit proves a real defect was prevented. Read the diff in 3b.
+- `samples` keeps the first three later touching commits and the number available.
+  The lifted lesson is #131 in `reviews/whole-2026-11-28/step2.md:113–116`, adopted
+  at each project's first DEVELOPMENT blob with that rule. Examine hooks and check
+  scripts for new diff-only checks. The dropped proposal (`04bbeac`) concerns selection
+  in faults and trace. The gate repairs are `e85318f` (CSS and its checks, including
+  project CSS after the repaired selector first arrived in each web kit copy) and
+  `5581276` (two house suites). Merges, named shared syncs and the copied kit itself
+  are excluded from later touches. `notAdopted` means no marker found, `unexposed`
+  means no later touch. Inspect remaining syncs, applicability and recurrence by hand.
+  A touch alone proves none of them.
