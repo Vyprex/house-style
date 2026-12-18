@@ -45,16 +45,16 @@ following C:\Coding\house-style\CARRY.md`. **The gate's run record built** (12-1
 **The compiled status line built** (12-17, § Done; Agora's question answered, through the owner):
 in on the newer device (12-17), by hand, not `--apply` (left to Claude by the owner); the older's
 step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the shared
-start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
-named `newer`), or asks a device with none to be named; the projects' copies of the check follow
+start-of-session check counts the tasks there under `~/.claude/house-device`'s name (both
+devices named), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review,
 step 3b, turn 1 of 17.** The audit is split into twelve areas, each read by one model and checked by
-another (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*). `go` in `agy` here: Neon, area A, *Carries
-and idle projects*. Turn 2 is Neon's too, then Codex. First the older device's two collection tasks
-(`DEVICES.md`), asked of the owner 12-18.
+another (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*). `go` in `agy` on the newer device: Neon,
+area A, *Carries and idle projects*. Turn 2 is Neon's too, then Codex. The older device's data is in
+(12-18; STATE.md, *The `older` device's data*), so no turn waits for it.
 Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
-Stages 0–2 done, `older` in `DEVICES.md`. `COLLECT.md` held.
+Stages 0–2 done. `COLLECT.md` held.
 Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
 prototype bar, Agora's shell with no top bar, Manhwara's failed reader page and placeholder note,
 mark on `.hk-progress` for Agora; to sort: Manhwara's *a short wait shows nothing*) paused until

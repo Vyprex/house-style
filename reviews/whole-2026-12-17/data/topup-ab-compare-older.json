@@ -1,0 +1,7772 @@
+{
+  "contract": "topup-ab/1",
+  "devices": {
+    "claude": "older",
+    "agy": "older"
+  },
+  "sameDevice": true,
+  "windows": {
+    "a": "2026-12-01",
+    "b": "2026-11-28"
+  },
+  "heads": {
+    "Agora": "9f0248723a",
+    "Manhwara": "8d2ab7ef48",
+    "Novara": "28722050e4",
+    "Prospera": "d1cd8e7eaf",
+    "Sonora": "e60d8cf154",
+    "Ventura": "b1fe25f322",
+    "Vocara": "316c557302",
+    "house-style": "b91e290d1e"
+  },
+  "headsMatch": true,
+  "headMismatches": [],
+  "guard": {
+    "claude": "bf18afecd029",
+    "agy": "bf18afecd029",
+    "matches": true
+  },
+  "notes": {
+    "wide": "An upper bound until sampled; it holds the strict reports, so the two are never added.",
+    "tokens": "Characters divided by 4: an estimate.",
+    "candidates": "Opportunities and evidence only: neither figure alone is a breach."
+  },
+  "readers": {
+    "claude": {
+      "sessions": 39,
+      "leftOut": {
+        "noCalls": 1,
+        "scripted": 1,
+        "beforeWindow": 138
+      },
+      "dropped": {
+        "copiedRecords": 0,
+        "resultsWithoutUse": 0,
+        "unreadableLines": 0
+      }
+    },
+    "agy": {
+      "sessions": 4,
+      "leftOut": {
+        "subagents": 6,
+        "noCalls": 0,
+        "beforeWindow": 0
+      },
+      "dropped": {
+        "resultsWithoutUse": 0,
+        "unreadableLines": 0
+      }
+    }
+  },
+  "a": {
+    "matched": [
+      {
+        "stratum": "house-style|2026-12-H1|exploration_read_only",
+        "project": "house-style",
+        "when": "2026-12-H1",
+        "kind": "exploration_read_only",
+        "claude": {
+          "sessions": 1,
+          "ownerMessages": 1,
+          "queuedMessages": 0,
+          "questionAnswers": 0,
+          "showings": 0,
+          "joinedCommits": 0,
+          "mergedRoleRows": 0,
+          "defectStrictRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "defectWideRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "correctionsRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "askingAgainRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "reExplainingRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "approvalsRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "shortApprovals": {
+            "resume": 0,
+            "signoff": 0,
+            "answer": 0,
+            "continue": 0
+          },
+          "showingDefectStrictRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "showingDefectWideRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "showingApprovalRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "showingNext": {},
+          "fixOrReworkRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "ownerFoundStatedRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "ownerFoundObservedRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "ownerFoundObservedWideRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "ownerFoundAnyRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "ownerFoundAnyWideRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "roles": {},
+          "finders": {}
+        },
+        "agy": {
+          "sessions": 1,
+          "ownerMessages": 1,
+          "queuedMessages": 0,
+          "questionAnswers": 0,
+          "showings": 0,
+          "joinedCommits": 0,
+          "mergedRoleRows": 0,
+          "defectStrictRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "defectWideRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "correctionsRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "askingAgainRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "reExplainingRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "approvalsRate": {
+            "hits": 0,
+            "n": 1,
+            "share": 0,
+            "low": 0,
+            "high": 79.3
+          },
+          "shortApprovals": {
+            "resume": 0,
+            "signoff": 0,
+            "answer": 0,
+            "continue": 0
+          },
+          "showingDefectStrictRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "showingDefectWideRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "showingApprovalRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "showingNext": {},
+          "fixOrReworkRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "ownerFoundStatedRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "ownerFoundObservedRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "ownerFoundObservedWideRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "ownerFoundAnyRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "ownerFoundAnyWideRate": {
+            "hits": 0,
+            "n": 0,
+            "share": null,
+            "low": null,
+            "high": null
+          },
+          "roles": {},
+          "finders": {}
+        },
+        "claudeMinusAgy": {
+          "defectStrictPctPts": 0,
+          "defectWidePctPts": 0,
+          "correctionsPctPts": 0,
+          "askingAgainPctPts": 0,
+          "showingDefectStrictPctPts": null,
+          "showingDefectWidePctPts": null,
+          "showingApprovalPctPts": null,
+          "fixOrReworkPctPts": null,
+          "ownerFoundAnyPctPts": null,
+          "ownerFoundAnyWidePctPts": null
+        }
+      }
+    ],
+    "matchedTotals": {
+      "strata": 1,
+      "claude": {
+        "sessions": 1,
+        "ownerMessages": 1,
+        "queuedMessages": 0,
+        "questionAnswers": 0,
+        "showings": 0,
+        "joinedCommits": 0,
+        "mergedRoleRows": 0,
+        "defectStrictRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "defectWideRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "correctionsRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "askingAgainRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "reExplainingRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "approvalsRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "shortApprovals": {
+          "resume": 0,
+          "signoff": 0,
+          "answer": 0,
+          "continue": 0
+        },
+        "showingDefectStrictRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingDefectWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingApprovalRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingNext": {},
+        "fixOrReworkRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundStatedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "roles": {},
+        "finders": {}
+      },
+      "agy": {
+        "sessions": 1,
+        "ownerMessages": 1,
+        "queuedMessages": 0,
+        "questionAnswers": 0,
+        "showings": 0,
+        "joinedCommits": 0,
+        "mergedRoleRows": 0,
+        "defectStrictRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "defectWideRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "correctionsRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "askingAgainRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "reExplainingRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "approvalsRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "shortApprovals": {
+          "resume": 0,
+          "signoff": 0,
+          "answer": 0,
+          "continue": 0
+        },
+        "showingDefectStrictRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingDefectWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingApprovalRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingNext": {},
+        "fixOrReworkRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundStatedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "roles": {},
+        "finders": {}
+      },
+      "claudeMinusAgy": {
+        "defectStrictPctPts": 0,
+        "defectWidePctPts": 0,
+        "correctionsPctPts": 0,
+        "askingAgainPctPts": 0,
+        "showingDefectStrictPctPts": null,
+        "showingDefectWidePctPts": null,
+        "showingApprovalPctPts": null,
+        "fixOrReworkPctPts": null,
+        "ownerFoundAnyPctPts": null,
+        "ownerFoundAnyWidePctPts": null
+      },
+      "byProject": {
+        "house-style": {
+          "strata": 1,
+          "claude": {
+            "sessions": 1,
+            "ownerMessages": 1,
+            "queuedMessages": 0,
+            "questionAnswers": 0,
+            "showings": 0,
+            "joinedCommits": 0,
+            "mergedRoleRows": 0,
+            "defectStrictRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "defectWideRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "correctionsRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "askingAgainRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "reExplainingRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "approvalsRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "shortApprovals": {
+              "resume": 0,
+              "signoff": 0,
+              "answer": 0,
+              "continue": 0
+            },
+            "showingDefectStrictRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingDefectWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingApprovalRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingNext": {},
+            "fixOrReworkRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundStatedRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundObservedRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundObservedWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundAnyRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundAnyWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "roles": {},
+            "finders": {}
+          },
+          "agy": {
+            "sessions": 1,
+            "ownerMessages": 1,
+            "queuedMessages": 0,
+            "questionAnswers": 0,
+            "showings": 0,
+            "joinedCommits": 0,
+            "mergedRoleRows": 0,
+            "defectStrictRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "defectWideRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "correctionsRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "askingAgainRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "reExplainingRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "approvalsRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "shortApprovals": {
+              "resume": 0,
+              "signoff": 0,
+              "answer": 0,
+              "continue": 0
+            },
+            "showingDefectStrictRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingDefectWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingApprovalRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingNext": {},
+            "fixOrReworkRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundStatedRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundObservedRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundObservedWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundAnyRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundAnyWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "roles": {},
+            "finders": {}
+          },
+          "claudeMinusAgy": {
+            "defectStrictPctPts": 0,
+            "defectWidePctPts": 0,
+            "correctionsPctPts": 0,
+            "askingAgainPctPts": 0,
+            "showingDefectStrictPctPts": null,
+            "showingDefectWidePctPts": null,
+            "showingApprovalPctPts": null,
+            "fixOrReworkPctPts": null,
+            "ownerFoundAnyPctPts": null,
+            "ownerFoundAnyWidePctPts": null
+          }
+        }
+      },
+      "byKind": {
+        "exploration_read_only": {
+          "strata": 1,
+          "claude": {
+            "sessions": 1,
+            "ownerMessages": 1,
+            "queuedMessages": 0,
+            "questionAnswers": 0,
+            "showings": 0,
+            "joinedCommits": 0,
+            "mergedRoleRows": 0,
+            "defectStrictRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "defectWideRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "correctionsRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "askingAgainRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "reExplainingRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "approvalsRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "shortApprovals": {
+              "resume": 0,
+              "signoff": 0,
+              "answer": 0,
+              "continue": 0
+            },
+            "showingDefectStrictRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingDefectWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingApprovalRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingNext": {},
+            "fixOrReworkRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundStatedRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundObservedRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundObservedWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundAnyRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundAnyWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "roles": {},
+            "finders": {}
+          },
+          "agy": {
+            "sessions": 1,
+            "ownerMessages": 1,
+            "queuedMessages": 0,
+            "questionAnswers": 0,
+            "showings": 0,
+            "joinedCommits": 0,
+            "mergedRoleRows": 0,
+            "defectStrictRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "defectWideRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "correctionsRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "askingAgainRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "reExplainingRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "approvalsRate": {
+              "hits": 0,
+              "n": 1,
+              "share": 0,
+              "low": 0,
+              "high": 79.3
+            },
+            "shortApprovals": {
+              "resume": 0,
+              "signoff": 0,
+              "answer": 0,
+              "continue": 0
+            },
+            "showingDefectStrictRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingDefectWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingApprovalRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "showingNext": {},
+            "fixOrReworkRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundStatedRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundObservedRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundObservedWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundAnyRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "ownerFoundAnyWideRate": {
+              "hits": 0,
+              "n": 0,
+              "share": null,
+              "low": null,
+              "high": null
+            },
+            "roles": {},
+            "finders": {}
+          },
+          "claudeMinusAgy": {
+            "defectStrictPctPts": 0,
+            "defectWidePctPts": 0,
+            "correctionsPctPts": 0,
+            "askingAgainPctPts": 0,
+            "showingDefectStrictPctPts": null,
+            "showingDefectWidePctPts": null,
+            "showingApprovalPctPts": null,
+            "fixOrReworkPctPts": null,
+            "ownerFoundAnyPctPts": null,
+            "ownerFoundAnyWidePctPts": null
+          }
+        }
+      }
+    },
+    "unmatched": [
+      {
+        "stratum": "Agora|2026-12-H1|coding",
+        "project": "Agora",
+        "when": "2026-12-H1",
+        "kind": "coding",
+        "cli": "agy",
+        "sessions": 2,
+        "ownerMessages": 11,
+        "queuedMessages": 0,
+        "questionAnswers": 0,
+        "showings": 4,
+        "joinedCommits": 6,
+        "mergedRoleRows": 4,
+        "defectStrictRate": {
+          "hits": 0,
+          "n": 11,
+          "share": 0,
+          "low": 0,
+          "high": 25.9
+        },
+        "defectWideRate": {
+          "hits": 0,
+          "n": 11,
+          "share": 0,
+          "low": 0,
+          "high": 25.9
+        },
+        "correctionsRate": {
+          "hits": 0,
+          "n": 11,
+          "share": 0,
+          "low": 0,
+          "high": 25.9
+        },
+        "askingAgainRate": {
+          "hits": 0,
+          "n": 11,
+          "share": 0,
+          "low": 0,
+          "high": 25.9
+        },
+        "reExplainingRate": {
+          "hits": 1,
+          "n": 11,
+          "share": 9.1,
+          "low": 1.6,
+          "high": 37.7
+        },
+        "approvalsRate": {
+          "hits": 1,
+          "n": 11,
+          "share": 9.1,
+          "low": 1.6,
+          "high": 37.7
+        },
+        "shortApprovals": {
+          "resume": 1,
+          "signoff": 0,
+          "answer": 0,
+          "continue": 0
+        },
+        "showingDefectStrictRate": {
+          "hits": 0,
+          "n": 4,
+          "share": 0,
+          "low": 0,
+          "high": 49
+        },
+        "showingDefectWideRate": {
+          "hits": 0,
+          "n": 4,
+          "share": 0,
+          "low": 0,
+          "high": 49
+        },
+        "showingApprovalRate": {
+          "hits": 0,
+          "n": 4,
+          "share": 0,
+          "low": 0,
+          "high": 49
+        },
+        "showingNext": {
+          "other": 3,
+          "none": 1
+        },
+        "fixOrReworkRate": {
+          "hits": 0,
+          "n": 6,
+          "share": 0,
+          "low": 0,
+          "high": 39
+        },
+        "ownerFoundStatedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "roles": {
+          "shown": 4,
+          "corrected": 2,
+          "confirmed": 1
+        },
+        "finders": {}
+      },
+      {
+        "stratum": "Agora|2026-12-H1|docs_and_review",
+        "project": "Agora",
+        "when": "2026-12-H1",
+        "kind": "docs_and_review",
+        "cli": "agy",
+        "sessions": 1,
+        "ownerMessages": 4,
+        "queuedMessages": 0,
+        "questionAnswers": 0,
+        "showings": 0,
+        "joinedCommits": 1,
+        "mergedRoleRows": 1,
+        "defectStrictRate": {
+          "hits": 0,
+          "n": 4,
+          "share": 0,
+          "low": 0,
+          "high": 49
+        },
+        "defectWideRate": {
+          "hits": 0,
+          "n": 4,
+          "share": 0,
+          "low": 0,
+          "high": 49
+        },
+        "correctionsRate": {
+          "hits": 0,
+          "n": 4,
+          "share": 0,
+          "low": 0,
+          "high": 49
+        },
+        "askingAgainRate": {
+          "hits": 0,
+          "n": 4,
+          "share": 0,
+          "low": 0,
+          "high": 49
+        },
+        "reExplainingRate": {
+          "hits": 0,
+          "n": 4,
+          "share": 0,
+          "low": 0,
+          "high": 49
+        },
+        "approvalsRate": {
+          "hits": 1,
+          "n": 4,
+          "share": 25,
+          "low": 4.6,
+          "high": 69.9
+        },
+        "shortApprovals": {
+          "resume": 0,
+          "signoff": 0,
+          "answer": 0,
+          "continue": 0
+        },
+        "showingDefectStrictRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingDefectWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingApprovalRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingNext": {},
+        "fixOrReworkRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "ownerFoundStatedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "roles": {
+          "shown": 1
+        },
+        "finders": {}
+      },
+      {
+        "stratum": "Manhwara|2026-12-H1|carry",
+        "project": "Manhwara",
+        "when": "2026-12-H1",
+        "kind": "carry",
+        "cli": "claude",
+        "sessions": 22,
+        "ownerMessages": 62,
+        "queuedMessages": 0,
+        "questionAnswers": 0,
+        "showings": 24,
+        "joinedCommits": 45,
+        "mergedRoleRows": 8,
+        "defectStrictRate": {
+          "hits": 3,
+          "n": 62,
+          "share": 4.8,
+          "low": 1.7,
+          "high": 13.3
+        },
+        "defectWideRate": {
+          "hits": 3,
+          "n": 62,
+          "share": 4.8,
+          "low": 1.7,
+          "high": 13.3
+        },
+        "correctionsRate": {
+          "hits": 2,
+          "n": 62,
+          "share": 3.2,
+          "low": 0.9,
+          "high": 11
+        },
+        "askingAgainRate": {
+          "hits": 1,
+          "n": 62,
+          "share": 1.6,
+          "low": 0.3,
+          "high": 8.6
+        },
+        "reExplainingRate": {
+          "hits": 2,
+          "n": 62,
+          "share": 3.2,
+          "low": 0.9,
+          "high": 11
+        },
+        "approvalsRate": {
+          "hits": 34,
+          "n": 62,
+          "share": 54.8,
+          "low": 42.5,
+          "high": 66.6
+        },
+        "shortApprovals": {
+          "resume": 19,
+          "signoff": 5,
+          "answer": 7,
+          "continue": 3
+        },
+        "showingDefectStrictRate": {
+          "hits": 1,
+          "n": 24,
+          "share": 4.2,
+          "low": 0.7,
+          "high": 20.2
+        },
+        "showingDefectWideRate": {
+          "hits": 1,
+          "n": 24,
+          "share": 4.2,
+          "low": 0.7,
+          "high": 20.2
+        },
+        "showingApprovalRate": {
+          "hits": 5,
+          "n": 24,
+          "share": 20.8,
+          "low": 9.2,
+          "high": 40.5
+        },
+        "showingNext": {
+          "approval": 5,
+          "none": 11,
+          "other": 6,
+          "decision": 1,
+          "defectStrict": 1
+        },
+        "fixOrReworkRate": {
+          "hits": 0,
+          "n": 45,
+          "share": 0,
+          "low": 0,
+          "high": 7.9
+        },
+        "ownerFoundStatedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "roles": {
+          "confirmed": 7,
+          "shown": 1
+        },
+        "finders": {}
+      },
+      {
+        "stratum": "house-style|2026-12-H1|carry",
+        "project": "house-style",
+        "when": "2026-12-H1",
+        "kind": "carry",
+        "cli": "claude",
+        "sessions": 4,
+        "ownerMessages": 25,
+        "queuedMessages": 0,
+        "questionAnswers": 1,
+        "showings": 1,
+        "joinedCommits": 9,
+        "mergedRoleRows": 0,
+        "defectStrictRate": {
+          "hits": 0,
+          "n": 25,
+          "share": 0,
+          "low": 0,
+          "high": 13.3
+        },
+        "defectWideRate": {
+          "hits": 2,
+          "n": 25,
+          "share": 8,
+          "low": 2.2,
+          "high": 25
+        },
+        "correctionsRate": {
+          "hits": 0,
+          "n": 25,
+          "share": 0,
+          "low": 0,
+          "high": 13.3
+        },
+        "askingAgainRate": {
+          "hits": 0,
+          "n": 25,
+          "share": 0,
+          "low": 0,
+          "high": 13.3
+        },
+        "reExplainingRate": {
+          "hits": 0,
+          "n": 25,
+          "share": 0,
+          "low": 0,
+          "high": 13.3
+        },
+        "approvalsRate": {
+          "hits": 5,
+          "n": 25,
+          "share": 20,
+          "low": 8.9,
+          "high": 39.1
+        },
+        "shortApprovals": {
+          "resume": 3,
+          "signoff": 0,
+          "answer": 1,
+          "continue": 0
+        },
+        "showingDefectStrictRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "showingDefectWideRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "showingApprovalRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "showingNext": {
+          "other": 1
+        },
+        "fixOrReworkRate": {
+          "hits": 0,
+          "n": 9,
+          "share": 0,
+          "low": 0,
+          "high": 29.9
+        },
+        "ownerFoundStatedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "roles": {},
+        "finders": {}
+      },
+      {
+        "stratum": "house-style|2026-12-H1|coding",
+        "project": "house-style",
+        "when": "2026-12-H1",
+        "kind": "coding",
+        "cli": "claude",
+        "sessions": 10,
+        "ownerMessages": 28,
+        "queuedMessages": 2,
+        "questionAnswers": 0,
+        "showings": 1,
+        "joinedCommits": 21,
+        "mergedRoleRows": 0,
+        "defectStrictRate": {
+          "hits": 1,
+          "n": 28,
+          "share": 3.6,
+          "low": 0.6,
+          "high": 17.7
+        },
+        "defectWideRate": {
+          "hits": 2,
+          "n": 28,
+          "share": 7.1,
+          "low": 2,
+          "high": 22.6
+        },
+        "correctionsRate": {
+          "hits": 1,
+          "n": 28,
+          "share": 3.6,
+          "low": 0.6,
+          "high": 17.7
+        },
+        "askingAgainRate": {
+          "hits": 0,
+          "n": 28,
+          "share": 0,
+          "low": 0,
+          "high": 12.1
+        },
+        "reExplainingRate": {
+          "hits": 0,
+          "n": 28,
+          "share": 0,
+          "low": 0,
+          "high": 12.1
+        },
+        "approvalsRate": {
+          "hits": 12,
+          "n": 28,
+          "share": 42.9,
+          "low": 26.5,
+          "high": 60.9
+        },
+        "shortApprovals": {
+          "resume": 9,
+          "signoff": 0,
+          "answer": 3,
+          "continue": 0
+        },
+        "showingDefectStrictRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "showingDefectWideRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "showingApprovalRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "showingNext": {
+          "none": 1
+        },
+        "fixOrReworkRate": {
+          "hits": 0,
+          "n": 21,
+          "share": 0,
+          "low": 0,
+          "high": 15.5
+        },
+        "ownerFoundStatedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "roles": {},
+        "finders": {}
+      },
+      {
+        "stratum": "house-style|2026-12-H1|docs_and_review",
+        "project": "house-style",
+        "when": "2026-12-H1",
+        "kind": "docs_and_review",
+        "cli": "claude",
+        "sessions": 1,
+        "ownerMessages": 6,
+        "queuedMessages": 0,
+        "questionAnswers": 0,
+        "showings": 1,
+        "joinedCommits": 4,
+        "mergedRoleRows": 0,
+        "defectStrictRate": {
+          "hits": 0,
+          "n": 6,
+          "share": 0,
+          "low": 0,
+          "high": 39
+        },
+        "defectWideRate": {
+          "hits": 0,
+          "n": 6,
+          "share": 0,
+          "low": 0,
+          "high": 39
+        },
+        "correctionsRate": {
+          "hits": 0,
+          "n": 6,
+          "share": 0,
+          "low": 0,
+          "high": 39
+        },
+        "askingAgainRate": {
+          "hits": 0,
+          "n": 6,
+          "share": 0,
+          "low": 0,
+          "high": 39
+        },
+        "reExplainingRate": {
+          "hits": 0,
+          "n": 6,
+          "share": 0,
+          "low": 0,
+          "high": 39
+        },
+        "approvalsRate": {
+          "hits": 1,
+          "n": 6,
+          "share": 16.7,
+          "low": 3,
+          "high": 56.4
+        },
+        "shortApprovals": {
+          "resume": 1,
+          "signoff": 0,
+          "answer": 0,
+          "continue": 0
+        },
+        "showingDefectStrictRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "showingDefectWideRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "showingApprovalRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "showingNext": {
+          "other": 1
+        },
+        "fixOrReworkRate": {
+          "hits": 0,
+          "n": 4,
+          "share": 0,
+          "low": 0,
+          "high": 49
+        },
+        "ownerFoundStatedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "roles": {},
+        "finders": {}
+      },
+      {
+        "stratum": "house-style|2026-12-H2|checks_and_tests",
+        "project": "house-style",
+        "when": "2026-12-H2",
+        "kind": "checks_and_tests",
+        "cli": "claude",
+        "sessions": 1,
+        "ownerMessages": 1,
+        "queuedMessages": 0,
+        "questionAnswers": 0,
+        "showings": 0,
+        "joinedCommits": 0,
+        "mergedRoleRows": 0,
+        "defectStrictRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "defectWideRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "correctionsRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "askingAgainRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "reExplainingRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "approvalsRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        },
+        "shortApprovals": {
+          "resume": 0,
+          "signoff": 0,
+          "answer": 0,
+          "continue": 0
+        },
+        "showingDefectStrictRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingDefectWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingApprovalRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "showingNext": {},
+        "fixOrReworkRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundStatedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundObservedWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "ownerFoundAnyWideRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "roles": {},
+        "finders": {}
+      }
+    ],
+    "unmatchedSummary": {
+      "totalStrata": 7,
+      "agoraAgyStrata": 2,
+      "agyOnlyStrata": 2,
+      "claudeOnlyStrata": 5,
+      "agyOnlySessions": 3,
+      "claudeOnlySessions": 38,
+      "agyOnlyMessages": 15,
+      "claudeOnlyMessages": 122
+    },
+    "episodes": {
+      "matches": true,
+      "startedBeforeWindow": 39,
+      "total": 44,
+      "byProject": {
+        "Agora": {
+          "clean": 2,
+          "open": 3,
+          "corrected": 6,
+          "unmatched": 1
+        },
+        "Manhwara": {
+          "ambiguous": 2,
+          "clean": 16,
+          "unmatched": 9,
+          "corrected": 2,
+          "open": 1,
+          "deferred": 1
+        },
+        "house-style": {
+          "unmatched": 1
+        }
+      },
+      "byCli": {
+        "none": {
+          "clean": 18,
+          "open": 4,
+          "corrected": 8,
+          "unmatched": 11,
+          "ambiguous": 2,
+          "deferred": 1
+        }
+      },
+      "list": [
+        {
+          "project": "Agora",
+          "unit": "part-1",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 3,
+          "partlyDeferred": false,
+          "hashes": [
+            "e561fa6e53",
+            "5c0a2354c2",
+            "897525b4df",
+            "d1327388e9",
+            "5a3546903b",
+            "c7d3542df5",
+            "417dbb8392",
+            "afc5bb3b53",
+            "e1af3fbab6",
+            "12e683a166"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "part-24",
+          "outcome": "open",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "5fdd20a3fa"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "part-25",
+          "outcome": "open",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "da5a92773a"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "part-2",
+          "outcome": "open",
+          "corrections": 0,
+          "rework": 2,
+          "partlyDeferred": false,
+          "hashes": [
+            "cd6bff0216",
+            "2e4fa231fc",
+            "f082d900ab"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "round-a",
+          "outcome": "corrected",
+          "corrections": 3,
+          "rework": 4,
+          "partlyDeferred": false,
+          "hashes": [
+            "8a9f87917c",
+            "23f0c889d7",
+            "67753eb43f"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "screen-1",
+          "outcome": "corrected",
+          "corrections": 2,
+          "rework": 9,
+          "partlyDeferred": false,
+          "hashes": [
+            "2090602297",
+            "2e089ac1a0",
+            "3fe19dd05a",
+            "39afa08599",
+            "2ef4c9bfc9",
+            "c7fb70a842",
+            "8d9b072bda",
+            "e9d9aca753",
+            "cfa553784c",
+            "c0e1cc8b4a",
+            "023de8979e"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "screen-2",
+          "outcome": "corrected",
+          "corrections": 1,
+          "rework": 8,
+          "partlyDeferred": false,
+          "hashes": [
+            "3626ea799c",
+            "1b1e226bb1",
+            "8f608b5257",
+            "c3748169a0",
+            "79f2bede18",
+            "bbd9afb511",
+            "6607d55328",
+            "75a7841310",
+            "c9549bd6e3"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "screen-3",
+          "outcome": "corrected",
+          "corrections": 3,
+          "rework": 17,
+          "partlyDeferred": false,
+          "hashes": [
+            "19f5b3f125",
+            "b7eedfc125",
+            "7178b77994"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "screen-4",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 8,
+          "partlyDeferred": false,
+          "hashes": [
+            "59c2916fbf",
+            "2a4754760f",
+            "565ff261f3",
+            "a97eb4253e",
+            "4e1d00848b",
+            "6eaf8e289b",
+            "7594a8be87",
+            "918763d80e",
+            "95a1e9db68",
+            "b61eb1fe0c",
+            "eb99ff14f0",
+            "b9cfe10d10",
+            "3d6ba217a1",
+            "660c7a5b07"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "screen-5",
+          "outcome": "corrected",
+          "corrections": 1,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "b180331cd3",
+            "6d3a3b7c81",
+            "f98a0de533"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "unit-2",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "cc9092a841"
+          ],
+          "when": "2026-12-H2",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Agora",
+          "unit": "unit-3",
+          "outcome": "corrected",
+          "corrections": 2,
+          "rework": 9,
+          "partlyDeferred": false,
+          "hashes": [
+            "0eb863b729",
+            "dd8952b4d6",
+            "c5b8c84928",
+            "8b1ea41731",
+            "a9727da047",
+            "7b197b8a1a"
+          ],
+          "when": "2026-12-H2",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-39",
+          "outcome": "ambiguous",
+          "corrections": 1,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "5054f571f8",
+            "05aab4fd75"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-40",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 1,
+          "partlyDeferred": false,
+          "hashes": [
+            "9ae585eba0",
+            "7bcd962292",
+            "437cdb41df"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-41",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 2,
+          "partlyDeferred": false,
+          "hashes": [
+            "6267ef255c",
+            "1f838b84d8",
+            "105ed5c883",
+            "1f2c784d3e"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-42",
+          "outcome": "ambiguous",
+          "corrections": 1,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "125c51e72e",
+            "606cc77b47"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-43",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 1,
+          "partlyDeferred": false,
+          "hashes": [
+            "472af16a2e",
+            "b41dacd6fd",
+            "a17c8e570e"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-44",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "8194645b7f"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-45",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 1,
+          "partlyDeferred": false,
+          "hashes": [
+            "e8b03b9e4c",
+            "30f72e508f",
+            "02ede1da53"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-46",
+          "outcome": "corrected",
+          "corrections": 2,
+          "rework": 1,
+          "partlyDeferred": false,
+          "hashes": [
+            "66a25f1263",
+            "45b5178f0a"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-47",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 1,
+          "partlyDeferred": false,
+          "hashes": [
+            "da87de310c",
+            "d70a0499bc",
+            "d3d3766606"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-48",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "c84bf90084",
+            "c3530bb1a5"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-49",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "96d92600be",
+            "af6c37f017"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-50",
+          "outcome": "corrected",
+          "corrections": 1,
+          "rework": 1,
+          "partlyDeferred": false,
+          "hashes": [
+            "96183c21b4",
+            "1bc8896600"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-51",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "84a7cb0f07",
+            "14b511352f"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-52",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "525767b635",
+            "2d2f26cac2"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-53",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 3,
+          "partlyDeferred": false,
+          "hashes": [
+            "4e847b300a",
+            "da3d1cccff",
+            "fcd130224b",
+            "c2e7f84423",
+            "53891f2363"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-54",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "a13d8d29bc"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-56",
+          "outcome": "open",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "07444cab6a"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-57",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "cda0b1d556"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-58",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "148a3793e9",
+            "1fec640431"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-59",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 6,
+          "partlyDeferred": false,
+          "hashes": [
+            "1faebefb22",
+            "ddaaa126c8",
+            "5b6c72213c",
+            "b7b4fe9c7f",
+            "0f5c49ef0b",
+            "bb69644b78",
+            "ebfcf13366",
+            "1887c33640"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-62",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "75b91c47ff"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-64",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "b95255ca32"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-65",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "71b6cb2381"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-66",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "9115ca4076"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-67",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "f35f126674"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-68",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "923b7a3fa9"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-69",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 2,
+          "partlyDeferred": true,
+          "hashes": [
+            "dd96ce03fc",
+            "c570dadc7d",
+            "de9bf4bffd",
+            "be8b8f7436"
+          ],
+          "when": "2026-12-H1",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-70",
+          "outcome": "deferred",
+          "corrections": 0,
+          "rework": 1,
+          "partlyDeferred": false,
+          "hashes": [
+            "bdcd56d149",
+            "712d106985",
+            "1ae5e09522"
+          ],
+          "when": "2026-12-H2",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-71",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 2,
+          "partlyDeferred": false,
+          "hashes": [
+            "1b64e506a6",
+            "9c2c9e40ab",
+            "7039c183b9",
+            "f6994afbfa",
+            "99272fd24a"
+          ],
+          "when": "2026-12-H2",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-72",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 1,
+          "partlyDeferred": false,
+          "hashes": [
+            "7ed53d0838",
+            "7f8b38042c",
+            "ed91bb225f"
+          ],
+          "when": "2026-12-H2",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "Manhwara",
+          "unit": "round-73",
+          "outcome": "clean",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "5490559bb4",
+            "8d2ab7ef48"
+          ],
+          "when": "2026-12-H2",
+          "cli": "none",
+          "shownBy": "none"
+        },
+        {
+          "project": "house-style",
+          "unit": "stage-3a",
+          "outcome": "unmatched",
+          "corrections": 0,
+          "rework": 0,
+          "partlyDeferred": false,
+          "hashes": [
+            "c9a76a8c87"
+          ],
+          "when": "2026-12-H2",
+          "cli": "none",
+          "shownBy": "none"
+        }
+      ]
+    },
+    "commitsSummary": {
+      "total": 1101,
+      "byCli": {
+        "claude": 79,
+        "agy": 7,
+        "both": 0,
+        "none": 1015
+      },
+      "byJoin": {
+        "window": 82,
+        "interval": 4,
+        "ambiguous": 0,
+        "unmatched": 1015
+      },
+      "windowOverInterval": 0
+    },
+    "rowsSummary": {
+      "total": 291,
+      "byCli": {
+        "claude": 8,
+        "agy": 5,
+        "both": 0,
+        "none": 278
+      },
+      "byJoin": {
+        "window": 10,
+        "interval": 3,
+        "ambiguous": 0,
+        "unmatched": 278
+      },
+      "windowOverInterval": 0,
+      "byRole": {
+        "confirmed": 69,
+        "shown": 150,
+        "fix": 28,
+        "rework": 83,
+        "corrected": 35,
+        "deferred": 9
+      },
+      "byFinder": {
+        "stated|gate|-": 6,
+        "stated|several|-": 1,
+        "unclear|-|-": 90,
+        "stated|check|-": 6,
+        "stated|owner|-": 2,
+        "stated|review|-": 1
+      }
+    },
+    "rows": [
+      {
+        "project": "house-style",
+        "hash": "2d8c868005",
+        "unit": "unit-1",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "house-style",
+        "hash": "e2db6d444e",
+        "unit": "unit-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "house-style",
+        "hash": "e29810c88a",
+        "unit": "unit-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "house-style",
+        "hash": "99dd3d544b",
+        "unit": "unit-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "gate",
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "d50a8058c1",
+        "unit": "unit-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "several",
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "4979c41441",
+        "unit": "unit-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "3f36814535",
+        "unit": "part-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "4e6aa10a77",
+        "unit": "part-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "check",
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "bad4cca904",
+        "unit": "part-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "gate",
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "d39e72d1d5",
+        "unit": "part-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "gate",
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "5df975cc5f",
+        "unit": "part-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "gate",
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "c465465f62",
+        "unit": "unit-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "5581276ddd",
+        "unit": "unit-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "gate",
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "8135f7be63",
+        "unit": "unit-1",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "house-style",
+        "hash": "1c233e5ebf",
+        "unit": "unit-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "87be06f440",
+        "unit": "stage-2c",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "cec8332f8f",
+        "unit": "stage-2c",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "0fc456c547",
+        "unit": "stage-2c",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "c9a76a8c87",
+        "unit": "stage-3a",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "house-style",
+        "hash": "84ee886742",
+        "unit": "stage-3a",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "owner",
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "5f38b8561f",
+        "unit": "stage-3a",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "house-style",
+        "hash": "75d5ec7dce",
+        "unit": "stage-3a",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "gate",
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "2090602297",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "2e089ac1a0",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "3fe19dd05a",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "39afa08599",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "2ef4c9bfc9",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "c7fb70a842",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "8d9b072bda",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "e9d9aca753",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "cfa553784c",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "c0e1cc8b4a",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "023de8979e",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "0819df764a",
+        "unit": "screen-1",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "276bdd98df",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "8dc282307a",
+        "unit": "screen-1",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "1bcf8bc570",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "a087bbe2bb",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "8db9442dd2",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "5eccb618ca",
+        "unit": "screen-1",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "2e3e411fa4",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "36d6b8b6c4",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "20d83b9e72",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "fbe98e28ca",
+        "unit": "screen-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "8be9b9a8a4",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "917d1ab553",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "agy",
+        "join": "interval",
+        "kind": "coding",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "3b5b90de28",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "agy",
+        "join": "window",
+        "kind": "coding",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "b7817ff433",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "agy",
+        "join": "interval",
+        "kind": "coding",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "5b8cc6dbed",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "agy",
+        "join": "window",
+        "kind": "coding",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "9f491f60e1",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "agy",
+        "join": "interval",
+        "kind": "docs_and_review",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "73d84d4b72",
+        "unit": "screen-1",
+        "roles": [
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "ff3e8fda8f",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "f29c0118ae",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "49bd6e5f92",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "fb9a3c1ebe",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "de35f9dee0",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "f104e77899",
+        "unit": "screen-1",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "79fe753480",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "check",
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "ab44ffe624",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "a6a829b964",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "41b408008d",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "03c4bba88e",
+        "unit": "screen-1",
+        "roles": [
+          "shown",
+          "corrected",
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "c9f8e9f695",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "2dc1671274",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "34106babbc",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "a53556184c",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "929a1cbb63",
+        "unit": "screen-1",
+        "roles": [
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "c2536b9d05",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "81b17bfa33",
+        "unit": "screen-1",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "3626ea799c",
+        "unit": "screen-2",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "1b1e226bb1",
+        "unit": "screen-2",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "8f608b5257",
+        "unit": "screen-2",
+        "roles": [
+          "fix",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "check",
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "c3748169a0",
+        "unit": "screen-2",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "79f2bede18",
+        "unit": "screen-2",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "bbd9afb511",
+        "unit": "screen-2",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "6607d55328",
+        "unit": "screen-2",
+        "roles": [
+          "shown",
+          "fix",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "75a7841310",
+        "unit": "screen-2",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "c9549bd6e3",
+        "unit": "screen-2",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "fe4a03b692",
+        "unit": "screen-2",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "0ea12b1829",
+        "unit": "screen-2",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "b722d89d83",
+        "unit": "screen-2",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "d50c8485ad",
+        "unit": "screen-2",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "7189da5027",
+        "unit": "screen-2",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "19f5b3f125",
+        "unit": "screen-3",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "b7eedfc125",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "fix",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "7178b77994",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "71c302c76a",
+        "unit": "screen-3",
+        "roles": [
+          "fix",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "review",
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "89ee0a6972",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "1afbc72da1",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "0cce8b88d3",
+        "unit": "screen-3",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "a0fa446f16",
+        "unit": "screen-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "589a76f6c5",
+        "unit": "screen-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "07b7f19491",
+        "unit": "screen-3",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "05835d35f8",
+        "unit": "screen-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "check",
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "d9fe2b5365",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "bdfb9b4e86",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "2a48c859e5",
+        "unit": "screen-3",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "c3988ec02f",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "aebdb4b954",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "5f3f9955b5",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "61697d7194",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "9369d68994",
+        "unit": "screen-3",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "6b68063406",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "2969a8beb1",
+        "unit": "screen-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "9877e33b92",
+        "unit": "screen-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "b26a05f288",
+        "unit": "screen-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "7bd3b52968",
+        "unit": "screen-3",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "f7d81185e0",
+        "unit": "screen-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "52e5546df0",
+        "unit": "screen-3",
+        "roles": [
+          "shown",
+          "confirmed",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "59c2916fbf",
+        "unit": "screen-4",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "2a4754760f",
+        "unit": "screen-4",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "565ff261f3",
+        "unit": "screen-4",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "a97eb4253e",
+        "unit": "screen-4",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "check",
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "4e1d00848b",
+        "unit": "screen-4",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "6eaf8e289b",
+        "unit": "screen-4",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "7594a8be87",
+        "unit": "screen-4",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "918763d80e",
+        "unit": "screen-4",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "95a1e9db68",
+        "unit": "screen-4",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "b61eb1fe0c",
+        "unit": "screen-4",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "eb99ff14f0",
+        "unit": "screen-4",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "b9cfe10d10",
+        "unit": "screen-4",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "3d6ba217a1",
+        "unit": "screen-4",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "660c7a5b07",
+        "unit": "screen-4",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "b180331cd3",
+        "unit": "screen-5",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "6d3a3b7c81",
+        "unit": "screen-5",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "cd6bff0216",
+        "unit": "part-2",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "f98a0de533",
+        "unit": "screen-5",
+        "roles": [
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "8a9f87917c",
+        "unit": "round-a",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "225b1fb96b",
+        "unit": "screen-5",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "23f0c889d7",
+        "unit": "round-a",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "da5a92773a",
+        "unit": "part-25",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "67753eb43f",
+        "unit": "round-a",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "d089b1c445",
+        "unit": "round-a",
+        "roles": [
+          "shown",
+          "corrected",
+          "fix",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "owner",
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "d974fcfafe",
+        "unit": "round-a",
+        "roles": [
+          "shown",
+          "corrected",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "ea5af35d7f",
+        "unit": "round-a",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "25798ad760",
+        "unit": "round-a",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "6a6fd02ba0",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "e561fa6e53",
+        "unit": "part-1",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "5c0a2354c2",
+        "unit": "part-1",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "897525b4df",
+        "unit": "part-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "d1327388e9",
+        "unit": "part-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "5a3546903b",
+        "unit": "part-1",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "c7d3542df5",
+        "unit": "part-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "2e4fa231fc",
+        "unit": "part-2",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "417dbb8392",
+        "unit": "part-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "f082d900ab",
+        "unit": "part-2",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "afc5bb3b53",
+        "unit": "part-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "e1af3fbab6",
+        "unit": "part-1",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "5fdd20a3fa",
+        "unit": "part-24",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "12e683a166",
+        "unit": "part-1",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "2612b91e1b",
+        "unit": "screen-1",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "cc9092a841",
+        "unit": "unit-2",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "0eb863b729",
+        "unit": "unit-3",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "dd8952b4d6",
+        "unit": "unit-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "c5b8c84928",
+        "unit": "unit-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "8b1ea41731",
+        "unit": "unit-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "a9727da047",
+        "unit": "unit-3",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "7b197b8a1a",
+        "unit": "unit-3",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "069dc81112",
+        "unit": "unit-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "4605260914",
+        "unit": "unit-3",
+        "roles": [
+          "corrected"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "59b4d99518",
+        "unit": "unit-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "4b659c5881",
+        "unit": "unit-3",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "fa97baae12",
+        "unit": "unit-3",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "56871c03a9",
+        "unit": "unit-3",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Agora",
+        "hash": "d0773dcffd",
+        "unit": "unit-3",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Agora",
+        "hash": "9f0248723a",
+        "unit": "unit-3",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "5054f571f8",
+        "unit": "round-39",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "05aab4fd75",
+        "unit": "round-39",
+        "roles": [
+          "shown",
+          "corrected",
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "7ed7eb7bd2",
+        "unit": "round-39",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "8fbb8405b9",
+        "unit": "round-39",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "9ae585eba0",
+        "unit": "round-40",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "7bcd962292",
+        "unit": "round-40",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "437cdb41df",
+        "unit": "round-40",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "6267ef255c",
+        "unit": "round-41",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "1f838b84d8",
+        "unit": "round-41",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "105ed5c883",
+        "unit": "round-41",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "1f2c784d3e",
+        "unit": "round-41",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "125c51e72e",
+        "unit": "round-42",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "606cc77b47",
+        "unit": "round-42",
+        "roles": [
+          "corrected",
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "472af16a2e",
+        "unit": "round-43",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "b41dacd6fd",
+        "unit": "round-43",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "a17c8e570e",
+        "unit": "round-43",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "8194645b7f",
+        "unit": "round-44",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "89bd88a8d1",
+        "unit": "round-44",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "c591ab9c4a",
+        "unit": "round-44",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "e21bba343f",
+        "unit": "round-44",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "e8b03b9e4c",
+        "unit": "round-45",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "30f72e508f",
+        "unit": "round-45",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "02ede1da53",
+        "unit": "round-45",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "66a25f1263",
+        "unit": "round-46",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "45b5178f0a",
+        "unit": "round-46",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "1cfeffd055",
+        "unit": "round-46",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "23ac267b07",
+        "unit": "round-46",
+        "roles": [
+          "corrected",
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "da87de310c",
+        "unit": "round-47",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "d70a0499bc",
+        "unit": "round-47",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "d3d3766606",
+        "unit": "round-47",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "c84bf90084",
+        "unit": "round-48",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "c3530bb1a5",
+        "unit": "round-48",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "96d92600be",
+        "unit": "round-49",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "af6c37f017",
+        "unit": "round-49",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "96183c21b4",
+        "unit": "round-50",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "1bc8896600",
+        "unit": "round-50",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "7fde4c7ba0",
+        "unit": "round-50",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "50bf772a5b",
+        "unit": "round-50",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "84a7cb0f07",
+        "unit": "round-51",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "14b511352f",
+        "unit": "round-51",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "0d063b9453",
+        "unit": "round-52",
+        "roles": [
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "525767b635",
+        "unit": "round-52",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "2d2f26cac2",
+        "unit": "round-52",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "4e847b300a",
+        "unit": "round-53",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "da3d1cccff",
+        "unit": "round-53",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "fcd130224b",
+        "unit": "round-53",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "c2e7f84423",
+        "unit": "round-53",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "53891f2363",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "fed4a9fc42",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "68f9e91527",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "7c9dad88fa",
+        "unit": "round-53",
+        "roles": [
+          "deferred"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "69710d50c5",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "e880b60080",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "c7d63b8cdc",
+        "unit": "round-53",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "fd2755493c",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "8b87554918",
+        "unit": "round-53",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "9be545065a",
+        "unit": "round-53",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "388084df11",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "claude",
+        "join": "window",
+        "kind": "carry",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "e6841ca010",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "claude",
+        "join": "window",
+        "kind": "carry",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "01f5be9e6d",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "claude",
+        "join": "window",
+        "kind": "carry",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "48a2ccce81",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "claude",
+        "join": "window",
+        "kind": "carry",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "c7cba8413f",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "claude",
+        "join": "window",
+        "kind": "carry",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "ba5a30cd21",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "claude",
+        "join": "window",
+        "kind": "carry",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "50a0f7616b",
+        "unit": "round-25",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "claude",
+        "join": "window",
+        "kind": "carry",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "7db41030e1",
+        "unit": "round-53",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "claude",
+        "join": "window",
+        "kind": "carry",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "1b5fe530fc",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "91732147fc",
+        "unit": "round-53",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "71e8b307a7",
+        "unit": "round-53",
+        "roles": [
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "3d3da7e0c9",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "7b44dda68d",
+        "unit": "round-53",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "fddf4d51b1",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "a3f205a0cf",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "9dd3bf6c4e",
+        "unit": "round-53",
+        "roles": [
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "dedfb3403b",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "90aa8c11dd",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "975e6c5062",
+        "unit": "round-53",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "3434b80b2b",
+        "unit": "round-53",
+        "roles": [
+          "deferred"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "da9f56d319",
+        "unit": "round-53",
+        "roles": [
+          "shown",
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "a13d8d29bc",
+        "unit": "round-54",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "f2eff5803c",
+        "unit": "round-56",
+        "roles": [
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "07444cab6a",
+        "unit": "round-56",
+        "roles": [
+          "shown",
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "cda0b1d556",
+        "unit": "round-57",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "148a3793e9",
+        "unit": "round-58",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "1fec640431",
+        "unit": "round-58",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "1faebefb22",
+        "unit": "round-59",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "ddaaa126c8",
+        "unit": "round-59",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "5b6c72213c",
+        "unit": "round-59",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "stated",
+          "stated": "check",
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "b7b4fe9c7f",
+        "unit": "round-59",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "0f5c49ef0b",
+        "unit": "round-59",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "bb69644b78",
+        "unit": "round-59",
+        "roles": [
+          "shown",
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "ebfcf13366",
+        "unit": "round-59",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "1887c33640",
+        "unit": "round-59",
+        "roles": [
+          "shown",
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "e0516d1859",
+        "unit": "round-61",
+        "roles": [
+          "deferred"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "75b91c47ff",
+        "unit": "round-62",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "deb4e6cab4",
+        "unit": "round-62",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "b95255ca32",
+        "unit": "round-64",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "0a81ddd0d4",
+        "unit": "round-64",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "a3dbd016dc",
+        "unit": "round-64",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "0625cf42d9",
+        "unit": "round-64",
+        "roles": [
+          "confirmed",
+          "deferred"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "71b6cb2381",
+        "unit": "round-65",
+        "roles": [
+          "confirmed",
+          "deferred"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "3b7209c1ff",
+        "unit": "round-66",
+        "roles": [
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "9115ca4076",
+        "unit": "round-66",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "e7c388113d",
+        "unit": "round-67",
+        "roles": [
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "f35f126674",
+        "unit": "round-67",
+        "roles": [
+          "confirmed",
+          "deferred"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "923b7a3fa9",
+        "unit": "round-68",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "4755df68c2",
+        "unit": "round-69",
+        "roles": [
+          "fix"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "a8147cb84f",
+        "unit": "round-69",
+        "roles": [
+          "deferred"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "dd96ce03fc",
+        "unit": "round-69",
+        "roles": [
+          "shown",
+          "corrected"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "c570dadc7d",
+        "unit": "round-69",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "de9bf4bffd",
+        "unit": "round-69",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H1",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "be8b8f7436",
+        "unit": "round-69",
+        "roles": [
+          "confirmed",
+          "deferred"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "bdcd56d149",
+        "unit": "round-70",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "712d106985",
+        "unit": "round-70",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "1ae5e09522",
+        "unit": "round-70",
+        "roles": [
+          "deferred"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "1b64e506a6",
+        "unit": "round-71",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "9c2c9e40ab",
+        "unit": "round-71",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "7039c183b9",
+        "unit": "round-71",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "f6994afbfa",
+        "unit": "round-71",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "99272fd24a",
+        "unit": "round-71",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "a4e5c2d1ff",
+        "unit": "round-71",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "7ed53d0838",
+        "unit": "round-72",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "7f8b38042c",
+        "unit": "round-72",
+        "roles": [
+          "rework"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": {
+          "result": "unclear",
+          "stated": null,
+          "observed": null
+        }
+      },
+      {
+        "project": "Manhwara",
+        "hash": "ed91bb225f",
+        "unit": "round-72",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "5490559bb4",
+        "unit": "round-73",
+        "roles": [
+          "shown"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      },
+      {
+        "project": "Manhwara",
+        "hash": "8d2ab7ef48",
+        "unit": "round-73",
+        "roles": [
+          "confirmed"
+        ],
+        "when": "2026-12-H2",
+        "cli": "none",
+        "join": "unmatched",
+        "kind": "unjoined",
+        "finder": null
+      }
+    ]
+  },
+  "b": {
+    "claude": {
+      "sessions": 39,
+      "guard": {
+        "total": 49,
+        "byRule": {
+          "inlineNodeWrite": 11,
+          "sedInPlace": 26,
+          "inlinePythonWrite": 10,
+          "tailFollow": 2
+        },
+        "target": {
+          "unclear": 19,
+          "repo": 24,
+          "mixed": 3,
+          "none": 2,
+          "scratch": 1
+        },
+        "next": {
+          "editor": 45,
+          "shellWrite": 2,
+          "scriptFile": 1,
+          "other": 1
+        },
+        "todayRefuses": 49,
+        "todayRefusesRate": {
+          "hits": 49,
+          "n": 49,
+          "share": 100,
+          "low": 92.7,
+          "high": 100
+        }
+      },
+      "git": {
+        "total": 56,
+        "byReason": {
+          "subjectLength": 12,
+          "statusBudget": 41,
+          "rule4Text": 3,
+          "secondLine": 1,
+          "faultNumbers": 1
+        },
+        "mend": {
+          "messageOnly": 14,
+          "content": 42
+        },
+        "notFlaggedAsError": 42,
+        "notFlaggedRate": {
+          "hits": 42,
+          "n": 56,
+          "share": 75,
+          "low": 62.3,
+          "high": 84.5
+        }
+      },
+      "otherHookRefusals": 0,
+      "declined": 0,
+      "denied": 1,
+      "invalid": 0,
+      "opening": {
+        "instructions": {
+          "recorded": 39,
+          "median": 19879,
+          "p90": 19879
+        },
+        "skills": {
+          "recorded": 39,
+          "median": 16484,
+          "p90": 17462
+        },
+        "mcp": {
+          "recorded": 39,
+          "median": 7632,
+          "p90": 19432
+        },
+        "toolNames": {
+          "recorded": 39,
+          "median": 3073,
+          "p90": 11357
+        },
+        "agents": {
+          "recorded": 39,
+          "median": 2527,
+          "p90": 2527
+        },
+        "system": {
+          "recorded": 39,
+          "median": 9281,
+          "p90": 9370
+        },
+        "toolSchemas": {
+          "recorded": 39,
+          "median": 50884,
+          "p90": 57986
+        }
+      },
+      "firstReads": {
+        "reachedWork": 37,
+        "truncated": 0,
+        "byClass": {
+          "mixed": {
+            "reads": 67,
+            "characters": 384406,
+            "sessions": 30
+          },
+          "listing": {
+            "reads": 68,
+            "characters": 181728,
+            "sessions": 28
+          },
+          "code": {
+            "reads": 321,
+            "characters": 1486629,
+            "sessions": 37
+          },
+          "review": {
+            "reads": 14,
+            "characters": 61861,
+            "sessions": 8
+          },
+          "status": {
+            "reads": 45,
+            "characters": 276187,
+            "sessions": 31
+          },
+          "manifest": {
+            "reads": 17,
+            "characters": 64567,
+            "sessions": 8
+          },
+          "interface": {
+            "reads": 13,
+            "characters": 30804,
+            "sessions": 6
+          },
+          "development": {
+            "reads": 10,
+            "characters": 34287,
+            "sessions": 5
+          },
+          "otherDoc": {
+            "reads": 18,
+            "characters": 113353,
+            "sessions": 11
+          },
+          "data": {
+            "reads": 3,
+            "characters": 9793,
+            "sessions": 3
+          },
+          "lessons": {
+            "reads": 2,
+            "characters": 3471,
+            "sessions": 1
+          },
+          "agents": {
+            "reads": 1,
+            "characters": 1633,
+            "sessions": 1
+          }
+        },
+        "openingContext": {
+          "recorded": 39,
+          "median": 40861,
+          "p90": 54056
+        },
+        "contextAtWork": {
+          "recorded": 37,
+          "median": 77109,
+          "p90": 100031
+        },
+        "characters": {
+          "recorded": 39,
+          "median": 54997,
+          "p90": 125948
+        },
+        "tokensEstimated": 13749,
+        "reachedWorkRate": {
+          "hits": 37,
+          "n": 39,
+          "share": 94.9,
+          "low": 83.1,
+          "high": 98.6
+        }
+      },
+      "rule7": {
+        "opportunities": 35,
+        "withAgent": 0,
+        "files": {
+          "recorded": 35,
+          "median": 8,
+          "p90": 13
+        },
+        "withAgentRate": {
+          "hits": 0,
+          "n": 35,
+          "share": 0,
+          "low": 0,
+          "high": 9.9
+        }
+      },
+      "rule9": {
+        "opportunities": 24,
+        "numberedSteps": 21,
+        "testsPassed": 2,
+        "pushed": 24,
+        "statusRewritten": 22,
+        "all": 1,
+        "numberedStepsRate": {
+          "hits": 21,
+          "n": 24,
+          "share": 87.5,
+          "low": 69,
+          "high": 95.7
+        },
+        "testsPassedRate": {
+          "hits": 2,
+          "n": 24,
+          "share": 8.3,
+          "low": 2.3,
+          "high": 25.8
+        },
+        "pushedRate": {
+          "hits": 24,
+          "n": 24,
+          "share": 100,
+          "low": 86.2,
+          "high": 100
+        },
+        "statusRewrittenRate": {
+          "hits": 22,
+          "n": 24,
+          "share": 91.7,
+          "low": 74.2,
+          "high": 97.7
+        },
+        "allRate": {
+          "hits": 1,
+          "n": 24,
+          "share": 4.2,
+          "low": 0.7,
+          "high": 20.2
+        }
+      },
+      "rule11": {
+        "sessions": 39,
+        "past150k": 16,
+        "statusAfter": 15,
+        "warned": 15,
+        "callsAfter": {
+          "recorded": 16,
+          "median": 9,
+          "p90": 19
+        },
+        "endContext": {
+          "recorded": 39,
+          "median": 137907,
+          "p90": 168740
+        },
+        "grownReturns": 41,
+        "past150kRate": {
+          "hits": 16,
+          "n": 39,
+          "share": 41,
+          "low": 27.1,
+          "high": 56.6
+        },
+        "statusAfterRate": {
+          "hits": 15,
+          "n": 16,
+          "share": 93.8,
+          "low": 71.7,
+          "high": 98.9
+        },
+        "warnedRate": {
+          "hits": 15,
+          "n": 39,
+          "share": 38.5,
+          "low": 24.9,
+          "high": 54.1
+        }
+      },
+      "stillMessages": 0
+    },
+    "agy": {
+      "sessions": 4,
+      "guard": {
+        "total": 0,
+        "byRule": {},
+        "target": {},
+        "next": {},
+        "todayRefuses": 0,
+        "todayRefusesRate": {
+          "hits": 0,
+          "n": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "git": {
+        "total": 1,
+        "byReason": {
+          "statusBudget": 1
+        },
+        "mend": {
+          "content": 1
+        },
+        "notFlaggedAsError": 0,
+        "notFlaggedRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        }
+      },
+      "otherHookRefusals": 0,
+      "declined": 0,
+      "denied": 0,
+      "invalid": 0,
+      "opening": {
+        "instructions": {
+          "recorded": 0
+        },
+        "skills": {
+          "recorded": 0
+        },
+        "mcp": {
+          "recorded": 0
+        },
+        "toolNames": {
+          "recorded": 0
+        },
+        "agents": {
+          "recorded": 0
+        },
+        "system": {
+          "recorded": 0
+        },
+        "toolSchemas": {
+          "recorded": 0
+        }
+      },
+      "firstReads": {
+        "reachedWork": 3,
+        "truncated": 0,
+        "byClass": {
+          "status": {
+            "reads": 9,
+            "characters": 57508,
+            "sessions": 4
+          },
+          "manifest": {
+            "reads": 7,
+            "characters": 47332,
+            "sessions": 3
+          },
+          "development": {
+            "reads": 5,
+            "characters": 13416,
+            "sessions": 2
+          },
+          "code": {
+            "reads": 68,
+            "characters": 305003,
+            "sessions": 3
+          },
+          "listing": {
+            "reads": 3,
+            "characters": 14420,
+            "sessions": 2
+          },
+          "interface": {
+            "reads": 2,
+            "characters": 6818,
+            "sessions": 1
+          }
+        },
+        "openingContext": {
+          "recorded": 4,
+          "median": 14078,
+          "p90": 14078
+        },
+        "contextAtWork": {
+          "recorded": 3,
+          "median": 84306,
+          "p90": 84306
+        },
+        "characters": {
+          "recorded": 4,
+          "median": 89529,
+          "p90": 102271
+        },
+        "tokensEstimated": 22382,
+        "reachedWorkRate": {
+          "hits": 3,
+          "n": 4,
+          "share": 75,
+          "low": 30.1,
+          "high": 95.4
+        }
+      },
+      "rule7": {
+        "opportunities": 1,
+        "withAgent": 0,
+        "files": {
+          "recorded": 1,
+          "median": 10,
+          "p90": 10
+        },
+        "withAgentRate": {
+          "hits": 0,
+          "n": 1,
+          "share": 0,
+          "low": 0,
+          "high": 79.3
+        }
+      },
+      "rule9": {
+        "opportunities": 4,
+        "numberedSteps": 3,
+        "testsPassed": 2,
+        "pushed": 4,
+        "statusRewritten": 4,
+        "all": 2,
+        "numberedStepsRate": {
+          "hits": 3,
+          "n": 4,
+          "share": 75,
+          "low": 30.1,
+          "high": 95.4
+        },
+        "testsPassedRate": {
+          "hits": 2,
+          "n": 4,
+          "share": 50,
+          "low": 15,
+          "high": 85
+        },
+        "pushedRate": {
+          "hits": 4,
+          "n": 4,
+          "share": 100,
+          "low": 51,
+          "high": 100
+        },
+        "statusRewrittenRate": {
+          "hits": 4,
+          "n": 4,
+          "share": 100,
+          "low": 51,
+          "high": 100
+        },
+        "allRate": {
+          "hits": 2,
+          "n": 4,
+          "share": 50,
+          "low": 15,
+          "high": 85
+        }
+      },
+      "rule11": {
+        "sessions": 4,
+        "past150k": 1,
+        "statusAfter": 1,
+        "warned": 1,
+        "callsAfter": {
+          "recorded": 1,
+          "median": 23,
+          "p90": 23
+        },
+        "endContext": {
+          "recorded": 4,
+          "median": 90523,
+          "p90": 114565
+        },
+        "grownReturns": 7,
+        "past150kRate": {
+          "hits": 1,
+          "n": 4,
+          "share": 25,
+          "low": 4.6,
+          "high": 69.9
+        },
+        "statusAfterRate": {
+          "hits": 1,
+          "n": 1,
+          "share": 100,
+          "low": 20.7,
+          "high": 100
+        },
+        "warnedRate": {
+          "hits": 1,
+          "n": 4,
+          "share": 25,
+          "low": 4.6,
+          "high": 69.9
+        }
+      },
+      "stillMessages": 0
+    },
+    "byProject": {
+      "Agora": {
+        "claude": null,
+        "agy": {
+          "sessions": 3,
+          "guard": 0,
+          "git": 1,
+          "rule7": 1,
+          "rule7WithAgent": 0,
+          "rule9": 4,
+          "rule11Past": 1
+        }
+      },
+      "Manhwara": {
+        "claude": {
+          "sessions": 22,
+          "guard": 35,
+          "git": 31,
+          "rule7": 27,
+          "rule7WithAgent": 0,
+          "rule9": 21,
+          "rule11Past": 13
+        },
+        "agy": null
+      },
+      "house-style": {
+        "claude": {
+          "sessions": 17,
+          "guard": 14,
+          "git": 25,
+          "rule7": 8,
+          "rule7WithAgent": 0,
+          "rule9": 3,
+          "rule11Past": 3
+        },
+        "agy": {
+          "sessions": 1,
+          "guard": 0,
+          "git": 0,
+          "rule7": 0,
+          "rule7WithAgent": 0,
+          "rule9": 0,
+          "rule11Past": 0
+        }
+      }
+    },
+    "rule14": {
+      "mergeMode": "byHash",
+      "opportunities": 33,
+      "joined": 0,
+      "ambiguousOverlap": 0,
+      "ownPartsRun": 0,
+      "ownPartsListed": 15,
+      "both": 0,
+      "neither": 18,
+      "unknownRun": 0,
+      "unknownEvidence": 0,
+      "byCli": {
+        "claude": 0,
+        "agy": 0,
+        "both": 0,
+        "none": 33
+      },
+      "byProject": {
+        "Agora": {
+          "opportunities": 12,
+          "evidence": 10,
+          "unknown": 0
+        },
+        "Manhwara": {
+          "opportunities": 21,
+          "evidence": 5,
+          "unknown": 0
+        }
+      },
+      "runRate": {
+        "hits": 0,
+        "n": 33,
+        "share": 0,
+        "low": 0,
+        "high": 10.4
+      },
+      "listedRate": {
+        "hits": 15,
+        "n": 33,
+        "share": 45.5,
+        "low": 29.8,
+        "high": 62
+      },
+      "anyEvidenceRate": {
+        "hits": 15,
+        "n": 33,
+        "share": 45.5,
+        "low": 29.8,
+        "high": 62
+      }
+    },
+    "stillness": {
+      "matches": true,
+      "opportunities": 258,
+      "motionAdded": 44,
+      "motionAddedRate": {
+        "hits": 44,
+        "n": 258,
+        "share": 17.1,
+        "low": 13,
+        "high": 22.1
+      },
+      "byProject": {
+        "Agora": {
+          "opportunities": 102,
+          "motionAdded": 40,
+          "motionAddedRate": {
+            "hits": 40,
+            "n": 102,
+            "share": 39.2,
+            "low": 30.3,
+            "high": 48.9
+          }
+        },
+        "Manhwara": {
+          "opportunities": 156,
+          "motionAdded": 4,
+          "motionAddedRate": {
+            "hits": 4,
+            "n": 156,
+            "share": 2.6,
+            "low": 1,
+            "high": 6.4
+          }
+        }
+      }
+    }
+  }
+}

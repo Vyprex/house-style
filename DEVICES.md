@@ -28,17 +28,6 @@ write its name, one word, alone on the file's first line. A third device takes a
   owner installs and signs in (README, *A new device*, Codex's steps 1 and 3); the block of step
   2 goes into `~/.codex/config.toml` with the owner's yes, by hand. `node tools/check-device.mjs`
   then says ok for Codex, signed in and its three keys; then this task goes.
-- **The top-up's two readers** (same review, 3a top-up, queued 12-18; `03-topup-contract.md`, *Samples
-  and labels*). With the name file saying `older` and every project's clone up to date, from
-  house-style's root, one after the other, with no commit in any of the eight repositories between
-  them: `node reviews/whole-2026-12-17/scripts/topup-claude.mjs --samples <folder>`, then
-  `topup-agy.mjs` the same way with another folder, then `topup-compare.mjs`. Each folder is outside
-  every repository. They write `data/topup-ab-claude-older.json`, `topup-ab-agy-older.json` and
-  `topup-ab-compare-older.json`. Read `headMismatches` in the last before any total. With no `agy`
-  records here, keep the Claude one alone and say so in § Now. Label both samples without opening
-  their `-key.json` files, and commit only the tally, as `data/topup-labels-newer.json` was made.
-  Both devices' outputs list the same commits: merge by hash, never add. Then the same rule 4 scan as
-  above, and this task goes in their commit.
 
 ## newer
 

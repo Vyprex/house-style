@@ -15,7 +15,7 @@ Closed stages:
   `02-evidence.md` confirmed by Opus 5.5 at the start of its 3a turn, 12-18): `02-codex-setup.md` (Codex 0.178.0 ready), `02-inventory.md`, 7 extraction
   scripts under `scripts/` + `data/`, **`02-evidence.md`** (verified in `02-evidence-review-opus.md`,
   mended 2026-12-18 for B1, B2 and all 5 notes). `older` device transcripts (`transcripts-claude-older.json`,
-  `transcripts-agy-older.json`) remain queued in `DEVICES.md` § `older`.
+  `transcripts-agy-older.json`) in since 12-18, not yet read into `02-evidence.md`.
 
 ## Current stage: Stage 3 — Audit (no routine gate; conditional pause)
 
@@ -25,12 +25,18 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
-**Before turn 1: the `older` device's data.** The owner starts a session there whenever asked (their
-word, 12-18), and was asked 12-18: its two collection tasks in `DEVICES.md` § `older` (*The whole
-review's transcripts*, *The top-up's two readers*), pushed from there. No turn runs here meanwhile, as the
-readers need every repository still. In when `data/transcripts-claude-older.json` and
-`data/topup-ab-claude-older.json` exist: take this paragraph out then. Not in at a `go`: ask the owner
-whether to wait.
+**The `older` device's data** is in (12-18): `data/*-older.json`, six files beside the `-newer` ones.
+`02-evidence.md` and the areas below were written without them and still name the gap: read the
+files where they do. Both devices' top-up outputs list the same commits: merge by hash, never add.
+- `headMismatches` is empty. House-style's head is `b91e290` in them and `013994c` in the `-newer` files;
+  the seven projects' heads are the same.
+- A/B window: 39 Claude sessions, all house-style's and Manhwara's, and 4 of `agy`. None of the five
+  H0 projects': their older sessions are in `transcripts-claude-older.json` alone (Novara has none).
+- Of the 142 commits unmatched on `newer`, 86 are matched or ambiguous on `older` (Manhwara 45,
+  house-style 34, Agora 7) and 56 have none on either device, the H0 projects' 43 among them.
+- Labels (Opus 5.5, the keys unopened till all were given; the `-newer` ones are Codex's): 80 messages
+  and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
+  one whose text the hook hides. One message drawn is the task that asked for this collection.
 
 **Next — 3b, turn 1: Neon (`go` in `agy` here).** Area A, *Carries and idle projects*. Read *Step 3b*
 below first, then only what it names for A.
@@ -247,7 +253,7 @@ dispatch of Stage 4 (`00-process.md`).
   `02-script-review-neon.md` (done for 1, 3, 5, 7), `data/` (`git-histories.json`,
   `transcripts-agy-newer.json`, `checks-and-gates.json`, `docs-and-drift.json`,
   `transcripts-claude-newer.json`, `reviews-and-lessons.json`, `project-quality.json` written;
-  `transcripts-claude-older.json`, `transcripts-agy-older.json` waiting on the older device),
+  `transcripts-claude-older.json`, `transcripts-agy-older.json` written 12-18 on the older device),
   `02-evidence.md` (mended 12-18; Opus 5.5 confirms B1/B2 at start of 3a), `02-evidence-review-opus.md` (done).
 - Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
   `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.
