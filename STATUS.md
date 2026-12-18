@@ -48,9 +48,9 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review,
-open designs, step 4, second half.** The three blind designs are in
-(`reviews/whole-2026-12-17/03-design-*.md`). `go` in `claude` here: Opus 5.5 writes
-`03-design-differences.md` and dispatches 3b (that folder's `STATE.md`, *Next*).
+open designs, step 4, last part.** The three designs are compared with today's system
+(`reviews/whole-2026-12-17/03-design-differences.md`, nothing chosen). `go` in `claude` here: Opus
+5.5 splits the areas between the three models and dispatches 3b (that folder's `STATE.md`, *Next*).
 Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
 Stages 0–2 done, `older` in `DEVICES.md`. `COLLECT.md` held.

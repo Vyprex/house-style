@@ -26,11 +26,25 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
-**Next — Open designs, step 4, its second half: Opus 5.5 (`go` in `claude` here).**
-The designs are in, unchanged, as `03-design-opus.md`, `-neon.md` and `-codex.md`, and their
-lines are in `turns.md`. Left: read the three and `02-evidence.md`, write
-`03-design-differences.md` (what *Open designs*, 4 asks; nothing is chosen), then split S1–S14 and
-that list between the three models and dispatch 3b here.
+**Next — Open designs, step 4, its last part: Opus 5.5 (`go` in `claude` here).**
+Split S1–S14 and D1–D14 of `03-design-differences.md` between the three models and dispatch 3b here,
+in turns below ~150k, each area with its reader and another model to verify it. For that, read
+`03-design-differences.md`, `01-scope.md` and *Step 3b* below. The three designs and the whole of
+`02-evidence.md` need not be read again. Open the one B or Top-up section an area rests on. What to hold to:
+
+- *In what order to look*, at the end of that file, names five readings that each serve several
+  differences. Give each to one model once, not to every area that uses it.
+- Nobody reads alone what they built or ran: Opus 5.5 the house, the kit and Manhwara's Claude work, Neon
+  Agora. Codex has built neither, but designed C/D of the top-up and labelled its samples.
+- The sources marked *to open first* go to a model whose design did not rest on them, where there is one.
+- The `older` device's data is still missing. Name what each area cannot say without it.
+
+Open designs, step 4, second part (12-18, Opus 5.5): `03-design-differences.md`, 14 differences, each with
+what would decide it, and nothing chosen. Handed over at about 165k, before the split. No web source
+was opened. Found on the way and worth a check by whoever takes D2, D3 and D5: `align.mjs` passed 366 of
+366 on the very row with three heights (Agora `c374816`), 160 of 344 carry commits concern the
+interface, the seven projects hold two kinds of interface and not five, and the 4½-hour check that two of
+Neon's designs remove as a browser suite is the planted-fault gate.
 
 Open designs, step 4, first half (12-18, Opus 5.5). Handed over at 156k of context, before
 `02-evidence.md` was read and with no difference judged. Looked up for whoever compares:
@@ -436,7 +450,8 @@ published data and at the prices in `03-plan-capacity.md`. Buying or trying one 
   `03-topup-evidence-review-opus.md`; B1, B2 and all five notes mended by Neon on 12-18,
   B1 and B2 confirmed by Codex). Open designs turn 1 (12-18, Neon) added `03-need-brief.md`,
   edited in turn 2 (12-18, Codex) with the owner's feedback. Steps 3 and 4 (12-18) added
-  `03-design-opus.md`, `03-design-neon.md` and `03-design-codex.md`, as their authors left them.
+  `03-design-opus.md`, `03-design-neon.md` and `03-design-codex.md`, as their authors left them, and
+  `03-design-differences.md`.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,

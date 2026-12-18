@@ -29,3 +29,4 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | Open designs, step 3 (12-18) | research and design, blind | Neon, high | 0 → 3 (its window opened with the session) | 0.8% | |
 | Open designs, step 3 (12-18) | research and design, blind | GPT-6.3 Astra, high | 34 → 41 | 1.1% | |
 | Open designs, step 4, first half: designs copied in, their independence checked (12-18) | checking and records | Opus 5.5, high | 21 → 23 | 0.3% | |
+| Open designs, step 4, second part: designs and today's system compared (12-18) | reading and judging | Opus 5.5, high | 25 → 28 | 0.4% | |
