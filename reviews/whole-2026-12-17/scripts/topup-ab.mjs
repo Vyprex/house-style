@@ -23,7 +23,7 @@ const AGENT_WITHIN = 3; // a subagent this many tool uses after a wide read stil
 
 const VIA = ['typed', 'queued', 'question'];
 const TOOLS = ['read', 'search', 'edit', 'write', 'shell', 'agent', 'other'];
-const REFUSALS = [null, 'guard', 'otherHook', 'declined'];
+const REFUSALS = [null, 'guard', 'otherHook', 'declined', 'denied']; // the owner declines, the CLI itself denies
 export const OPENING_PARTS = ['instructions', 'skills', 'mcp', 'toolNames', 'agents', 'system', 'toolSchemas'];
 
 // ---------------------------------------------------------------------------------------------
@@ -438,10 +438,10 @@ function toolUses(session) {
   return out;
 }
 
-/** The files a tool use wrote; a refused one wrote nothing. */
+/** The files a tool use wrote; a refused one and a failed edit wrote nothing. */
 function written(use) {
   if (use.result?.refusal) return [];
-  if (use.tool === 'edit' || use.tool === 'write') return use.path ? [use.path] : [];
+  if (use.tool === 'edit' || use.tool === 'write') return use.path && use.result?.ok !== false ? [use.path] : [];
   return use.tool === 'shell' ? writeTargets(use.command) : [];
 }
 const writesRepo = (use) => written(use).some((p) => placeOf(p) === 'repo');
@@ -537,6 +537,8 @@ const GUARD_RULES = [
   ['commitEditmsg', /Do not pass -F \.git\/COMMIT_EDITMSG|commit-editmsg/i],
   ['tailFollow', /Do not watch logs with tail|tail-follow/i],
 ];
+/** True when a hook's refusal is the shell guard's, not another hook's. */
+export const isGuardText = (text) => GUARD_RULES.some(([, re]) => re.test(text));
 const named = (table, text) => table.find(([, re]) => re.test(text))?.[0] ?? 'other';
 
 /** What a refused command would have written to. */
@@ -809,6 +811,7 @@ export function aggregate(sessions) {
     git: { total: 0, byReason: {}, mend: {}, notFlaggedAsError: 0 },
     otherHookRefusals: 0,
     declined: 0,
+    denied: 0,
     opening: Object.fromEntries(OPENING_PARTS.map((p) => [p, []])),
     firstReads: { reachedWork: 0, truncated: 0, byClass: {}, openingContext: [], contextAtWork: [], characters: [] },
     rule7: { opportunities: 0, withAgent: 0, files: [] },
@@ -873,6 +876,7 @@ export function aggregate(sessions) {
       if (e.kind !== 'result' || e.t < WINDOW_B) continue;
       if (e.refusal === 'otherHook') b.otherHookRefusals++;
       if (e.refusal === 'declined') b.declined++;
+      if (e.refusal === 'denied') b.denied++;
     }
     for (const w of wideReads(s).filter((x) => x.t >= WINDOW_B)) {
       b.rule7.opportunities++;

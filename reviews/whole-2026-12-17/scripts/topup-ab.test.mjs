@@ -105,6 +105,20 @@ test('a commit is found behind options, chains and folders, and not in words', (
   assert.ok(calls.every((c) => c.end > c.start));
 });
 
+test('what the CLI denied or an edit that failed wrote nothing, and is no failed check', () => {
+  const ran = (tool, more, ok, refusal) => {
+    const s = copy(one);
+    s.events = [{ t: one.events[0].t, kind: 'tool', id: 'a', tool, ...more }, { t: one.events[1].t, kind: 'result', id: 'a', ok, text: 'x', refusal }];
+    return s;
+  };
+  const edited = (ok) => ab.workKind(ran('edit', { path: 'ui/app.js' }, ok, null));
+  assert.deepEqual([edited(true), edited(false)], ['coding', 'other']);
+  const denied = ran('shell', { command: 'node --test a.test.mjs' }, false, 'denied');
+  assert.deepEqual(ab.findSignals(denied), []);
+  const { b } = ab.aggregate([denied]);
+  assert.deepEqual([b.denied, b.declined, b.otherHookRefusals, b.guard.total], [1, 0, 0, 0]);
+});
+
 test('a short approval is sorted by what stood before it', () => {
   const approval = (say, text) => ab.ownerMessages(after(say, text))[1].approval;
   assert.equal(approval('Please try it:\n1. Open the page', 'ok'), 'signoff');

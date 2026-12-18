@@ -1,5 +1,5 @@
 // Plants each fault in a copy of the top-up's scripts and says whether that script's test sees it.
-// Usage, from the repository's root: node reviews/whole-2026-12-17/scripts/topup-plant.mjs <ab|git>
+// Usage, from the repository's root: node reviews/whole-2026-12-17/scripts/topup-plant.mjs <ab|git|claude>
 // A new script adds its own list under its name (topup-<name>.mjs, topup-<name>.test.mjs).
 import { spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -28,6 +28,8 @@ const FAULTS = {
     ['the key holds no label apart', "({ n: i + 1, text: x.text, label: '' })", "({ n: i + 1, text: x.text, label: '', auto: x.auto })"],
     ['free text let through', "if (!WORD_RE.test(text)) refuse('free text', where);", ''],
     ['window A not held', "if (m.t < WINDOW_A) continue;\n      const c", "const c"],
+    ['a failed edit counts as written', "use.path && use.result?.ok !== false ?", "use.path ?"],
+    ['the CLI denied, the owner blamed', "if (e.refusal === 'denied') b.denied++;", "if (e.refusal === 'denied') b.declined++;"],
   ],
   git: [
     ['a wrapped line begins an item', "else if (open) open.text += ` ${line.trim()}`;", ''],
@@ -52,6 +54,47 @@ const FAULTS = {
     ['rule 14 before it was there', "c.ct > reached && ", ''],
     ['window A not held for commits', "if (c.ct < WINDOW_A || c.parents.length > 1) continue;", "if (c.parents.length > 1) continue;"],
     ['the output not checked', "return assertClean({", "return ((x) => x)({"],
+  ],
+  claude: [
+    ['an agent\'s queued words are the owner\'s', "a.origin?.kind === 'human' && !a.isMeta", "a.commandMode === 'prompt'"],
+    ['every origin is the owner', "o.origin ? o.origin.kind === 'human' : ", "o.origin ? true : "],
+    ['words without an origin dropped', ": !isSystemNoise(text) && !SHELL_ECHO_RE.test(text.trim()))", ": false)"],
+    ['shell echoes are words', " && !SHELL_ECHO_RE.test(text.trim())", ''],
+    ['the harness\'s notes are words', "o.type === 'user' && !o.isMeta && ", "o.type === 'user' && "],
+    ['a summary is words', " && !o.isCompactSummary", ''],
+    ['side chains read', " || o.isSidechain) continue;", ") continue;"],
+    ['the paste\'s tags kept', ".replace(/<\\/?pasted_content\\b[^>]*>/g, '')", ''],
+    ['queued words told as typed', "textOf(a.prompt), 'queued')", "textOf(a.prompt), 'typed')"],
+    ['left in the file\'s order', "return events.sort((a, b) => a.t - b.t);", "return events;"],
+    ['a command\'s outcome is a second one', "const slash = COMMAND_RE.exec(textOf(o.content));", "const slash = o.commandRun ? [0, o.commandRun.command] : COMMAND_RE.exec(textOf(o.content));"],
+    ['a command quoted by the owner is run', "const slash = o.origin ? null : COMMAND_RE", "const slash = COMMAND_RE"],
+    ['every hook is the guard', "isGuardText(text) ? 'guard' : 'otherHook'", "'guard'"],
+    ['a hook\'s line quoted is a refusal', "const HOOK_RE = /^PreToolUse", "const HOOK_RE = /PreToolUse"],
+    ['a refusal without an error', "const refusal = ok ? null : refusalOf(", "const refusal = refusalOf("],
+    ['the CLI\'s denial is no refusal', "is blocked/.test(text)) return 'denied';", "is blocked/.test(text)) return null;"],
+    ['a blocked command counts as run', "return tool === 'shell' && text.startsWith('<tool_use_error>') ? 'denied' : null;", "return null;"],
+    ['a missed edit is a denial', "return tool === 'shell' && text", "return text"],
+    ['the hook\'s heading kept', "text: refusal ? text.replace(HOOK_RE, '') : text", "text"],
+    ['Monitor is no shell', "Monitor: 'shell', ", ''],
+    ['a declined question answered', "if (name !== 'AskUserQuestion' || !ok) return;", "if (name !== 'AskUserQuestion') return;\n    if (!ok) ownerSays(t, text, 'question');"],
+    ['the notes to an answer lost', ", ...Object.values(answers?.annotations ?? {}).map((n) => n?.notes)]", "]"],
+    ['the first usage holds', "if (calls.has(id)) Object.assign(calls.get(id), size);", "if (calls.has(id)) ;"],
+    ['cache reads left out', " + (u.cache_read_input_tokens || 0)", ''],
+    ['the CLI\'s own message is the model\'s', "if (model === '<synthetic>') return;", ''],
+    ['a tool use twice', " || tools.has(x.id)) continue;", ") continue;"],
+    ['the line below the limit warns', ": past \\d+k/; // context.mjs", "/; // context.mjs"],
+    ['the hook\'s own record warns too', "(a.type === 'hook_success' && a.hookEvent === 'UserPromptSubmit')", "a.type === 'hook_success'"],
+    ['a late listing is the opening\'s', "if (o.type === 'assistant') break;", ''],
+    ['nothing recorded is 0', "OPENING_PARTS.map((p) => [p, null])", "OPENING_PARTS.map((p) => [p, 0])"],
+    ['deferred tools count as given', ".filter((t) => !t.defer_loading)", ''],
+    ['half the schemas told as all', "else opening.toolSchemas = null;", ''],
+    ['the last request\'s shape', "shape ??= o.shape;", "shape = o.shape;"],
+    ['copies read twice', "if (o.uuid && seen.has(o.uuid))", "if (false)"],
+    ['a script\'s session is the owner\'s', "[...entries].every((e) => e.startsWith('sdk'))", "false"],
+    ['old sessions kept', "else if (events.at(-1).t < SINCE) leftOut.beforeWindow++;", ''],
+    ['other projects read', "group !== 'house' || ", ''],
+    ['samples always drawn', "if (samples) {", "if (true) {"],
+    ['a mistyped option let through', "else throw new Error(`not an option", "else if (false) throw new Error(`not an option"],
   ],
 };
 

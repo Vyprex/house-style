@@ -11,7 +11,7 @@ import {
 
 const DAY = 86_400_000;
 /** Commits are read from this long before window B, so a unit shown before a window is known as such. */
-const LEAD = 14 * DAY;
+export const LEAD = 14 * DAY;
 const SLACK = 2_000; // git keeps whole seconds
 const NEAR = 5 * 60_000; // the interval join: a session with events on both sides this near
 

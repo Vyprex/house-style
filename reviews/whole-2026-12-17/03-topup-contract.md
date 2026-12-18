@@ -1,7 +1,7 @@
 # Stage 3a top-up — A/B definitions and input contract (`topup-ab/1`)
 
-Written 2026-12-18 by Opus 5.5 (top-up turn 1, first half), mended where `topup-ab.mjs` and
-`topup-git.mjs` showed it wrong or open (same day). Both readers (Claude, `agy`) turn their
+Written 2026-12-18 by Opus 5.5 (top-up turn 1, first half), mended where the three
+scripts showed it wrong or open (same day). Both readers (Claude, `agy`) turn their
 own records into the **same event stream**. One shared module does every count, so that a
 difference between the CLIs is never a difference between two definitions. No live extraction has
 been run. The record shapes below were read from this device's files (*read*). The word lists and
@@ -38,14 +38,14 @@ never output. `events` are in time order, and `t` is epoch milliseconds.
 | `call` | `id`, `model`, `context`, `output` | one model call, a streamed call once. `context` = input + cache read + cache write |
 | `say` | `text` | the model's visible words |
 | `tool` | `id`, `tool`: `read` / `search` / `edit` / `write` / `shell` / `agent` / `other`, `path?`, `command?` | one use |
-| `result` | `id`, `ok`, `text`, `refusal`: null / `guard` / `otherHook` / `declined`, `truncated?` | its answer, paired by `id` |
+| `result` | `id`, `ok`, `text`, `refusal`: null / `guard` / `otherHook` / `declined` / `denied`, `truncated?` | its answer, paired by `id`. `declined` is the owner's no, `denied` the CLI's own (its permission check, a blocked command). `truncated`: the record holds less than the model was given |
 | `warning` | — | the context hook's 150k line |
 
 `opening` = `{ instructions, skills, mcp, toolNames, agents, system, toolSchemas }` in characters,
 **null where the CLI does not record it, never 0**.
 
 **Claude, read from the records:**
-- Owner turns carry `origin.kind`: only `human` counts. `task-notification` and messages handed
+- Owner turns carry `origin.kind`: only `human` counts, and no record marked `isMeta`. `task-notification` and messages handed
   back from another agent do not. Older records without `origin` go through `isSystemNoise`.
 - Words typed while the model works are `attachment` / `queued_command` records with
   `commandMode: 'prompt'` and a human origin. Stage 2's script 3 did not read them (3 in about 120
@@ -55,6 +55,23 @@ never output. `events` are in time order, and `t` is epoch milliseconds.
   `mcp_instructions_delta`, `deferred_tools_delta`, `agent_listing_delta` and `prompt_snapshot`.
 - Reading is mostly done in the shell (`cat`, `sed -n`, `grep`), not by `Read`. The shared module
   therefore finds read targets in shell commands too, or first reads would be badly undercounted.
+
+**Settled by `topup-claude.mjs`** (12-18, read as names, counts and the CLI's fixed phrases over this
+device's files since 11-14). The points marked (both) hold for `agy` too:
+- (both) A hook's heading (`PreToolUse:Bash hook error:`) is cut from a refusal's text. The guard is told
+  from other hooks by `isGuardText` in `topup-ab.mjs`, and only an error's first words tell a refusal.
+- (both) `denied` is new: the CLI itself kept about 30 uses from running, which would have stood as the
+  owner's no or as failed checks. A failed edit wrote nothing (about 60), as a refused command.
+- (both) Pasted text stays in an owner's message, without its tags. The owner's `!` commands are not words.
+- (both) An owner's words stand at the time they were typed, not when the model took them.
+- (both) A session started by a script (`claude -p`, the SDK: 3) is left out and counted.
+- Five files hold a copy of another's records. A record is taken once, in the first file by name, so
+  such a pair's later file may open on a large context and without its opening parts.
+- A slash command is written twice: the `<command-name>` tag counts, `commandRun` does not.
+- Claude's records hold what the model was given, a long output's preview included: never `truncated`.
+- The opening is what stands before the first call. `toolSchemas` adds the tools given whole beside
+  the request and leaves out deferred ones; it is null where the request's shape was not kept.
+- Sessions ending over 14 days before window B are left out, as the git index reads no further.
 
 **`agy`, seen but for Neon to settle:** results (`GENERIC`) have no id and follow their call in
 order; `truncated_fields` sets `truncated`; times are whole seconds; a command may return before it
@@ -185,11 +202,14 @@ refusals as `justified`, `false` or `unclear`.
 `a.strata` (sessions) and `a.git` (commits: join, roles, finders; those no session holds under the
 work kind `unjoined`), `a.episodes`, `a.rows` and `b`. Rows are
 `{ project, hash, unit, roles, join, when, kind, finder }`, for showing, outcome, `fix` and `rework`
-commits only. Both CLIs' outputs hold every commit: merge by hash, never add. The same holds for
+commits only. The reader adds `reader` (sessions read, left out and dropped, in numbers) and, where
+samples were drawn, `sampledFrom`. Both CLIs' outputs hold every commit: merge by hash, never add. The same holds for
 `b.rule14` and `b.stillness`, whose opportunities are the repositories'. The writer **refuses to write** if the output holds a drive or home
 path, a mail address, a session id or any of the input's own text (rule 4).
 
 ## What cannot be told
 
 Why the owner did not answer; minutes the owner spent; defects never reported; whether words on
-screen were read; anything on the older device until the scripts run there.
+screen were read; anything on the older device until the scripts run there. A command sent to the
+background answers at once: how it ended reaches the model as a notification, which is no event, so a
+failure is seen only where its log is read afterwards.
