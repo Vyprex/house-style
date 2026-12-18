@@ -1,7 +1,8 @@
 # Stage 2d — Baselines and evidence summary (`02-evidence.md`)
 
 Written 2026-12-18 by Neon (`agy`) from the seven committed `data/` files (`02-inventory.md` § 6) and
-`02-codex-setup.md`. Covers every baseline in `01-scope.md` (§ Baselines) plus supplementary facts for
+`02-codex-setup.md`; mended 2026-12-18 for both blocking points and all five notes in
+`02-evidence-review-opus.md`. Covers every baseline in `01-scope.md` (§ Baselines) plus supplementary facts for
 S5, S8, S10, S12 and the two outside-view doc-limit verifications (`02-inventory.md` § 7). Every figure
 is *read* from a named `data/` key unless marked *inferred* or *adjusted*; causes stay *unclear* until
 Stage 3 reads the underlying diffs and transcripts. Rule 4 clean: aggregates and repo-relative pointers
@@ -33,6 +34,14 @@ only.
    (~40% `other`, short `go` approvals), `shell-guard` false-positive share, unblocked rule-breach
    rates, real defect catches vs fault-machinery misses, and root-cause attribution (`model`,
    `environment`, `rules`, `task`, `owner`, *unclear*).
+5. **Cross-project git-history figures compare different eras (`git-histories.json` `byRepo.<repo>.firstDate`):**
+   repo histories start across four months — Sonora (2026-08-21), Novara (2026-08-25), Ventura
+   (2026-09-25), house-style and Prospera (2026-10-16), Vocara (2026-10-26), Manhwara (2026-11-02),
+   and Agora (2026-12-02) — while house rules and commit conventions evolved throughout. Novara and
+   Sonora did most of their work before current rules existed; Agora ran only under today's. Whole-history
+   cross-project comparisons — fix share (B2), `ownerCaught` (B3), carry counts (B5), and `STATUS.md`
+   churn (B10) — therefore mix *when* a project ran with *how well* it ran; fair cross-project
+   comparisons in Stage 3 must align on a shared period (e.g. commits after a rule took effect).
 
 ---
 
@@ -196,6 +205,10 @@ only.
 | `Ventura` | 19 | 2 / 17 | 4 | 16 | 5.7 h (0.5 / 4.7) |
 | `Vocara` | 20 | 2 / 18 | 4 | 15 | 5.7 h (0.5 / 4.7) |
 
+  *(Per-repo interface + shared-sync hours can sum slightly below the repo total — e.g. house-style
+  11.7 + 24.2 = 35.9 vs 36.4, Manhwara 28.7 + 5.3 = 34.0 vs 35.3, Novara 0.5 + 5.5 = 6.0 vs 6.5 —
+  because a single timestamp cluster can hold commits of both kinds.)*
+
 - **Transcript carry buckets (`newer` device only):**
   - Claude Code (`transcripts-claude-newer.json` `house.workKinds.carry`): **168** sessions, **8,260**
     calls, **3,214.2 min (53.6 h)** active time (11.4% of Claude house active time), 852.8M `cacheRead`,
@@ -258,12 +271,14 @@ subagents = 433 calls / 3.9% of device calls).
     `checks_and_tests` 26 / 463.2 min (1.6%); `exploration_read_only` 22 / 250.6 min (0.9%).
   - `agy`: `coding` 228 sessions / 3,419.1 min (88.9%); `carry` 18 / 188.3 min (4.9%);
     `exploration_read_only` 8 / 9.8 min (0.3%); `checks_and_tests` 4 / 8.3 min (0.2%); `other` 2 / 0 min.
+    *(Top-level `byWorkKind` active time sums to 3,625.5 min; shares divide by the project total of
+    3,846.4 min, where the remaining 220.9 min is subagent active time not bucketed by work kind.)*
 - **By month (`house.byMonth`):** Claude Code 2026-11: 743 sessions / 42,641 calls; 2026-12: 355 /
   17,199. `agy` 2026-11: 17 sessions (+2 sub.) / 597 calls; 2026-12: 243 (+46 sub.) / 10,092 calls.
-- **Subagent use (S10):** Claude Code **73** subagent files across 1,098 sessions (6.6%; `agentCalls: 72`;
-  1,777 calls — 1,297 Opus, 356 Fable, 117 Haiku, 7 `<synthetic>`). `agy` **48** subagent sessions /
-  `invokeSubagentCalls` across 260 sessions (18.5% — Agora 29, Manhwara 10, house-style 9; all
-  `gemini-4-neon-high`).
+- **Subagent use (S10):** Claude Code **73** subagent files across 1,098 sessions (**0.066 files per
+  session**, not the share of sessions that used one; `agentCalls: 72`; 1,777 calls — 1,297 Opus,
+  356 Fable, 117 Haiku, 7 `<synthetic>`). `agy` **48** subagent sessions / `invokeSubagentCalls` across
+  260 sessions (**0.185 per session** — Agora 29, Manhwara 10, house-style 9; all `gemini-4-neon-high`).
 - **Quota signals and account-wide totals:**
   - `agy` (`house.quotaEvents`): **222** `/usage` commands (239 across device), **9** `/logout`, **6**
     owner quota mentions, **1** transcript quota error, **35** `cli.log` quota lines (2026-11: 13
@@ -275,7 +290,9 @@ subagents = 433 calls / 3.9% of device calls).
   - `older` device transcripts are missing (all 5 H0 projects + pre-11-06 house-style + early/carry
     Manhwara).
   - Per-session Pro-plan quota % is unlogged in Claude Code and `agy`.
-  - Effort is ~99% High in both CLIs, so lower effort has no historical baseline yet.
+  - For `agy`, effort is **99.2% High** (read from `gemini-4-neon-high` model names), so lower effort
+    has no historical baseline there; for Claude Code, effort is ***unclear*** (no key in
+    `transcripts-claude-newer.json` records Claude Code's effort setting).
   - `agy` `classifyWorkspace` routes `Specs` and the workspace root to `non_house` (`02-script-review-opus.md`
     note 3), whereas Claude keeps `Specs` in `house`; `agy` work-kind classifier produced 0
     `docs_and_review` hits (folded into `coding`/`other`). Claude `input` is uncached tail tokens only,
@@ -327,18 +344,29 @@ subagents = 433 calls / 3.9% of device calls).
   across 9 `tests/*-faults.sh` files (`faults-tool-faults.sh` 85, `session-start-faults.sh` 39,
   `statusline-faults.sh` 31, 6 others 104).
 - **Fault-run history in `house-style` (`checks-and-gates.json` `gitFaultHistory`):**
-  - Raw parser totals: **333** commits, **456** runs counted (**354** `runsNonZero`, **102** `zero_ran`
-    — Opus note 1; scale: 170 small 1–10, 157 medium 11–50, 17 large 51–200, 10 >200), **17,997** ran,
-    **17,802** caught, **125** missed (0.69%), **34** not run (0.19%), **57** commits with misses.
-  - **Summary/tag restatement adjustment (*read* via `git show`):** `gitFaultHistory` double-counts
-    three summary/tag commits that restate earlier numbers: `house-style@da1072e` (11-28 review summary:
-    `7,075 ran, 7,019 caught, 33 missed` and `380 hours` total session time parsed as `durationMinutes:
-    22800`), `house-style@a09f0eb` (H7 tag: restates `90 ran` and unrun whole-run estimate `15 h` parsed
-    as `durationMinutes: 900`), and `house-style@b39da9a` (H9 tag: restates `5581276`'s `297 ran, 293
-    caught, 2 missed, 2 not run`). Excluding those three restatements yields **~10,535** ran,
-    **~10,400** caught, **~90** missed (~0.85%). (Project repos in `git-histories.json` also restate
-    house-style's 5 hook runs / 68 faults across the 5 H0 repos; `totals` already counts house-style
-    only, Opus note 2.)
+  - Raw parser totals (**upper bound**, includes restatements): **333** commits, **456** runs counted
+    (**354** `runsNonZero`, **102** `zero_ran` — Opus note 1; scale: 170 small 1–10, 157 medium 11–50,
+    17 large 51–200, 10 >200), **17,997** ran, **17,802** caught, **125** missed (0.69%), **34** not
+    run (0.19%), **57** commits with misses.
+  - **Summary/tag restatement ceiling (*read* via `parseFaultRunsInText` on `git show`):** because
+    `gitFaultHistory` counts every *N ran, M caught* occurrence in a commit message, restating commits
+    add all runs they repeat:
+    - `house-style@da1072e` (11-28 review summary, 1 run): **7,075** ran, **7,019** caught, **33**
+      missed (and `380 hours` total session time parsed as `durationMinutes: 22800`).
+    - `house-style@a09f0eb` (H7 tag, 12 runs): **387** ran, **382** caught, **2** missed (and unrun
+      whole-run estimate `15 h` parsed as `durationMinutes: 900`).
+    - `house-style@b39da9a` (H9 tag, 4 runs): **322** ran, **317** caught, **2** missed, **3** not run.
+    - `house-style@f7910e8` (H6 tag, 5 runs): **1,303** ran, **1,302** caught, **0** missed, **1** not
+      run (includes H5's whole run of 1,156 ran, first reported in `2ab5e3e`).
+    - *(By contrast, the H8 tag `00a5fb7` — 2 runs, 275 ran — is the first report of its 263 and is not
+      a restatement.)*
+    - Excluding the first three leaves 10,213 ran, 10,084 caught, 88 missed, 31 not run; excluding
+      `f7910e8` as well leaves a **ceiling of ≤ 8,910 ran, ≤ 8,782 caught, ≤ 88 missed, ≤ 30 not run**.
+      Additional `STATUS:` commits still repeat item gates (e.g. `d021a2e` and `30433d3` repeat
+      *40 ran, 40 caught* also in `a09f0eb`; `b2cae95` repeats *45 ran, 45 caught*), so the exact
+      de-duplicated total is ***unclear*** until a script counts each run once (Stage 3a top-up if
+      needed). (Project repos in `git-histories.json` also restate house-style's 5 hook runs / 68
+      faults across the 5 H0 repos; `totals` already counts house-style only, Opus note 2.)
 - **Low-memory / timeout overhead (`checks-and-gates.json`):** **41** `house-style` commits mention
   low-memory or timeout (`2026-11`: 20, `2026-12`: 21; `commitsWithNotRun`: 42); `STATUS.md` lists
   **3** watched and **11** flaky low-memory checks (`statusLowMemory`).
@@ -357,9 +385,10 @@ subagents = 433 calls / 3.9% of device calls).
   - Total wall-clock hours across all 354 non-zero fault runs cannot be summed from commit messages
     (most commits omit clock duration, and `gateRuns.durationMinutes` has parser false hits on `da1072e`
     and `a09f0eb`).
-  - The ~90 (raw 125) "misses" measure planted faults whose checks failed to catch them (weak checks or
-    bad fault specs), **not** real defects prevented from shipping to projects; Stage 3 must inspect
-    `missCommitPointers` and `kit/measure/gate-misses.mjs` for real-defect yield.
+  - The ≤ 88 (raw 125; exact de-duplicated count *unclear*) "misses" measure planted faults whose checks
+    failed to catch them (weak checks or bad fault specs), **not** real defects prevented from shipping
+    to projects; Stage 3 must inspect `missCommitPointers` and `kit/measure/gate-misses.mjs` for
+    real-defect yield.
   - `project-quality.json` `checks` scans JS/shell only (`02-script-review-neon.md`, turn 5 note 5), so
     Novara's 11 `.py`, Prospera's 48 `.kt`, Sonora's 74 `.kt`, Ventura's 81 `.kt`, and Vocara's 1 `.rs`
     test files read as 0; and `wired` means "named in any tracked repo text", not "run by a test runner"
@@ -447,7 +476,9 @@ subagents = 433 calls / 3.9% of device calls).
 - **`STATUS.md` commit churn (`git-histories.json` `byRepo.<repo>.statusChurn`):** **1,309** of 3,638
   commits (**36.0%**) touch `STATUS.md` alone: Prospera 45.8%, Agora 44.3%, house-style 38.4%,
   Manhwara 37.8%, Vocara 25.4%, Ventura 24.8%, Sonora 10.1%, Novara 2.5%. `STATUS.md` is touched in
-  82.4% (house-style) to 97.3% (Agora) of all commits.
+  **12.5% (Novara) to 97.3% (Agora)** of all commits (**82.4% or more in five of eight repos**:
+  house-style 82.4%, Prospera 83.8%, Ventura 84.3%, Manhwara 90.3%, Agora 97.3%; lower in earlier-era
+  repos Novara 12.5%, Sonora 44.9%, Vocara 77.1% — see cross-cutting gap 5).
 - **Outside-view CLI doc limits verified (`02-inventory.md` § 7):**
   - **Anthropic Claude Code (`code.claude.com`):** *verified* — official documentation recommends
     keeping `CLAUDE.md` **under 200 lines** (and caps auto-loaded `MEMORY.md` at 200 lines / 25 KB),
