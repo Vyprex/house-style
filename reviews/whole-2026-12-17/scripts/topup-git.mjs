@@ -94,7 +94,13 @@ export function itemsOf(text) {
     end();
     open = { section, sub, text: words };
   };
-  for (const line of (text ?? '').replace(/<!--[\s\S]*?-->/g, '').replace(INLINE_LABEL_RE, '\n').split('\n')) {
+  let inNow = false;
+  // Only § Now has fields within a line; elsewhere `- **Round 5 — …:**` opens an item.
+  const lines = (text ?? '').replace(/<!--[\s\S]*?-->/g, '').split('\n').flatMap((line) => {
+    if (/^#{1,2}\s/.test(line)) inNow = /^#{1,2}\s+Now\b/i.test(line);
+    return inNow ? line.replace(INLINE_LABEL_RE, '\n').split('\n') : [line];
+  });
+  for (const line of lines) {
     const heading = line.match(/^(#{1,6})\s+(.*)$/);
     if (heading) {
       end();
@@ -174,6 +180,16 @@ export function unitOfNow(round) {
 export const READY_RE = /\b(?:for|await\w*|wait\w*\s+(?:on|for))\s+(?:the\s+)?owner'?s?\s+(?:\w+\s+)?(?:check|look|try|trial|review|sign-?off|confirmation)\b|\bready\s+for\s+(?:the\s+)?(?:owner|review|sign-?off)\b|\bwith\s+the\s+owner\b/i;
 // The owner's feedback, rejection, rework or report, in a subject or a new § Now item.
 export const FEEDBACK_RE = /\bowner'?s?\b[^.;]{0,60}\b(?:feedback|reject\w*|reported|reports?|finds?|found|flag(?:s|ged)|verdict|noticed|saw)\b|\b(?:browser\s+)?review\s+(?:feedback|findings|items)\b|\bbrowser\s+review\b(?!\s+(?:at|on|of|steps|url)\b)|\bfeedback\b|\brejection\b/i;
+// A review still to come, as a handover asks for it: it is no feedback and found nothing.
+const AHEAD_RE = new RegExp([
+  /\b(?:ready|pending|wait\w*|await\w*)\s+(?:(?:on|for)\s+)?(?:the\s+)?(?:owner|(?:browser\s+)?review|feedback|sign-?off)\b[^.;,()]*/,
+  /\bfor\s+(?:the\s+)?(?:owner(?:'?s)?\s+(?:browser\s+)?|browser\s+)(?:review|feedback|check|look)\b(?!\s+(?:feedback|findings|items|points|notes)\b)/,
+  /\bany\s+(?:\w+\s+)?feedback\b/,
+].map((re) => re.source).join('|'), 'gi');
+/** A text without the reviews it only waits for. */
+const withoutAhead = (text) => text.replace(AHEAD_RE, ' ');
+/** True when a text records feedback received. */
+export const tellsFeedback = (text) => FEEDBACK_RE.test(withoutAhead(text));
 // The owner's word that a thing is right.
 export const WORD_RE = /\bconfirm(?:s|ed|ation)\b|\bsigned?[- ]off\b|\bagreed\b|\bagreement\b|\bapproved\b|\bowner'?s\s+(?:word|look|go|yes)\b|["“](?:[^"”]{0,30}\b)?(?:works|worked|fine|good|great|perfect)\b/i;
 // A subject that closes a unit on that word; a plan agreed is no confirmation of what was built.
@@ -188,21 +204,28 @@ const ASIDE_RE = /(?:^|\/)(?:tests?|checks?|reviews|docs|measure|fixtures|\.gith
 /** A file of what is delivered: no document, test, check or hook. */
 export const isProduct = (path) => !isDoc(path) && !ASIDE_RE.test(path);
 
+const changesStatus = (commit) => commit.files.some((f) => f.path === 'STATUS.md');
+/** The items a commit adds to a section of STATUS.md, or to the fields of it that `sub` takes. */
+function addedItems(commit, before, after, section, sub) {
+  const part = (items) => items.filter((i) => section.test(i.section) && (!sub || sub.test(i.sub)));
+  return changesStatus(commit) ? newItems(part(before), part(after)) : [];
+}
+
 /** A commit's roles by its words and its documents' new items; `rework` needs the others (indexRepo). */
 export function rolesOf(commit, before, after) {
   if (commit.parents.length > 1) return [];
   const roles = [];
-  const touchesStatus = commit.files.some((f) => f.path === 'STATUS.md');
-  const part = (items, section, sub) => items.filter((i) => section.test(i.section) && (!sub || sub.test(i.sub)));
-  const added = (section, sub) => (touchesStatus ? newItems(part(before, section, sub), part(after, section, sub)) : []);
+  const touchesStatus = changesStatus(commit);
+  const added = (section, sub) => addedItems(commit, before, after, section, sub);
   const unconfirmed = added(/^Now\b/i, /^not yet confirmed/).filter((i) => !NOTHING_RE.test(i.text));
-  const told = added(/^Now\b/i, /^(?:round|done this session|in flight|exact next step|waiting on the owner)/);
+  // Not the next step, nor what waits on the owner: those ask for feedback.
+  const told = added(/^Now\b/i, /^(?:round|done this session|in flight)/);
   const done = added(/^Done\b/i);
   const waiting = added(/^Next\b/i, /^waiting checks/i);
   const { subject } = commit;
 
   if (unconfirmed.length || READY_RE.test(subject)) roles.push('shown');
-  if (touchesStatus && (FEEDBACK_RE.test(subject) || told.some((i) => FEEDBACK_RE.test(i.text)))) roles.push('corrected');
+  if (touchesStatus && (tellsFeedback(subject) || told.some((i) => tellsFeedback(i.text)))) roles.push('corrected');
   const noLook = done.some((i) => NO_LOOK_RE.test(i.text)) || NO_LOOK_RE.test(subject);
   if (done.some((i) => WORD_RE.test(i.text) && !NO_LOOK_RE.test(i.text)) || (touchesStatus && CLOSING_RE.test(subject) && !PLAN_RE.test(subject))) {
     roles.push('confirmed');
@@ -210,6 +233,17 @@ export function rolesOf(commit, before, after) {
   if (noLook || waiting.length) roles.push('deferred');
   if (FIX_RE.test(subject) && commit.files.some((f) => !isDoc(f.path))) roles.push('fix');
   return roles;
+}
+
+/** The numbered unit a closing commit's new § Done item is of: its title's, or with no title the one it names alone. */
+function unitClosed(commit, before, after) {
+  for (const { text } of addedItems(commit, before, after, /^Done\b/i)) {
+    if (!WORD_RE.test(text) && !NO_LOOK_RE.test(text)) continue;
+    const title = text.match(/^\*\*(.+?)\*\*/)?.[1];
+    const units = unitsIn(title ?? text);
+    if (title ? units.length : units.length === 1) return units[0];
+  }
+  return null;
 }
 
 /** The commits of one repository with their units and roles, in order. */
@@ -230,19 +264,24 @@ export function indexRepo(project, dir, since = WINDOW_B - LEAD) {
     if (n === -1) n = free.push(now.free) - 1;
     return `unit-${n + 1}`;
   };
-  const phase = new Map(); // a unit's `shown`, until its `confirmed`
+  const roundOf = (list) => unitOfNow(list.find((i) => /^Now\b/i.test(i.section) && i.sub === 'round')?.text);
+  const phase = new Map(); // a unit's `shown`, until its `confirmed` or `deferred`
   for (const c of commits) {
     const after = items(c.hash);
     const before = c.parents.length ? items(c.parents[0]) : [];
     c.roles = rolesOf(c, before, after);
-    const now = nameOf(unitOfNow(after.find((i) => /^Now\b/i.test(i.section) && i.sub === 'round')?.text));
+    // A closing commit already writes the next round into § Now, so it is of the one before.
+    const closes = c.roles.includes('confirmed') || c.roles.includes('deferred');
+    const closed = closes ? unitClosed(c, before, after) ?? nameOf(roundOf(before)) : null;
+    const now = closed ?? nameOf(roundOf(after));
     const inBody = unitsIn(c.body);
     // A body may name other units in passing: it decides only when it names one.
     c.unit = unitsIn(c.subject)[0] ?? (inBody.length === 1 ? inBody[0] : null) ?? now;
     if (c.unit === null || c.parents.length > 1) continue;
     if (phase.get(c.unit) === 'shown' && c.files.some((f) => isProduct(f.path))) c.roles.push('rework');
     if (c.roles.includes('confirmed')) phase.set(c.unit, 'confirmed');
-    else if (c.roles.includes('shown') && !phase.has(c.unit)) phase.set(c.unit, 'shown');
+    else if (c.roles.includes('shown') && phase.get(c.unit) !== 'confirmed') phase.set(c.unit, 'shown');
+    else if (c.roles.includes('deferred') && phase.get(c.unit) === 'shown') phase.set(c.unit, 'deferred');
   }
   return commits;
 }
@@ -281,8 +320,10 @@ export function joinCommits(commits, sessions) {
 // ---------------------------------------------------------------------------------------------
 // Finders
 
+// None failed, none missed, nothing found: a count of none is no finding.
+const NONE_RE = /\b(?:(?:found|finds|showed|shows|with)\s+)?(?:0|no|none|zero)\s+(?:\w+\s+)?(?:fail(?:s|ed|ures?|ing)?|miss(?:ed|es))\b|\b(?:fail(?:ed|ures?)?|missed)[:=]?\s+(?:0|none)\b|\b(?:found|finds|showed|shows)\s+(?:nothing|none)\b/gi;
 const STATED = [
-  ['owner', /\bowner'?s?\b[^.;]{0,60}\b(?:saw|sees|found|finds|reported|reports?|noticed|flagged|feedback|review|rejected|pointed|asked\s+why)\b|\bbrowser\s+review\b|\breported\s+by\s+the\s+owner\b/i],
+  ['owner', /\bowner'?s?\b[^.;]{0,60}\b(?:saw|sees|found|finds|reported|reports?|noticed|flagged|feedback|review|rejected|pointed|asked\s+why)\b|\bbrowser\s+review\b(?!\s+(?:at|steps|url)\b)|\breported\s+by\s+the\s+owner\b/i],
   ['gate', /\b(?:the|its|a)\s+gate\b[^.;]{0,40}\b(?:found|missed|showed)\b|\b(?:found|missed)\s+(?:by|at|in)\s+(?:the|its)\s+gate\b|\b[1-9]\d*\s+missed\b/i],
   // "Caught by" tells of planted faults here, so it is no finding.
   ['check', /\b(?:tests?|checks?|suites?|builds?|lint|probes?|typecheck)\b[^.;]{0,40}\b(?:found|finds|showed|shows|fails?|failed)\b|\b(?:found|shown)\s+by\s+(?:the|a|an|its)\s+(?:\w+\s+)?(?:tests?|checks?|suites?|build|lint|probe)\b/i],
@@ -291,7 +332,7 @@ const STATED = [
 
 /** Who the message says found it. */
 export function statedFinders(message) {
-  const flat = message.replace(/\s+/g, ' ');
+  const flat = withoutAhead(message.replace(/\s+/g, ' ')).replace(NONE_RE, ' ');
   return STATED.filter(([, re]) => re.test(flat)).map(([who]) => who);
 }
 
@@ -322,7 +363,12 @@ export function findFinders(commits, sessions) {
 // ---------------------------------------------------------------------------------------------
 // Episodes
 
-/** Each unit's first showing to its first outcome after it, and the outcomes with no showing. */
+const shortHash = (c) => c.hash.slice(0, 10);
+
+/**
+ * Each unit's first showing to its first outcome after it, and the confirmations with no showing
+ * before them. `hashes` are its commits with a role in that span: those of an episode, not of its unit.
+ */
 export function episodesOf(commits) {
   const units = Map.groupBy(commits.filter((c) => c.unit !== null && c.roles.length), (c) => `${c.project}|${c.unit}`);
   return [...units.values()].flatMap((list) => {
@@ -331,7 +377,7 @@ export function episodesOf(commits) {
     const confirmedAt = list.findIndex((c) => c.roles.includes('confirmed'));
     if (first === -1 || (confirmedAt !== -1 && confirmedAt < first)) {
       if (confirmedAt === -1) return [];
-      return [{ project, unit, t: list[confirmedAt].ct, outcome: 'unmatched', corrections: 0, rework: 0, partlyDeferred: false }];
+      return [{ project, unit, t: list[confirmedAt].ct, outcome: 'unmatched', corrections: 0, rework: 0, partlyDeferred: false, hashes: [shortHash(list[confirmedAt])] }];
     }
     const later = list.slice(first + 1);
     const ended = later.find((c) => ['corrected', 'confirmed', 'deferred'].some((r) => c.roles.includes(r)));
@@ -348,6 +394,7 @@ export function episodesOf(commits) {
       corrections: untilConfirmed.filter((c) => c.roles.includes('corrected')).length,
       rework: untilConfirmed.filter((c) => c.roles.includes('rework')).length,
       partlyDeferred: outcome === 'clean' && has('deferred'),
+      hashes: [list[first], ...later.slice(0, ended ? later.indexOf(ended) + 1 : undefined)].map(shortHash),
     }];
   });
 }
@@ -381,7 +428,7 @@ export function ruleDate(dir) {
 }
 
 function uiRules(commits, sessions, repos) {
-  const rule14 = { opportunities: 0, joined: 0, ownPartsRun: 0, ownPartsListed: 0, both: 0, neither: 0, byProject: {} };
+  const rule14 = { opportunities: 0, joined: 0, ownPartsRun: 0, ownPartsListed: 0, both: 0, neither: 0, byProject: {}, rows: [] };
   const stillness = { opportunities: 0, motionAdded: 0, byProject: {} };
   for (const [project, dir] of Object.entries(repos)) {
     const reached = ruleDate(dir);
@@ -395,6 +442,8 @@ function uiRules(commits, sessions, repos) {
       p.opportunities++;
       const listed = own(c.hash) !== (c.parents.length ? own(c.parents[0]) : '');
       const run = c.session !== null && sessions[c.session].events.some((e) => e.kind === 'tool' && e.t <= c.ct + SLACK && runsOwnParts(e));
+      // One by one, so the two CLIs' outputs can be merged by hash.
+      rule14.rows.push({ project, hash: shortHash(c), join: c.join, run, listed });
       if (c.session !== null) rule14.joined++;
       if (run) rule14.ownPartsRun++;
       if (listed) rule14.ownPartsListed++;
@@ -442,17 +491,19 @@ export function buildReport({ cli, device, sessions, repos }) {
 
   const gitStrata = {};
   const rows = [];
+  const counted = []; // every commit of `gitStrata`, as it was counted there
   for (const c of commits) {
     if (c.ct < WINDOW_A || c.parents.length > 1) continue;
     const when = halfMonth(c.ct);
     const kind = c.session === null ? 'unjoined' : workKind(sessions[c.session]);
     const cell = (gitStrata[[c.project, when, kind].join('|')] ||= { commits: 0, byJoin: {}, roles: {}, finders: {} });
     cell.commits++;
+    counted.push({ project: c.project, hash: shortHash(c), join: c.join, when, kind });
     bump(cell.byJoin, c.join);
     for (const r of c.roles) bump(cell.roles, r);
     if (c.finder) bump(cell.finders, [c.finder.result, c.finder.stated ?? '-', c.finder.observed ?? '-'].join('|'));
     if (c.roles.some((r) => ROW_ROLES.includes(r))) {
-      rows.push({ project: c.project, hash: c.hash.slice(0, 10), unit: c.unit, roles: c.roles, join: c.join, when, kind, finder: c.finder ?? null });
+      rows.push({ project: c.project, hash: shortHash(c), unit: c.unit, roles: c.roles, join: c.join, when, kind, finder: c.finder ?? null });
     }
   }
 
@@ -475,7 +526,7 @@ export function buildReport({ cli, device, sessions, repos }) {
     guard: guardBlob(),
     runners: observed(sessions),
     notes: NOTES,
-    a: { strata, git: gitStrata, episodes, rows },
+    a: { strata, git: gitStrata, commits: counted, episodes, rows },
     b: { ...b, ...uiRules(commits, sessions, repos) },
   }, sessions);
 }

@@ -131,7 +131,9 @@ invented repositories alone: how they do on the real ones is the reviewer's to a
 
 - **Unit:** `Round` / `Screen` / `Part` / `Stage` + its number from the subject; else from the body
   where it names one alone (a body names others in passing); else from § Now's `**Round:**` in that
-  commit; else none. Of several kinds the narrowest holds: screen, round, stage, part. Free-text
+  commit; else none. A closing commit (`confirmed` or `deferred`) that names none already holds the
+  next round in § Now: it takes the unit in its new § Done item's title, else `**Round:**` in its
+  first parent, and only then its own. Of several kinds the narrowest holds: screen, round, stage, part. Free-text
   units are output as `unit-<n>`, one while the words stay the same item.
 - **Status diff:** `STATUS.md` at the commit against its first parent, by section and by item (a
   list item or paragraph, wrapping undone). Two items sharing at least half their words are the
@@ -139,14 +141,15 @@ invented repositories alone: how they do on the real ones is the reviewer's to a
 - **Roles** (a commit may have several):
   - `shown`: an item new under *Not yet confirmed by the owner*, or the subject says it is ready for
     the owner's check or look.
-  - `corrected`: the subject or a new § Now item records the owner's feedback, rejection or report,
-    in a commit that touches `STATUS.md`.
+  - `corrected`: the subject or a new item of § Now's *Round*, *Done this session* or *In flight*
+    records the owner's feedback, rejection or report, in a commit that touches `STATUS.md`. A review
+    still to come (*ready for*, *waiting on*, *for the owner's*, *any feedback*) is none.
   - `confirmed`: § Done gains an item that carries the owner's word (*confirmed*, *agreed*, *signed
     off*, *works*), or the subject closes the unit on it. A plan agreed is none.
   - `deferred`: closed with *no look asked* or *without trying*, or moved to § Next's *Waiting checks*.
   - `fix`: its subject worded as a fix, a file other than a document in it. `rework`: a commit
     touching what is delivered (no document, test, check or hook) on a unit between its first `shown`
-    and its `confirmed`. Agora's subjects state the new state and seldom say *fix*, so `fix` alone would
+    and its `confirmed` or `deferred`; shown again after a deferral, it is open again. Agora's subjects state the new state and seldom say *fix*, so `fix` alone would
     miss them.
 
 **Commit to session.** Commits here are made with `-q` and print no hash (2 of 287 sampled did), so
@@ -165,10 +168,13 @@ the join is by time:
   with no `shown` on record are counted as unmatched. An outcome counts from the commit after the
   first `shown`. A unit confirmed with some states kept as checks is `clean`, marked
   `partlyDeferred`. As a unit can go round several times, each episode also carries its `corrected`
-  and `rework` commits until `confirmed`.
+  and `rework` commits until `confirmed`. `hashes` are its commits with a role from the showing to
+  the outcome (all so far while `open`), so who took part is read from its own span. An `unmatched`
+  confirmation holds its own commit alone.
 - **Finder** of each `fix` or `rework` commit, from two sources kept apart:
   - *stated*: the message says who found it (owner, check, gate, review; more than one is `several`).
-    "Caught by" is no finding: here it tells of planted faults.
+    "Caught by" is no finding: here it tells of planted faults. Nor is a count of none (*0 failed*)
+    or a review still to come.
   - *observed*: the **earliest** signal in the session since the commit before: an owner's defect
     report, a failed check, a gate's miss, or a review. The earliest, because a check failing while
     an owner's report is being mended did not find it. A report only the wide words tell is
@@ -250,7 +256,10 @@ refusals as `justified`, `false` or `unclear`.
 `a.strata` (sessions) and `a.git` (commits: join, roles, finders; those no session holds under the
 work kind `unjoined`), `a.episodes`, `a.rows` and `b`. Rows are
 `{ project, hash, unit, roles, join, when, kind, finder }`, for showing, outcome, `fix` and `rework`
-commits only. The reader adds `reader` (sessions read, left out and dropped, in numbers) and, where
+commits only. `a.commits` holds **every** commit counted in `a.git`, as
+`{ project, hash, join, when, kind }`, so both halves of a rate follow one choice of its owner.
+`b.rule14.rows` are `{ project, hash, join, run, listed }`, one for each opportunity. A hash is the first
+10 characters, there and in an episode's `hashes`. The reader adds `reader` (sessions read, left out and dropped, in numbers) and, where
 samples were drawn, `sampledFrom`. Both CLIs' outputs hold every commit: merge by hash, never add. The same holds for
 `b.rule14` and `b.stillness`, whose opportunities are the repositories'. The writer **refuses to write** if the output holds a drive or home
 path, a mail address, a session id or any of the input's own text (rule 4).

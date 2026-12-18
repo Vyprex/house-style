@@ -71,6 +71,24 @@ const manhwara = makeRepo('Manhwara', [
   { t: at('2026-12-07', '13:00'), subject: 'Covers hold', files: { 'STATUS.md': status({ round: 'Covers, drawn again (second trial)' }) } },
   { t: at('2026-12-07', '14:00'), subject: 'Tray icon', files: { 'STATUS.md': status({ round: 'The tray menu' }) } },
 ]);
+// Closing commits that name no unit, apart from the report's repositories.
+const DRAWER = 'The drawer, drawn anew (a trial)';
+const DRAWER_LOOK = '\n1. The drawer keeps one width.';
+const novara = makeRepo('Novara', [
+  { t: at('2026-12-08', '08:00'), subject: 'Start', files: { 'STATUS.md': status({}) } },
+  { t: at('2026-12-08', '09:00'), subject: 'The drawer is up', files: { 'STATUS.md': status({ round: DRAWER, unconfirmed: DRAWER_LOOK }) } },
+  // Its § Done item's title has no number and § Now names the next round: the round before it is the one closed.
+  { t: at('2026-12-08', '10:00'), subject: 'Record the closed drawer Round', files: { 'STATUS.md': status({ round: 'Projects, one folder each', done: '- **The drawer (2026-12-08):** agreed, before Round 7.' }) } },
+  // The § Done item names its unit, whatever § Now held.
+  { t: at('2026-12-08', '11:00'), subject: 'Record the closed list', files: { 'STATUS.md': status({ round: '9, the tray', done: '- **The drawer (2026-12-08):** agreed, before Round 7.\n- **Round 8 — the list (2026-12-08):** confirmed, before Round 9.' }) } },
+  // Shown, then closed with no look: what is built after is no rework, till it is shown anew.
+  { t: at('2026-12-08', '12:00'), subject: "Round 9 for the owner's check", files: { 'STATUS.md': status({ round: '9, the tray' }) } },
+  { t: at('2026-12-08', '12:10'), subject: 'Tray drawn', files: { 'ui/tray.js': 'a\n' } },
+  { t: at('2026-12-08', '12:20'), subject: 'Round 9 closed, no look asked', files: { 'STATUS.md': status({ round: '9, the tray', session: 'closed it' }) } },
+  { t: at('2026-12-08', '12:30'), subject: 'Tray wider', files: { 'ui/tray.js': 'b\n' } },
+  { t: at('2026-12-08', '12:40'), subject: "Round 9 again for the owner's check", files: { 'STATUS.md': status({ round: '9, the tray', session: 'shown again' }) } },
+  { t: at('2026-12-08', '12:50'), subject: 'Tray narrower', files: { 'ui/tray.js': 'c\n' } },
+]);
 
 const session = (project, events, cli = 'claude') => ({
   contract: 'topup-ab/1', cli, project, key: `${project}-${events[0].t}`, opening: Object.fromEntries(OPENING_PARTS.map((p) => [p, null])), events,
@@ -109,6 +127,8 @@ test('items: wrapping undone, labels within a line, sections and fields', () => 
     ['Now', 'not yet confirmed', 'One two'], ['Now', 'not yet confirmed', 'Three'],
     ['Done', 'Part', 'a b'], ['Done', 'Part', 'c'],
   ]);
+  // § Done's items open on the same words as § Now's fields: each stays its own item.
+  assert.deepEqual(tg.itemsOf('## Done\n\n- **Round 4 — a:** agreed.\n- **Round 5 — b:** agreed.\n').map((i) => i.text), ['**Round 4 — a:** agreed.', '**Round 5 — b:** agreed.']);
 });
 
 test('new items: a rewording is none, one old item answers for one new', () => {
@@ -135,6 +155,37 @@ test('units of commits: subject, else the one the body names, else § Now', () =
   assert.equal(bySubject(list, 'Covers drawn').unit, 'unit-1');
   assert.equal(bySubject(list, 'Covers hold').unit, 'unit-1');
   assert.equal(bySubject(list, 'Tray icon').unit, 'unit-2');
+});
+
+test('a closing commit that names no unit closes the one before it', () => {
+  const list = tg.indexRepo('Novara', novara);
+  const shown = bySubject(list, 'The drawer is up');
+  const closed = bySubject(list, 'Record the closed drawer');
+  assert.deepEqual([shown.unit, shown.roles], ['unit-1', ['shown']]);
+  assert.deepEqual([closed.unit, closed.roles], ['unit-1', ['confirmed']]);
+  assert.deepEqual([bySubject(list, 'Record the closed list').unit, bySubject(list, 'Record the closed list').roles], ['round-8', ['confirmed']]);
+  assert.equal(tg.episodesOf(list).find((e) => e.unit === 'unit-1').outcome, 'clean');
+});
+
+test('no rework after a deferral, till the unit is shown again', () => {
+  const list = tg.indexRepo('Novara', novara);
+  assert.deepEqual(bySubject(list, 'Tray drawn').roles, ['rework']);
+  assert.deepEqual(bySubject(list, 'Round 9 closed').roles, ['deferred']);
+  assert.deepEqual(bySubject(list, 'Tray wider').roles, []);
+  assert.deepEqual(bySubject(list, 'Tray narrower').roles, ['rework']);
+});
+
+test('feedback received, not feedback still to come', () => {
+  const now = (sub, text) => tg.rolesOf({ subject: 'STATUS handed over', body: '', parents: ['p'], files: [{ status: 'M', path: 'STATUS.md' }] }, [], [{ section: 'Now', sub, text }]);
+  assert.deepEqual(now('exact next step', 'Mend what the owner found, from the review feedback.'), []);
+  assert.deepEqual(now('waiting on the owner', 'a yes, and the review feedback'), []);
+  assert.deepEqual(now('in flight', 'Ready for browser review and sign-off.'), []);
+  assert.deepEqual(now('round', "5 — wait for the owner's browser review."), []);
+  assert.deepEqual(now('round', '5 (updated for owner browser review)'), []);
+  assert.deepEqual(now('in flight', 'The plan, and any further feedback'), []);
+  assert.deepEqual(now('done this session', "Took down the owner's feedback"), ['corrected']);
+  assert.deepEqual(now('in flight', 'mending the browser review: three points'), ['corrected']);
+  assert.deepEqual(now('round', "5, work for the owner's review findings"), ['corrected']);
 });
 
 test('roles: new items and subjects, not a reflow, a merge or a plan', () => {
@@ -196,6 +247,12 @@ test('finders: both sources kept apart, the signal since the commit before', () 
   assert.deepEqual(tg.statedFinders('Two planted faults, each caught by the new checks'), []);
   assert.deepEqual(tg.statedFinders('The gate missed one; 19 ran, 18 caught, 1 missed'), ['gate']);
   assert.deepEqual(tg.statedFinders('19 ran, 19 caught, 0 missed'), []);
+  assert.deepEqual(tg.statedFinders('The gate ran: 19 ran, 19 caught, 0 missed'), []);
+  // A count of none is no finding, and a review still to come found nothing.
+  for (const none of ['npm test: 104 passed, 0 failed', 'The suite ran with no failures', 'tests: 12 passed, failed: 0', 'The test no longer fails']) assert.deepEqual(tg.statedFinders(none), [], none);
+  for (const some of ['npm test: 94 passed, 10 failed', 'The suite failed on the label', '0 failed before; the layout test failed after']) assert.deepEqual(tg.statedFinders(some), ['check'], some);
+  for (const ahead of ["Ready for the owner's browser review", "Waiting on the owner's review", 'STATUS.md is updated for owner review', 'Updates § Now for browser review.', 'Browser review steps in STATUS']) assert.deepEqual(tg.statedFinders(ahead), [], ahead);
+  for (const had of ["From the owner's browser review", 'Browser review of Screen 1 surfaced seven rough edges', 'Following browser review of commit 1234567, the rows align', 'The owner found it, ready for review now', "Work for the owner's review findings"]) assert.deepEqual(tg.statedFinders(had), ['owner'], had);
   assert.deepEqual(tg.finderOf(['check'], 'owner', false).result, 'conflict');
   assert.deepEqual(tg.finderOf(['check', 'owner'], 'owner', false), { result: 'both', stated: 'several', observed: 'owner' });
   assert.deepEqual(tg.finderOf(['owner'], 'owner', false).result, 'both');
@@ -208,14 +265,22 @@ test('finders: both sources kept apart, the signal since the commit before', () 
 });
 
 test('episodes: the first outcome after the first showing', () => {
-  const list = tg.episodesOf(index());
+  const all = index();
+  const list = tg.episodesOf(all);
   const of = (unit) => list.find((e) => e.unit === unit);
-  assert.deepEqual({ ...of('screen-3'), t: 0 }, { project: 'Agora', unit: 'screen-3', t: 0, outcome: 'corrected', corrections: 1, rework: 2, partlyDeferred: false });
+  const hashes = (...starts) => starts.map((s) => bySubject(all, s).hash.slice(0, 10));
+  // From the showing to its outcome: neither the commit before nor the rework after.
+  assert.deepEqual({ ...of('screen-3'), t: 0 }, { project: 'Agora', unit: 'screen-3', t: 0, outcome: 'corrected', corrections: 1, rework: 2, partlyDeferred: false, hashes: hashes('Screen 3 is drawn', 'Record Screen 3') });
+  assert.deepEqual(of('round-6').hashes, hashes('STATUS closes Round 6'));
   assert.equal(of('round-5').outcome, 'deferred');
   assert.equal(of('round-6').outcome, 'unmatched');
-  const c = (...roles) => ({ project: 'Agora', unit: 'round-1', ct: 1, roles });
+  const c = (...roles) => ({ project: 'Agora', unit: 'round-1', ct: 1, hash: roles.join(''), roles });
   const outcome = (...commits) => tg.episodesOf(commits)[0];
   assert.equal(outcome(c('shown')).outcome, 'open');
+  // Still open: all of it so far.
+  assert.deepEqual(outcome(c('fix'), c('shown'), c('rework')).hashes, ['shown', 'rework']);
+  // Confirmed before it was ever shown: that commit alone, not the showing after.
+  assert.deepEqual(outcome(c('confirmed'), c('shown')), { project: 'Agora', unit: 'round-1', t: 1, outcome: 'unmatched', corrections: 0, rework: 0, partlyDeferred: false, hashes: ['confirmed'] });
   assert.equal(outcome(c('shown'), c('corrected', 'confirmed')).outcome, 'ambiguous');
   // Feedback written in the commit that shows anew is of an earlier showing.
   assert.equal(outcome(c('shown', 'corrected'), c('confirmed')).outcome, 'clean');
@@ -242,7 +307,13 @@ test('own-parts.mjs run, not read', () => {
 
 test('the report: windows, rows, rules, and nothing of the input', () => {
   const out = tg.buildReport({ cli: 'claude', device: 'newer', sessions, repos: { Agora: agora, Manhwara: manhwara } });
-  assert.deepEqual(out.b.rule14, {
+  const { rows: adding, ...rule14 } = out.b.rule14;
+  const short = (dir, start) => bySubject(tg.readCommits(dir), start).hash.slice(0, 10);
+  assert.deepEqual(adding, [
+    { project: 'Agora', hash: short(agora, 'Cards for'), join: 'window', run: true, listed: true },
+    { project: 'Agora', hash: short(agora, 'Screen 3 gains'), join: 'unmatched', run: false, listed: false },
+  ]);
+  assert.deepEqual(rule14, {
     opportunities: 2, joined: 1, ownPartsRun: 1, ownPartsListed: 1, both: 1, neither: 1,
     byProject: { Agora: { opportunities: 2, evidence: 1 } },
   });
@@ -251,6 +322,16 @@ test('the report: windows, rows, rules, and nothing of the input', () => {
   const total = (key) => Object.values(out.a.git).reduce((n, c) => n + c[key], 0);
   assert.equal(total('commits'), 10 + 7); // no Start, no merge
   assert.deepEqual(out.a.git['Agora|2026-12-H1|checks_and_tests'].byJoin, { window: 3, interval: 1 });
+  // Every commit counted, one by one, so both halves of a rate follow one choice of its owner.
+  assert.equal(out.a.commits.length, total('commits'));
+  const strata = {};
+  for (const c of out.a.commits) ((strata[[c.project, c.when, c.kind].join('|')] ||= {})[c.join] ||= []).push(c.hash);
+  assert.deepEqual(
+    Object.fromEntries(Object.entries(strata).map(([k, byJoin]) => [k, Object.fromEntries(Object.entries(byJoin).map(([j, h]) => [j, h.length]))])),
+    Object.fromEntries(Object.entries(out.a.git).map(([k, cell]) => [k, cell.byJoin])),
+  );
+  assert.deepEqual(out.a.commits.find((c) => c.hash === short(agora, 'Tidy')), { project: 'Agora', hash: short(agora, 'Tidy'), join: 'unmatched', when: '2026-12-H1', kind: 'unjoined' });
+  for (const r of out.a.rows) assert.ok(out.a.commits.some((c) => c.hash === r.hash && c.join === r.join && c.kind === r.kind));
   const row = out.a.rows.find((r) => r.finder?.result === 'conflict');
   assert.deepEqual([row.project, row.unit, row.roles, row.join, row.when], ['Agora', 'screen-3', ['rework'], 'window', '2026-12-H1']);
   assert.equal(out.a.rows.length, 8);
