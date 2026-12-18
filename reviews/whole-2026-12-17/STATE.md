@@ -23,12 +23,12 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next — owner call. Stop here until answered.** All three 3a views committed blind on 12-18.
-Codex compared them after pushing `41cb0b7`. All three raise scope questions and challenge
-standing practice. Record the owner's answers below before dispatching the one 3a top-up.
-No 3b, planning, changes to standing rules or resumption of paused work yet.
+**Next — Step 3a top-up, turn 1. Opus 5.5 (`go` in `claude`)** writes the shared rubric
+and Claude extraction below. All three 3a views committed blind on 12-18, compared after
+`41cb0b7`. The owner approved all five recommendations on 12-18. The conditional pause is
+closed. Read the decisions below alongside `01-scope.md` through the remaining stages.
 
-### Owner call after the blind views
+### Owner decisions after the blind views (2026-12-18)
 
 All three want earlier checks of what reaches the owner, simpler updates, less repeated
 handover work and independent eyes where mistakes cost most. Opus emphasises fixing after
@@ -36,7 +36,7 @@ the fact, Neon enforcing process over product, Codex gaps between component chec
 These can coexist. One consequential split remains over Agora. The three High settings
 are unmatched. These are hypotheses for verification, not findings merged ahead of 3b.
 
-Recommended scope for investigation only, with alternatives. O, N, C refer to the three
+Agreed scope for investigation only, with alternatives. O, N, C refer to the three
 whole views (Opus §3–4, Neon §3, Codex W1–W2 and problems 1–10).
 
 1. **Portfolio (O2, N1, C1).** Include when shared upkeep is worth doing, including deferral
@@ -53,7 +53,7 @@ whole views (Opus §3–4, Neon §3, Codex W1–W2 and problems 1–10).
 4. **Standing choices.** Let 3b compare alternatives to the custom kit and configurator,
    same-go copying, slow tag gate, direct-to-main for UI or high-risk work and rule 11's
    handover thresholds, clear/compact policy and rewrites. Keep all current rules in force
-   until decided at Stage 4. Name any protected choices now. The alternatives range from
+   until decided at Stage 4. No listed choice was protected from review. The alternatives range from
    pinned local copies (C) to packages (O/N), narrower gates (O/N), and independent review
    where warranted (all). Compare against current cost and owner escapes before changing.
 5. **Agora cause.** Keep model attribution open (O10, C2/9). Neon P4 infers a model effect
@@ -66,14 +66,7 @@ tag gate. The 104/129 historical false refusals in S6/B7 concern the retired fau
 Stop hook (`reviews/whole-2026-11-28/step1.md:75,143`), so measure shell-guard separately.
 Manhwara's two health commits cover one pass (C6). Preserve the blind originals.
 
-**After the call**, group overlapping requests once before assigning authors and reviewers.
-Cover delivery, finder, owner-message calibration and matched work (O1/N3/C-T1), refusal
-quality (O2/N2), start reads and overhead (O3/N5), rule adherence (O4), runner reach and
-versions (N4/C-T2), gate cost, yield and recurrence (N1/C-T3). O declines exact historical
-fault totals, N requests them. Use bounds where identities or time cannot be recovered.
-The older-device collection is already queued. Follow the top-up rules below.
-
-### Step 3a — Blind whole views (all three, blind)
+### Step 3a — Blind whole views (closed, original dispatch)
 
 **Blind guard:** Do **not** read `03-whole-<other>.md` until your own `03-whole-<you>.md` is written
 and committed.
@@ -122,12 +115,39 @@ difference between the models alone.
   authored, reviewed and run once as in 2c, added to `02-evidence.md`);
 - Otherwise **Step 3b — Depth + verification + merge**.
 
-### Step 3a top-up (once, if needed; left to Claude by the owner, 12-17)
+### Step 3a top-up (one round, dispatched 12-18)
 
 Scripts are designed from `01-scope.md`, so gaps the clean sheets, outside view, or Codex uncover
 would otherwise have no data. Gaps 3a names get their own extraction scripts — written, reviewed, and
 run once as in 2c, added to `02-evidence.md` — and scope-widening gaps go to the owner first. Only
 then does 3b begin. One top-up, no more (`00-process.md`, *No loops*).
+
+**Grouped requests.** Here O and N numbers refer to the authors' top-up lists, C to T1–T3.
+Reuse the Stage 2 readers where possible. Keep the original baseline data intact.
+
+| Group | Evidence to add | Requests |
+|---|---|---|
+| A | Join first showing, finder, correction, deferral and confirmation to round/screen and revision where possible. Include clean and unmatched cases. Separate resumes from approvals, sample other messages blind, compare like projects, periods and work including Agora and Manhwara from Dec 1. | O1, N3, C-T1 |
+| B | Separate shell and Git refusals, sample justified and false refusals since Nov 28. Measure first reads and opening overhead where observable. Count opportunities and evidence for rules 7, 9, 11, 14 and Stillness. A motion declaration alone proves no breach. | O2–4, N2, N5 |
+| C | Trace declared runners, lint and build gates across stacks to suites and pinned or live inputs. Distinguish references in prose, observed invocations and unresolved calls. Include pointers to existing update and recovery tests for 3b. | N4, C-T2 |
+| D | Identify repeated gate reports, durations and candidate causes of misses. Sample later opportunities for recurrence after gate repairs and lifted or dropped lessons. Distinguish test weakness from real defects. Use bounds where exact identity or time is unknowable. | N1, C-T3 |
+
+**Turns.** Split A/B by source so each CLI is read once with the same definitions. Use
+`scripts/` and synthetic tests first, with a failing case seen before trusting each check.
+No live extraction until reviewed. Each turn updates Next, Files and § Now, commits and pushes.
+
+1. **Opus 5.5** writes the shared A/B definitions, git joins and Claude reader, building on
+   Stage 2 script 3. Leave an explicit input contract and fixtures for Neon.
+2. **Neon** reviews 1, writes the agy reader against the same contract (Stage 2 script 4)
+   and the matched comparison. Keep unmatched strata visible. No historical Codex ranking.
+3. **Codex** reviews 2 and writes C/D from projects and git. Use A/B's observed runner
+   evidence where available. Inspect historical records only, no fault runs.
+4. **Opus 5.5** reviews 3. Resolve blocking points by author under the anti-loop rules.
+   Then dispatch the reviewed scripts for one extraction per source, with the older-device
+   work coordinated through `DEVICES.md` where needed. Keep missing coverage explicit.
+5. Add sanitized aggregates and repo-relative pointers in `data/`, summarize in
+   `02-evidence.md` and independently verify as in 2d before dispatching 3b. Carry the
+   approved questions into depth review even when the data cannot answer them directly.
 
 ### Step 3b — Depth + verification + merge
 
