@@ -1,0 +1,290 @@
+{
+  "source": "agy",
+  "device": "older",
+  "generatedAt": "2026-12-18",
+  "totals": {
+    "conversations": 13,
+    "topLevelSessions": 7,
+    "subagentSessions": 6,
+    "byGroup": {
+      "house": 10,
+      "excluded_project": 0,
+      "non_house": 3,
+      "unknown": 0
+    }
+  },
+  "house": {
+    "sessions": 4,
+    "subagents": {
+      "subagentSessions": 6,
+      "invokeSubagentCalls": 6,
+      "byProject": {
+        "Agora": 6
+      }
+    },
+    "calls": 210,
+    "tokens": {
+      "input": 1932868,
+      "cacheRead": 21572692,
+      "output": 250087,
+      "totalContextTokens": 23505560
+    },
+    "byProject": {
+      "Agora": {
+        "sessions": 3,
+        "subagents": 6,
+        "calls": 208,
+        "ownerMessages": 15,
+        "tokens": {
+          "input": 1918211,
+          "cacheRead": 21561394,
+          "output": 249636
+        },
+        "activeMinutes": 134.7,
+        "context": {
+          "openingMedian": 14078,
+          "openingP90": 14078,
+          "peakMedian": 114565,
+          "peakMax": 180307,
+          "sessionsPast50k": 3,
+          "sessionsPast150k": 1,
+          "sessionsPast200k": 0,
+          "contextWarnings": 8
+        },
+        "byModel": {
+          "gemini-4-neon-high": 208
+        },
+        "hookRefusals": 0,
+        "shellFriction": {
+          "runCommandCalls": 80,
+          "nonZeroExits": 9,
+          "editNotFoundErrors": 0
+        },
+        "subagentInvocations": 6
+      },
+      "house-style": {
+        "sessions": 1,
+        "subagents": 0,
+        "calls": 2,
+        "ownerMessages": 1,
+        "tokens": {
+          "input": 14657,
+          "cacheRead": 11298,
+          "output": 451
+        },
+        "activeMinutes": 0.2,
+        "context": {
+          "openingMedian": 11297,
+          "openingP90": 11297,
+          "peakMedian": 14658,
+          "peakMax": 14658,
+          "sessionsPast50k": 0,
+          "sessionsPast150k": 0,
+          "sessionsPast200k": 0,
+          "contextWarnings": 0
+        },
+        "byModel": {
+          "gemini-4-neon-high": 2
+        },
+        "hookRefusals": 0,
+        "shellFriction": {
+          "runCommandCalls": 0,
+          "nonZeroExits": 0,
+          "editNotFoundErrors": 0
+        },
+        "subagentInvocations": 0
+      }
+    },
+    "byModel": {
+      "gemini-4-neon-high": {
+        "sessions": 4,
+        "subagents": 6,
+        "calls": 210,
+        "tokens": {
+          "input": 1932868,
+          "cacheRead": 21572692,
+          "output": 250087
+        }
+      }
+    },
+    "byMonth": {
+      "2026-12": {
+        "sessions": 4,
+        "subagents": 6,
+        "calls": 210,
+        "tokens": {
+          "input": 1932868,
+          "cacheRead": 21572692,
+          "output": 250087
+        },
+        "ownerMessages": 16
+      }
+    },
+    "byWorkKind": {
+      "coding": {
+        "sessions": 3,
+        "calls": 137,
+        "tokens": {
+          "input": 507313,
+          "cacheRead": 11698064,
+          "output": 125960
+        },
+        "activeMinutes": 112.7
+      },
+      "exploration_read_only": {
+        "sessions": 1,
+        "calls": 2,
+        "tokens": {
+          "input": 14657,
+          "cacheRead": 11298,
+          "output": 451
+        },
+        "activeMinutes": 0.2
+      }
+    },
+    "contextAndHandovers": {
+      "openingMedian": 14078,
+      "openingP90": 14078,
+      "peakMedian": 90523,
+      "peakP90": 114565,
+      "peakMax": 180307,
+      "sessionsPast50k": 3,
+      "sessionsPast150k": 1,
+      "sessionsPast200k": 0,
+      "contextWarnings": 8,
+      "clearCommands": 2,
+      "resumeCommands": 0,
+      "rewindCommands": 0
+    },
+    "timeBucketsMinutes": {
+      "model": 5.8,
+      "tool": 40.7,
+      "owner": 88.5,
+      "away": 42.5
+    },
+    "hookRefusals": {
+      "total": 0,
+      "byRule": {
+        "sedInPlace": 0,
+        "inlineNodeWrite": 0,
+        "inlinePythonWrite": 0,
+        "commitEditmsg": 0,
+        "tailFollow": 0,
+        "other": 0
+      }
+    },
+    "shellFriction": {
+      "runCommandCalls": 80,
+      "nonZeroExits": 9,
+      "byKind": {
+        "psChain": 0,
+        "cmdNotFound": 0,
+        "syntax": 1,
+        "gitHook": 1,
+        "testFail": 4,
+        "other": 3
+      },
+      "editNotFoundErrors": 0
+    },
+    "ownerMessages": {
+      "total": 16,
+      "quotaMentions": 0,
+      "byKind": {
+        "corrections": 0,
+        "asking_again": 0,
+        "re_explaining": 1,
+        "decisions": 2,
+        "approvals": 2,
+        "waiting": 1,
+        "other": 10
+      },
+      "byProject": {
+        "house-style": {
+          "total": 1,
+          "corrections": 0,
+          "asking_again": 0,
+          "re_explaining": 0,
+          "decisions": 0,
+          "approvals": 0,
+          "waiting": 0,
+          "other": 1
+        },
+        "Agora": {
+          "total": 15,
+          "corrections": 0,
+          "asking_again": 0,
+          "re_explaining": 1,
+          "decisions": 2,
+          "approvals": 2,
+          "waiting": 1,
+          "other": 9
+        }
+      },
+      "byMonth": {
+        "2026-12": {
+          "total": 16,
+          "corrections": 0,
+          "asking_again": 0,
+          "re_explaining": 1,
+          "decisions": 2,
+          "approvals": 2,
+          "waiting": 1,
+          "other": 10
+        }
+      },
+      "byRule": {
+        "unmatched": 10,
+        "short_approval": 1,
+        "approval_phrase": 1,
+        "waiting_status": 1,
+        "re_explaining": 1,
+        "decision": 2
+      }
+    },
+    "quotaEvents": {
+      "usageSlashCommands": 8,
+      "logoutSlashCommands": 0,
+      "ownerQuotaMentions": 0,
+      "transcriptQuotaErrors": 0,
+      "cliLogQuotaLines": 8,
+      "usageAndLogoutByMonth": {
+        "2026-12": 8
+      }
+    }
+  },
+  "nonHouseSummary": {
+    "sessions": 3,
+    "subagents": 0,
+    "calls": 32,
+    "tokens": {
+      "input": 162600,
+      "cacheRead": 744810,
+      "output": 41943
+    },
+    "ownerMessagesTotal": 8,
+    "usageSlashCommands": 0,
+    "clearCommands": 0
+  },
+  "historyCrossCheck": {
+    "totalEntries": 38,
+    "prompts": 24,
+    "slashCommands": 14,
+    "bySlashCommand": {
+      "/config": 1,
+      "/clear": 2,
+      "/usage": 8,
+      "/rewind": 1,
+      "/model": 2
+    },
+    "housePrompts": 15,
+    "nonHousePrompts": 9,
+    "transcriptUserInputsHouse": 16
+  },
+  "cliLog": {
+    "present": true,
+    "lines": 218,
+    "quotaLines": 8,
+    "errorLines": 9,
+    "warningLines": 6
+  }
+}
