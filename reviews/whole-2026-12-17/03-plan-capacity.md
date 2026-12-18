@@ -1,7 +1,7 @@
 # Plans: what each gives, what it costs (2026-12-18, Opus 5.5)
 
-Input for S9, S10 and S13, asked by the owner. **A proposal, not yet agreed.** One day's reading on
-the newer device: good for order of size, not for fine differences.
+Input for S9, S10 and S13, asked by the owner. **Agreed 12-18** (the owner's `go`), in
+`01-scope.md` under S9. One day's reading on the newer device: good for order of size, not for fine differences.
 
 ## Method
 
@@ -31,7 +31,17 @@ for Claude and Codex it is assumed. An API dollar is a yardstick, not equal work
 - Others: GLM Lite $18, OpenCode Go $10, Kimi from $15–19. One site's estimates put GLM a little
   above the three providers per dollar. No coding scores could be read for any of them.
 
-## Proposed
+### Read again by `tools/usage.mjs` (12-18, 14:02)
+
+Gemini Pro (one of the two) about $139 a week and $37 for five hours, ChatGPT Plus $109–124 and $18,
+**Claude Pro $227–264** and $29–37. The Claude week in the table is too low: it left out about $13
+from three sessions begun on the second Claude account and gone on with on this one. The status
+line's ledger splits them by time. In one the `/login` is on record, and Claude's own
+`session-owner` still named the old account an hour after it. In the other two the login was made in
+another terminal, so that they followed it is likely, not proven. The high end also holds about $12
+from the desktop app's sessions, whose account no record read here names.
+
+## Agreed
 
 1. Two tables: **fit** (models good enough per kind of work, in order) and **capacity** (accounts,
    price, size, reset). A model change reruns tasks; a plan change edits capacity alone.
@@ -51,7 +61,7 @@ for Claude and Codex it is assumed. An API dollar is a yardstick, not equal work
 - The gap that matters: not every account's usage can be seen now. Each CLI reads only the account
   signed in. Agora is expected to help most here.
 
-Proposed on that, not yet agreed: `tools/usage.mjs` keeps each account's last reading with its time
+Agreed on that (12-18): `tools/usage.mjs` keeps each account's last reading with its time
 and reset, an account not signed in shown as last seen. Stage 4 weighs moving Agora's accounts and
 limit readings (its parts 3 to 5, on part 2's core) ahead of its session screens, as it gives live
 figures for all accounts at once.

@@ -180,7 +180,8 @@ the same:
    by the session's context hook) and the folder. A compiled program, as `agy` kills a status line
    run at 5 s and Node's start is what a stalled device stretches past it. It also keeps `~/.model-router/accounts.jsonl`, the
    account each session ran on and a fingerprint of any key, for the model router (the
-   transcripts name neither all of it); that file stays on the device.
+   transcripts name neither all of it); that file stays on the device. `node tools/usage.mjs` reads
+   it to say what each account's plan has left and about how much it holds.
 3. Merge this into `~/.claude/settings.json`, and change it here when it changes there:
 
    ```json

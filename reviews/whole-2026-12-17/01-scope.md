@@ -59,6 +59,18 @@ Numbered so Stage 2–6 can point at them. Each names the baselines it is judged
   at all. Covers the cost of switching CLIs: a new session re-reads its context and no provider's
   cache carries to another. Covers watching models over time (S13) and a re-check when one changes
   (§ Decisions 2). One CLI-neutral repository contract, with no third copy of the configuration.
+  **Agreed 12-18** (the owner's `go` on `03-plan-capacity.md`, which holds the figures):
+  1. Two tables. **Fit**: the models good enough per kind of work, in order. **Capacity**: accounts,
+     price, size, reset. A model change reruns tasks, a plan change edits capacity alone.
+  2. Models are compared by cost per accepted piece of work, the owner's corrections and redone
+     work included.
+  3. Each new task goes, among the models good enough, to the plan whose room would lapse soonest.
+     A scarce plan is kept for work where its lead is largest. No switch in the middle of a task.
+  4. Before each renewal: what this plan's money buys here, against the best other use of it.
+  5. `tools/usage.mjs` reads every plan's limits and works out the sizes. Each account's last
+     reading is kept on the device and shown as last seen while it is not signed in.
+  6. Stage 4 weighs moving Agora's accounts and limit readings (its parts 3 to 5, on part 2's
+     core) ahead of its session screens.
 - **S10 Roles.** Orchestrator, implementer and tester as one model today, against splits: fresh
   contexts and subagents within one CLI as the cheap form, and cross-model review or testing for
   higher-stakes work. Weighed against coordination cost. The owner's own switching effort can be
