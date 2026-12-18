@@ -1,0 +1,1897 @@
+{
+  "Agora": {
+    "head": "9f0248723a",
+    "roots": {
+      "npm.test": {
+        "declarations": [
+          {
+            "file": "package.json",
+            "line": 6
+          }
+        ],
+        "files": [
+          "tests/helpers.mjs",
+          "tests/kit-parts.mjs",
+          "tests/run.mjs",
+          "tests/screen1-architecture.spec.js",
+          "tests/screen1-content.spec.js",
+          "tests/screen1-layout.spec.js",
+          "tests/screen1-round-b.spec.js",
+          "tests/screen1-state.spec.js",
+          "tests/screen1-workspaces.spec.js",
+          "tests/screen2-dialogs.spec.js",
+          "tests/screen3-overview.spec.js",
+          "tests/screen4-statistics.spec.js",
+          "tests/screen5-settings.spec.js",
+          "ui/house-kit/tools/closing-layout.mjs",
+          "ui/house-kit/tools/serve.mjs"
+        ],
+        "inputs": [
+          {
+            "file": "tests/run.mjs",
+            "line": 19,
+            "type": "pinned",
+            "path": "ui/house-kit/tools/serve.mjs"
+          },
+          {
+            "file": "tests/run.mjs",
+            "line": 115,
+            "type": "pinned",
+            "path": "ui/house-kit/tools/closing-layout.mjs"
+          },
+          {
+            "file": "tests/run.mjs",
+            "line": 125,
+            "type": "live",
+            "path": "checks/tokens.mjs"
+          },
+          {
+            "file": "tests/run.mjs",
+            "line": 138,
+            "type": "live",
+            "path": "checks/align.mjs"
+          },
+          {
+            "file": "tests/run.mjs",
+            "line": 141,
+            "type": "live",
+            "path": "checks/align.mjs"
+          },
+          {
+            "file": "tests/screen3-overview.spec.js",
+            "line": 5,
+            "type": "live",
+            "path": "checks/align.mjs"
+          },
+          {
+            "file": "tests/screen4-statistics.spec.js",
+            "line": 2,
+            "type": "live",
+            "path": "checks/align.mjs"
+          },
+          {
+            "file": "tests/screen5-settings.spec.js",
+            "line": 2,
+            "type": "live",
+            "path": "checks/align.mjs"
+          }
+        ],
+        "unresolved": []
+      },
+      "node.run": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 95
+          }
+        ],
+        "files": [
+          "tests/helpers.mjs",
+          "tests/kit-parts.mjs",
+          "tests/run.mjs",
+          "tests/screen1-architecture.spec.js",
+          "tests/screen1-content.spec.js",
+          "tests/screen1-layout.spec.js",
+          "tests/screen1-round-b.spec.js",
+          "tests/screen1-state.spec.js",
+          "tests/screen1-workspaces.spec.js",
+          "tests/screen2-dialogs.spec.js",
+          "tests/screen3-overview.spec.js",
+          "tests/screen4-statistics.spec.js",
+          "tests/screen5-settings.spec.js",
+          "ui/house-kit/tools/closing-layout.mjs",
+          "ui/house-kit/tools/serve.mjs"
+        ],
+        "inputs": [
+          {
+            "file": "tests/run.mjs",
+            "line": 19,
+            "type": "pinned",
+            "path": "ui/house-kit/tools/serve.mjs"
+          },
+          {
+            "file": "tests/run.mjs",
+            "line": 115,
+            "type": "pinned",
+            "path": "ui/house-kit/tools/closing-layout.mjs"
+          },
+          {
+            "file": "tests/run.mjs",
+            "line": 125,
+            "type": "live",
+            "path": "checks/tokens.mjs"
+          },
+          {
+            "file": "tests/run.mjs",
+            "line": 138,
+            "type": "live",
+            "path": "checks/align.mjs"
+          },
+          {
+            "file": "tests/run.mjs",
+            "line": 141,
+            "type": "live",
+            "path": "checks/align.mjs"
+          },
+          {
+            "file": "tests/screen3-overview.spec.js",
+            "line": 5,
+            "type": "live",
+            "path": "checks/align.mjs"
+          },
+          {
+            "file": "tests/screen4-statistics.spec.js",
+            "line": 2,
+            "type": "live",
+            "path": "checks/align.mjs"
+          },
+          {
+            "file": "tests/screen5-settings.spec.js",
+            "line": 2,
+            "type": "live",
+            "path": "checks/align.mjs"
+          }
+        ],
+        "unresolved": []
+      },
+      "npm.test:pw": {
+        "declarations": [
+          {
+            "file": "package.json",
+            "line": 7
+          }
+        ],
+        "files": [
+          "tests/helpers.mjs",
+          "tests/screen1-architecture.spec.js",
+          "tests/screen1-content.spec.js",
+          "tests/screen1-layout.spec.js",
+          "tests/screen1-round-b.spec.js",
+          "tests/screen1-state.spec.js",
+          "tests/screen1-workspaces.spec.js",
+          "tests/screen2-dialogs.spec.js",
+          "tests/screen3-overview.spec.js",
+          "tests/screen4-statistics.spec.js",
+          "tests/screen5-settings.spec.js"
+        ],
+        "inputs": [
+          {
+            "file": "tests/screen3-overview.spec.js",
+            "line": 5,
+            "type": "live",
+            "path": "checks/align.mjs"
+          },
+          {
+            "file": "tests/screen4-statistics.spec.js",
+            "line": 2,
+            "type": "live",
+            "path": "checks/align.mjs"
+          },
+          {
+            "file": "tests/screen5-settings.spec.js",
+            "line": 2,
+            "type": "live",
+            "path": "checks/align.mjs"
+          }
+        ],
+        "unresolved": []
+      }
+    },
+    "flags": [],
+    "files": {
+      "tests/helpers.mjs": "reachable",
+      "tests/kit-parts.mjs": "reachable",
+      "tests/run.mjs": "reachable",
+      "tests/screen1-architecture.spec.js": "reachable",
+      "tests/screen1-content.spec.js": "reachable",
+      "tests/screen1-layout.spec.js": "reachable",
+      "tests/screen1-round-b.spec.js": "reachable",
+      "tests/screen1-state.spec.js": "reachable",
+      "tests/screen1-workspaces.spec.js": "reachable",
+      "tests/screen2-dialogs.spec.js": "reachable",
+      "tests/screen3-overview.spec.js": "reachable",
+      "tests/screen4-statistics.spec.js": "reachable",
+      "tests/screen5-settings.spec.js": "reachable"
+    },
+    "recovery": [
+      {
+        "topic": "recovery",
+        "file": "tests/kit-parts.mjs",
+        "line": 37
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/screen1-architecture.spec.js",
+        "line": 1547
+      },
+      {
+        "topic": "update",
+        "file": "tests/screen1-architecture.spec.js",
+        "line": 111
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/screen1-content.spec.js",
+        "line": 103
+      },
+      {
+        "topic": "update",
+        "file": "tests/screen1-content.spec.js",
+        "line": 85
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/screen1-layout.spec.js",
+        "line": 171
+      },
+      {
+        "topic": "update",
+        "file": "tests/screen1-layout.spec.js",
+        "line": 157
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/screen1-round-b.spec.js",
+        "line": 182
+      },
+      {
+        "topic": "update",
+        "file": "tests/screen1-round-b.spec.js",
+        "line": 75
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/screen1-workspaces.spec.js",
+        "line": 194
+      },
+      {
+        "topic": "update",
+        "file": "tests/screen1-workspaces.spec.js",
+        "line": 217
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/screen2-dialogs.spec.js",
+        "line": 691
+      },
+      {
+        "topic": "update",
+        "file": "tests/screen2-dialogs.spec.js",
+        "line": 722
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/screen3-overview.spec.js",
+        "line": 99
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/screen4-statistics.spec.js",
+        "line": 337
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/screen5-settings.spec.js",
+        "line": 318
+      }
+    ]
+  },
+  "Manhwara": {
+    "head": "8d2ab7ef48",
+    "roots": {
+      "gradle.build": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 118
+          },
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 134
+          }
+        ],
+        "files": [
+          "core/src/commonTest/kotlin/com/me/manhwara/core/ManhwaraTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/NewsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/browse/AnilistPopularityTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/browse/CatalogueTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/db/MemoryDriverTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/db/MigrationTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/download/DownloadsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/AnilistArtTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/AnilistFactsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/CoversTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/LibraryTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/NewChaptersTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/NoticesTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/ReadingRulesTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/SeriesFactsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/reading/PictureSizeTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/reading/ReaderTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/ArchitectureBoundaryTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/AsuraAccountTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/AsuraSiteTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/RequestLogTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/SiteGateTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/SiteReadersTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistFeedTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistLinksTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistLogTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistMatchTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistPartsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistSideTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncMergeTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncQueueTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncSenderTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncTest.kt",
+          "desktop/src/test/kotlin/com/me/manhwara/desktop/ApiTest.kt",
+          "desktop/src/test/kotlin/com/me/manhwara/desktop/DatabaseTest.kt",
+          "desktop/src/test/kotlin/com/me/manhwara/desktop/InstanceTest.kt",
+          "desktop/src/test/kotlin/com/me/manhwara/desktop/LinksTest.kt",
+          "desktop/src/test/kotlin/com/me/manhwara/desktop/MainHandOverTest.kt",
+          "desktop/src/test/kotlin/com/me/manhwara/desktop/ServerTest.kt",
+          "desktop/src/test/kotlin/com/me/manhwara/desktop/SmallCoverTest.kt",
+          "desktop/src/test/kotlin/com/me/manhwara/desktop/WindowsSecretStoreTest.kt"
+        ],
+        "inputs": [],
+        "unresolved": []
+      },
+      "gradle.jvmTest": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 131
+          }
+        ],
+        "files": [
+          "core/src/commonTest/kotlin/com/me/manhwara/core/ManhwaraTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/NewsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/browse/AnilistPopularityTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/browse/CatalogueTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/db/MemoryDriverTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/db/MigrationTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/download/DownloadsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/AnilistArtTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/AnilistFactsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/CoversTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/LibraryTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/NewChaptersTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/NoticesTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/ReadingRulesTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/SeriesFactsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/reading/PictureSizeTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/reading/ReaderTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/ArchitectureBoundaryTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/AsuraAccountTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/AsuraSiteTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/RequestLogTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/SiteGateTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/SiteReadersTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistFeedTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistLinksTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistLogTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistMatchTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistPartsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistSideTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncMergeTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncQueueTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncSenderTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncTest.kt"
+        ],
+        "inputs": [],
+        "unresolved": []
+      },
+      "gradle.testAndroidHostTest": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 131
+          }
+        ],
+        "files": [
+          "core/src/commonTest/kotlin/com/me/manhwara/core/ManhwaraTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/NewsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/browse/AnilistPopularityTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/browse/CatalogueTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/db/MemoryDriverTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/db/MigrationTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/download/DownloadsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/AnilistArtTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/AnilistFactsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/CoversTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/LibraryTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/NewChaptersTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/NoticesTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/ReadingRulesTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/SeriesFactsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/reading/PictureSizeTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/reading/ReaderTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/ArchitectureBoundaryTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/AsuraAccountTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/AsuraSiteTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/RequestLogTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/SiteGateTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/SiteReadersTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistFeedTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistLinksTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistLogTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistMatchTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistPartsTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistSideTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncMergeTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncQueueTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncSenderTest.kt",
+          "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncTest.kt"
+        ],
+        "inputs": [],
+        "unresolved": []
+      },
+      "gradle.lintDebug": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 630
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "instrument": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 485
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "npm.check": {
+        "declarations": [
+          {
+            "file": "web/package.json",
+            "line": 9
+          }
+        ],
+        "files": [
+          "tools/checks/unused-classes.mjs",
+          "web/house-kit/tools/closing-layout.mjs",
+          "web/scripts/check-boundaries.mjs"
+        ],
+        "inputs": [
+          {
+            "file": "web/package.json",
+            "line": 9,
+            "type": "pinned",
+            "path": "web/house-kit/tools/closing-layout.mjs"
+          }
+        ],
+        "unresolved": []
+      },
+      "npm.build": {
+        "declarations": [
+          {
+            "file": "web/package.json",
+            "line": 10
+          }
+        ],
+        "files": [
+          "tools/checks/unused-classes.mjs",
+          "web/house-kit/tools/closing-layout.mjs",
+          "web/scripts/build.mjs",
+          "web/scripts/check-boundaries.mjs"
+        ],
+        "inputs": [
+          {
+            "file": "web/package.json",
+            "line": 9,
+            "type": "pinned",
+            "path": "web/house-kit/tools/closing-layout.mjs"
+          }
+        ],
+        "unresolved": []
+      },
+      "npm.test": {
+        "declarations": [
+          {
+            "file": "web/package.json",
+            "line": 11
+          }
+        ],
+        "files": [
+          "web/scripts/build.mjs",
+          "web/tests/api-auth.spec.mjs",
+          "web/tests/layers.spec.mjs",
+          "web/tests/patterns.spec.mjs",
+          "web/tests/reader.spec.mjs",
+          "web/tests/screens.spec.mjs"
+        ],
+        "inputs": [],
+        "unresolved": []
+      }
+    },
+    "flags": [
+      {
+        "file": "DEVELOPMENT.md",
+        "line": 118,
+        "name": "warningModeAll"
+      },
+      {
+        "file": "android/build.gradle.kts",
+        "line": 39,
+        "name": "warningsAsErrors"
+      },
+      {
+        "file": "android/build.gradle.kts",
+        "line": 40,
+        "name": "abortOnError"
+      },
+      {
+        "file": "android/build.gradle.kts",
+        "line": 54,
+        "name": "allWarningsAsErrors"
+      },
+      {
+        "file": "core/build.gradle.kts",
+        "line": 11,
+        "name": "allWarningsAsErrors"
+      },
+      {
+        "file": "desktop/build.gradle.kts",
+        "line": 19,
+        "name": "allWarningsAsErrors"
+      },
+      {
+        "file": "web/package.json",
+        "line": 9,
+        "name": "noEmit"
+      },
+      {
+        "file": "web/tsconfig.json",
+        "line": 8,
+        "name": "strict"
+      },
+      {
+        "file": "web/tsconfig.json",
+        "line": 9,
+        "name": "noUnusedLocals"
+      },
+      {
+        "file": "web/tsconfig.json",
+        "line": 10,
+        "name": "noUnusedParameters"
+      },
+      {
+        "file": "web/tsconfig.json",
+        "line": 11,
+        "name": "noFallthroughCasesInSwitch"
+      },
+      {
+        "file": "web/tsconfig.json",
+        "line": 13,
+        "name": "skipLibCheck"
+      }
+    ],
+    "files": {
+      "tools/checks/ab-function-share.mjs": "manual",
+      "tools/checks/account-real.mjs": "manual",
+      "tools/checks/account-served.mjs": "manual",
+      "tools/checks/ahead-reader.sh": "prose",
+      "tools/checks/align.mjs": "prose",
+      "tools/checks/anilist-activity-probe.mjs": "unlinked",
+      "tools/checks/anilist-alias-probe.mjs": "manual",
+      "tools/checks/anilist-calls.mjs": "manual",
+      "tools/checks/anilist-catalogue-match.mjs": "manual",
+      "tools/checks/anilist-cost-probe.mjs": "manual",
+      "tools/checks/anilist-entry.mjs": "manual",
+      "tools/checks/anilist-facts-coverage.mjs": "unlinked",
+      "tools/checks/anilist-facts-shape.mjs": "prose",
+      "tools/checks/anilist-figures-queries.mjs": "manual",
+      "tools/checks/anilist-images.mjs": "manual",
+      "tools/checks/anilist-jump-probe.mjs": "manual",
+      "tools/checks/anilist-merge-probe.mjs": "manual",
+      "tools/checks/anilist-pair-probe.mjs": "prose",
+      "tools/checks/anilist-served.mjs": "manual",
+      "tools/checks/anilist-split-probe.mjs": "manual",
+      "tools/checks/anilist-start-dates.mjs": "manual",
+      "tools/checks/anilist-status-compare.mjs": "prose",
+      "tools/checks/anilist-tags-shape.mjs": "prose",
+      "tools/checks/anilist-titles.mjs": "manual",
+      "tools/checks/api-profile.mjs": "prose",
+      "tools/checks/api-shapes.mjs": "unlinked",
+      "tools/checks/atsu-marks.mjs": "prose",
+      "tools/checks/atsu.mjs": "prose",
+      "tools/checks/b1-looks.mjs": "unlinked",
+      "tools/checks/b2-looks.mjs": "unlinked",
+      "tools/checks/b9-looks.mjs": "manual",
+      "tools/checks/back-and-forth.mjs": "unlinked",
+      "tools/checks/banner-looks.mjs": "manual",
+      "tools/checks/browser-memory.ps1": "unlinked",
+      "tools/checks/card-try.mjs": "unlinked",
+      "tools/checks/carry-bar.mjs": "prose",
+      "tools/checks/carry-bell.mjs": "unlinked",
+      "tools/checks/carry-compare.mjs": "prose",
+      "tools/checks/carry-downloads-acts.mjs": "prose",
+      "tools/checks/carry-downloads-bin.mjs": "prose",
+      "tools/checks/carry-fault-looks.mjs": "prose",
+      "tools/checks/carry-fault-served.mjs": "prose",
+      "tools/checks/carry-h8-fixes.mjs": "manual",
+      "tools/checks/carry-h8-installed.sh": "prose",
+      "tools/checks/carry-h8-parts.mjs": "manual",
+      "tools/checks/carry-h8-rerun.mjs": "manual",
+      "tools/checks/carry-likeness.mjs": "manual",
+      "tools/checks/carry-login.mjs": "prose",
+      "tools/checks/carry-motion.mjs": "prose",
+      "tools/checks/carry-reader-notes.mjs": "prose",
+      "tools/checks/carry-reader.mjs": "prose",
+      "tools/checks/carry-search-acts.mjs": "unlinked",
+      "tools/checks/carry-search-cover-titles.mjs": "unlinked",
+      "tools/checks/carry-search-covers.mjs": "unlinked",
+      "tools/checks/carry-search-enter.mjs": "unlinked",
+      "tools/checks/carry-search-error.mjs": "unlinked",
+      "tools/checks/carry-search-menus.mjs": "unlinked",
+      "tools/checks/carry-search-more-tags.mjs": "unlinked",
+      "tools/checks/carry-search-rows.mjs": "unlinked",
+      "tools/checks/carry-search-tools.mjs": "unlinked",
+      "tools/checks/carry-search.mjs": "unlinked",
+      "tools/checks/carry-series-box-show.mjs": "prose",
+      "tools/checks/carry-series-chapters.mjs": "prose",
+      "tools/checks/carry-series-tick-cost.mjs": "prose",
+      "tools/checks/carry-series.mjs": "unlinked",
+      "tools/checks/carry-shelves.mjs": "prose",
+      "tools/checks/carry-sliders.mjs": "unlinked",
+      "tools/checks/carry-status-cut.mjs": "prose",
+      "tools/checks/carry-status.mjs": "prose",
+      "tools/checks/carry-sync.mjs": "prose",
+      "tools/checks/carry-three-states.mjs": "prose",
+      "tools/checks/catalogue-page.mjs": "manual",
+      "tools/checks/chapter-check.mjs": "manual",
+      "tools/checks/chapter-grey.mjs": "manual",
+      "tools/checks/chapter-numbers.mjs": "manual",
+      "tools/checks/chapters.mjs": "prose",
+      "tools/checks/closing-bell.mjs": "unlinked",
+      "tools/checks/comments-served.mjs": "manual",
+      "tools/checks/compare-flip.mjs": "prose",
+      "tools/checks/compare-serves.mjs": "prose",
+      "tools/checks/composer.mjs": "prose",
+      "tools/checks/continue-reading.mjs": "prose",
+      "tools/checks/copy-reset.mjs": "manual",
+      "tools/checks/core-tests-repeat.ps1": "prose",
+      "tools/checks/cover-scroll.mjs": "manual",
+      "tools/checks/cover-swap.mjs": "manual",
+      "tools/checks/cover-timeline.mjs": "prose",
+      "tools/checks/cover-watch-report.mjs": "unlinked",
+      "tools/checks/cover-watch.js": "unlinked",
+      "tools/checks/css-pairs.sh": "prose",
+      "tools/checks/css-rows-looks.mjs": "prose",
+      "tools/checks/dead-selectors.mjs": "manual",
+      "tools/checks/delete-while-open.mjs": "manual",
+      "tools/checks/description.mjs": "manual",
+      "tools/checks/desktop-key.mjs": "prose",
+      "tools/checks/display-states.mjs": "manual",
+      "tools/checks/downloads-back-probe.mjs": "prose",
+      "tools/checks/downloads-served.mjs": "manual",
+      "tools/checks/downloads-snapshot.mjs": "manual",
+      "tools/checks/downloads.mjs": "prose",
+      "tools/checks/empty-frames.mjs": "unlinked",
+      "tools/checks/every-move.mjs": "manual",
+      "tools/checks/facts-served.mjs": "manual",
+      "tools/checks/figures-due.mjs": "prose",
+      "tools/checks/flick-play.mjs": "prose",
+      "tools/checks/focus-ring.mjs": "unlinked",
+      "tools/checks/font-loads.mjs": "manual",
+      "tools/checks/frame-gaps.mjs": "prose",
+      "tools/checks/frames-served.mjs": "manual",
+      "tools/checks/glyphs.mjs": "prose",
+      "tools/checks/gpu-info.js": "unlinked",
+      "tools/checks/gpu-tasks.mjs": "prose",
+      "tools/checks/handle-cursor.mjs": "prose",
+      "tools/checks/head-frames.mjs": "unlinked",
+      "tools/checks/held-decodes.mjs": "prose",
+      "tools/checks/held-nodes.mjs": "manual",
+      "tools/checks/hold-work.mjs": "prose",
+      "tools/checks/home-open.mjs": "prose",
+      "tools/checks/home-trending.mjs": "prose",
+      "tools/checks/homes.mjs": "prose",
+      "tools/checks/icon-looks.mjs": "prose",
+      "tools/checks/icon-served.mjs": "prose",
+      "tools/checks/invented-cover.mjs": "unlinked",
+      "tools/checks/keeper-ab.sh": "prose",
+      "tools/checks/kept-listing.mjs": "prose",
+      "tools/checks/key-to-browser.mjs": "manual",
+      "tools/checks/kit-danger-hover.mjs": "prose",
+      "tools/checks/large-kept.mjs": "prose",
+      "tools/checks/late-moves.mjs": "unlinked",
+      "tools/checks/layer-steps-served.mjs": "prose",
+      "tools/checks/letgo-marks.mjs": "prose",
+      "tools/checks/library-dialog.mjs": "unlinked",
+      "tools/checks/library-fill-cost.mjs": "prose",
+      "tools/checks/library-kit.mjs": "prose",
+      "tools/checks/library-rows.mjs": "prose",
+      "tools/checks/library-served.mjs": "manual",
+      "tools/checks/light-probe.mjs": "prose",
+      "tools/checks/links-looks.mjs": "prose",
+      "tools/checks/links-served.mjs": "prose",
+      "tools/checks/list-ab.sh": "prose",
+      "tools/checks/list-cost.mjs": "prose",
+      "tools/checks/list-fill.mjs": "prose",
+      "tools/checks/list-flick.mjs": "prose",
+      "tools/checks/list-scroll-profile.mjs": "prose",
+      "tools/checks/load-profile.mjs": "prose",
+      "tools/checks/m1-looks.mjs": "manual",
+      "tools/checks/menu-pick-address.mjs": "unlinked",
+      "tools/checks/merge-shown.mjs": "manual",
+      "tools/checks/merge-span.mjs": "unlinked",
+      "tools/checks/merged-turns.mjs": "prose",
+      "tools/checks/middles-origin.mjs": "prose",
+      "tools/checks/move-answer.mjs": "unlinked",
+      "tools/checks/movement-detached.mjs": "manual",
+      "tools/checks/movement-recording.mjs": "prose",
+      "tools/checks/movement-watch.js": "prose",
+      "tools/checks/movement.mjs": "prose",
+      "tools/checks/names-served.mjs": "unlinked",
+      "tools/checks/news-line-cost.mjs": "prose",
+      "tools/checks/next-label.mjs": "unlinked",
+      "tools/checks/node-retainers.mjs": "prose",
+      "tools/checks/notices-served.mjs": "prose",
+      "tools/checks/open-reader.mjs": "prose",
+      "tools/checks/os-wheel.ps1": "unlinked",
+      "tools/checks/owner-flicks.mjs": "unlinked",
+      "tools/checks/owner-replay.mjs": "manual",
+      "tools/checks/owner-scroll-copy.mjs": "unlinked",
+      "tools/checks/owner-scroll.mjs": "prose",
+      "tools/checks/page-content-pulls.mjs": "prose",
+      "tools/checks/page-serve.mjs": "prose",
+      "tools/checks/page-trial.sh": "prose",
+      "tools/checks/paging-sample.ps1": "prose",
+      "tools/checks/paint-ahead.mjs": "prose",
+      "tools/checks/paint-cost.mjs": "prose",
+      "tools/checks/panel-looks.mjs": "unlinked",
+      "tools/checks/pc-busy.mjs": "unlinked",
+      "tools/checks/picture-load.mjs": "prose",
+      "tools/checks/pixel-diff.mjs": "prose",
+      "tools/checks/png-crop.mjs": "unlinked",
+      "tools/checks/popular-order.mjs": "manual",
+      "tools/checks/probe-dom.mjs": "prose",
+      "tools/checks/probes/proto-outline.js": "prose",
+      "tools/checks/probes/reader-outline.js": "unlinked",
+      "tools/checks/probes/settings-tabs.js": "unlinked",
+      "tools/checks/probes/smart-reopen.js": "unlinked",
+      "tools/checks/probes/smart-rows.js": "unlinked",
+      "tools/checks/probes/smart-trace.js": "unlinked",
+      "tools/checks/probes/stand-in-heights.js": "prose",
+      "tools/checks/probes/stand-in-search.js": "prose",
+      "tools/checks/proto-panel.mjs": "unlinked",
+      "tools/checks/proto-served.mjs": "prose",
+      "tools/checks/quick-reopen.mjs": "manual",
+      "tools/checks/rating-boxes.mjs": "unlinked",
+      "tools/checks/reader-clicks.mjs": "prose",
+      "tools/checks/reader-gaps-served.mjs": "prose",
+      "tools/checks/reader-gaps.mjs": "prose",
+      "tools/checks/reader-served.mjs": "prose",
+      "tools/checks/record-gap.mjs": "unlinked",
+      "tools/checks/recorded-reach.mjs": "prose",
+      "tools/checks/redraw-misses.mjs": "prose",
+      "tools/checks/refused-time.mjs": "prose",
+      "tools/checks/reload-pictures-ab.sh": "prose",
+      "tools/checks/reload-pictures-cards.mjs": "prose",
+      "tools/checks/reload-pictures.mjs": "manual",
+      "tools/checks/replay-pairs.sh": "prose",
+      "tools/checks/replays.sh": "unlinked",
+      "tools/checks/request-log.mjs": "prose",
+      "tools/checks/rest-events.mjs": "prose",
+      "tools/checks/restart-scroll.mjs": "prose",
+      "tools/checks/restyles.mjs": "prose",
+      "tools/checks/return-watch.js": "prose",
+      "tools/checks/round44-state.mjs": "prose",
+      "tools/checks/row-sharpness.mjs": "prose",
+      "tools/checks/same-look.mjs": "prose",
+      "tools/checks/screen-fonts.mjs": "manual",
+      "tools/checks/screen-on.ps1": "prose",
+      "tools/checks/screen-rate.ps1": "prose",
+      "tools/checks/screen-width-page.mjs": "unlinked",
+      "tools/checks/screen-width-served.mjs": "prose",
+      "tools/checks/screens-tour.mjs": "unlinked",
+      "tools/checks/scroll-input.mjs": "prose",
+      "tools/checks/scroll-receive.mjs": "prose",
+      "tools/checks/scroll-requests.mjs": "prose",
+      "tools/checks/scroll-thread.mjs": "prose",
+      "tools/checks/scroll-watch.js": "prose",
+      "tools/checks/scroll.mjs": "prose",
+      "tools/checks/scrollbar-drag.mjs": "unlinked",
+      "tools/checks/scrollbar-frames.mjs": "prose",
+      "tools/checks/seam-frames.mjs": "unlinked",
+      "tools/checks/search-card-line.mjs": "unlinked",
+      "tools/checks/search-first-view.mjs": "unlinked",
+      "tools/checks/search-frames.mjs": "prose",
+      "tools/checks/search-shape.mjs": "prose",
+      "tools/checks/see-all-ab.sh": "prose",
+      "tools/checks/series-kit.mjs": "prose",
+      "tools/checks/series-missed.mjs": "prose",
+      "tools/checks/series-parts.mjs": "prose",
+      "tools/checks/series-read-timing.mjs": "prose",
+      "tools/checks/series-reload-covers.mjs": "prose",
+      "tools/checks/series-served.mjs": "manual",
+      "tools/checks/series-show-profile.mjs": "prose",
+      "tools/checks/served-parts.mjs": "manual",
+      "tools/checks/settings-served.mjs": "manual",
+      "tools/checks/settings-tabs.mjs": "prose",
+      "tools/checks/side-by-side.mjs": "prose",
+      "tools/checks/site-requests.mjs": "prose",
+      "tools/checks/stand-in-cost.mjs": "manual",
+      "tools/checks/stand-in-light.mjs": "prose",
+      "tools/checks/sweep-profiles.mjs": "manual",
+      "tools/checks/sync-served.mjs": "manual",
+      "tools/checks/sync-try.mjs": "manual",
+      "tools/checks/sync.mjs": "prose",
+      "tools/checks/tags-count.mjs": "manual",
+      "tools/checks/tall-pages.mjs": "prose",
+      "tools/checks/temp-profile-try.mjs": "prose",
+      "tools/checks/temp-profile.mjs": "prose",
+      "tools/checks/terminal-aside.ps1": "prose",
+      "tools/checks/trace-events.mjs": "prose",
+      "tools/checks/trace-window.mjs": "prose",
+      "tools/checks/undefined-names.sh": "prose",
+      "tools/checks/unmatched-elsewhere.mjs": "prose",
+      "tools/checks/unrastered.mjs": "unlinked",
+      "tools/checks/unused-classes.mjs": "reachable",
+      "tools/checks/updates.mjs": "prose",
+      "tools/checks/video-frames.mjs": "prose",
+      "tools/checks/warm-up.mjs": "manual",
+      "tools/feasibility/block-probe.selftest.mjs": "manual",
+      "tools/feasibility/har-report.selftest.mjs": "manual",
+      "tools/feasibility/site-pages.selftest.mjs": "manual",
+      "web/tests/api-auth.spec.mjs": "reachable",
+      "web/tests/layers.spec.mjs": "reachable",
+      "web/tests/patterns.spec.mjs": "reachable",
+      "web/tests/reader.spec.mjs": "reachable",
+      "web/tests/screens.spec.mjs": "reachable",
+      "core/src/commonTest/kotlin/com/me/manhwara/core/ManhwaraTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/NewsTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/browse/AnilistPopularityTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/browse/CatalogueTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/db/MemoryDriverTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/db/MigrationTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/download/DownloadsTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/AnilistArtTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/AnilistFactsTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/CoversTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/LibraryTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/NewChaptersTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/NoticesTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/ReadingRulesTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/library/SeriesFactsTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/reading/PictureSizeTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/reading/ReaderTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/ArchitectureBoundaryTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/AsuraAccountTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/AsuraSiteTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/RequestLogTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/SiteGateTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/site/SiteReadersTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistFeedTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistLinksTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistLogTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistMatchTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistPartsTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistSideTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncMergeTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncQueueTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncSenderTest.kt": "reachable",
+      "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/SyncTest.kt": "reachable",
+      "desktop/src/test/kotlin/com/me/manhwara/desktop/ApiTest.kt": "reachable",
+      "desktop/src/test/kotlin/com/me/manhwara/desktop/DatabaseTest.kt": "reachable",
+      "desktop/src/test/kotlin/com/me/manhwara/desktop/InstanceTest.kt": "reachable",
+      "desktop/src/test/kotlin/com/me/manhwara/desktop/LinksTest.kt": "reachable",
+      "desktop/src/test/kotlin/com/me/manhwara/desktop/MainHandOverTest.kt": "reachable",
+      "desktop/src/test/kotlin/com/me/manhwara/desktop/ServerTest.kt": "reachable",
+      "desktop/src/test/kotlin/com/me/manhwara/desktop/SmallCoverTest.kt": "reachable",
+      "desktop/src/test/kotlin/com/me/manhwara/desktop/WindowsSecretStoreTest.kt": "reachable"
+    },
+    "recovery": [
+      {
+        "topic": "recovery",
+        "file": "tools/checks/carry-shelves.mjs",
+        "line": 4
+      },
+      {
+        "topic": "recovery",
+        "file": "tools/checks/notices-served.mjs",
+        "line": 244
+      },
+      {
+        "topic": "recovery",
+        "file": "tools/checks/page-trial.sh",
+        "line": 6
+      },
+      {
+        "topic": "recovery",
+        "file": "tools/checks/reader-gaps-served.mjs",
+        "line": 8
+      },
+      {
+        "topic": "recovery",
+        "file": "tools/checks/reader-gaps.mjs",
+        "line": 191
+      },
+      {
+        "topic": "recovery",
+        "file": "tools/checks/round44-state.mjs",
+        "line": 154
+      },
+      {
+        "topic": "recovery",
+        "file": "tools/checks/settings-served.mjs",
+        "line": 264
+      },
+      {
+        "topic": "recovery",
+        "file": "tools/checks/settings-tabs.mjs",
+        "line": 2
+      },
+      {
+        "topic": "recovery",
+        "file": "tools/checks/terminal-aside.ps1",
+        "line": 4
+      },
+      {
+        "topic": "recovery",
+        "file": "tools/feasibility/block-probe.selftest.mjs",
+        "line": 180
+      },
+      {
+        "topic": "recovery",
+        "file": "web/tests/screens.spec.mjs",
+        "line": 514
+      },
+      {
+        "topic": "update",
+        "file": "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/db/MigrationTest.kt",
+        "line": 23
+      },
+      {
+        "topic": "update",
+        "file": "core/src/jvmSharedTest/kotlin/com/me/manhwara/core/sync/AnilistFeedTest.kt",
+        "line": 41
+      },
+      {
+        "topic": "recovery",
+        "file": "desktop/src/test/kotlin/com/me/manhwara/desktop/DatabaseTest.kt",
+        "line": 135
+      },
+      {
+        "topic": "update",
+        "file": "desktop/src/test/kotlin/com/me/manhwara/desktop/DatabaseTest.kt",
+        "line": 159
+      }
+    ]
+  },
+  "Novara": {
+    "head": "28722050e4",
+    "roots": {
+      "pytest": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 23
+          }
+        ],
+        "files": [
+          "tests/test_chikari.py",
+          "tests/test_cleaning.py",
+          "tests/test_epub.py",
+          "tests/test_http.py",
+          "tests/test_images.py",
+          "tests/test_jobs.py",
+          "tests/test_profiles.py",
+          "tests/test_routes.py",
+          "tests/test_selection.py",
+          "tests/test_titles.py"
+        ],
+        "inputs": [],
+        "unresolved": []
+      }
+    },
+    "flags": [],
+    "files": {
+      "tests/test_chikari.py": "reachable",
+      "tests/test_cleaning.py": "reachable",
+      "tests/test_epub.py": "reachable",
+      "tests/test_http.py": "reachable",
+      "tests/test_images.py": "reachable",
+      "tests/test_jobs.py": "reachable",
+      "tests/test_profiles.py": "reachable",
+      "tests/test_routes.py": "reachable",
+      "tests/test_selection.py": "reachable",
+      "tests/test_titles.py": "reachable"
+    },
+    "recovery": [
+      {
+        "topic": "recovery",
+        "file": "tests/test_cleaning.py",
+        "line": 265
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/test_jobs.py",
+        "line": 338
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/test_profiles.py",
+        "line": 47
+      },
+      {
+        "topic": "update",
+        "file": "tests/test_profiles.py",
+        "line": 106
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/test_routes.py",
+        "line": 129
+      },
+      {
+        "topic": "recovery",
+        "file": "tests/test_titles.py",
+        "line": 164
+      }
+    ]
+  },
+  "Prospera": {
+    "head": "d1cd8e7eaf",
+    "roots": {
+      "gradle.assembleDebug": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 38
+          },
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 175
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "gradle.testDebugUnitTest": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 39
+          }
+        ],
+        "files": [
+          "app/src/test/java/com/me/prospera/bank/FetchReportTest.kt",
+          "app/src/test/java/com/me/prospera/domain/AccountFormTest.kt",
+          "app/src/test/java/com/me/prospera/domain/AccountRulesTest.kt",
+          "app/src/test/java/com/me/prospera/domain/BackupTest.kt",
+          "app/src/test/java/com/me/prospera/domain/BankAccountsTest.kt",
+          "app/src/test/java/com/me/prospera/domain/BankImportTest.kt",
+          "app/src/test/java/com/me/prospera/domain/BelongingsTest.kt",
+          "app/src/test/java/com/me/prospera/domain/BookingTest.kt",
+          "app/src/test/java/com/me/prospera/domain/CashTest.kt",
+          "app/src/test/java/com/me/prospera/domain/CategoryTreeTest.kt",
+          "app/src/test/java/com/me/prospera/domain/DefaultCategoriesTest.kt",
+          "app/src/test/java/com/me/prospera/domain/EntriesTest.kt",
+          "app/src/test/java/com/me/prospera/domain/HoldingsTest.kt",
+          "app/src/test/java/com/me/prospera/domain/KitTest.kt",
+          "app/src/test/java/com/me/prospera/domain/LockDelayTest.kt",
+          "app/src/test/java/com/me/prospera/domain/MatchingTest.kt",
+          "app/src/test/java/com/me/prospera/domain/OverviewTest.kt",
+          "app/src/test/java/com/me/prospera/domain/PricesTest.kt",
+          "app/src/test/java/com/me/prospera/domain/QuantityTest.kt",
+          "app/src/test/java/com/me/prospera/domain/RecurringTest.kt",
+          "app/src/test/java/com/me/prospera/domain/RefundsTest.kt",
+          "app/src/test/java/com/me/prospera/domain/ReportsTest.kt",
+          "app/src/test/java/com/me/prospera/domain/TransactionRulesTest.kt",
+          "app/src/test/java/com/me/prospera/domain/theme/AppAnimationsTest.kt",
+          "app/src/test/java/com/me/prospera/domain/theme/AppThemeTest.kt",
+          "app/src/test/java/com/me/prospera/fints/BanksTest.kt",
+          "app/src/test/java/com/me/prospera/fints/CamtTest.kt",
+          "app/src/test/java/com/me/prospera/fints/FintsClientTest.kt",
+          "app/src/test/java/com/me/prospera/fints/MessagesTest.kt",
+          "app/src/test/java/com/me/prospera/fints/ResponsesTest.kt",
+          "app/src/test/java/com/me/prospera/fints/SyntaxTest.kt",
+          "app/src/test/java/com/me/prospera/ui/PickerTest.kt"
+        ],
+        "inputs": [],
+        "unresolved": []
+      },
+      "gradle.lintDebug": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 425
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "instrument": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 56
+          }
+        ],
+        "files": [
+          "app/src/androidTest/java/com/me/prospera/data/AccountsTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/AssignmentTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/AutoPayeesTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/BackupRoundTripTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/BelongingsTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/CategoriesTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/ConnectionsTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/DefaultCategoriesTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/EntriesTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/MigrationTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/PricesTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/RecurringTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/RefundsTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/SecuritiesTest.kt",
+          "app/src/androidTest/java/com/me/prospera/data/TypedBookingTest.kt"
+        ],
+        "inputs": [],
+        "unresolved": []
+      }
+    },
+    "flags": [],
+    "files": {
+      "app/src/androidTest/java/com/me/prospera/data/AccountsTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/AssignmentTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/AutoPayeesTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/BackupRoundTripTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/BelongingsTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/CategoriesTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/ConnectionsTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/DefaultCategoriesTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/EntriesTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/MigrationTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/PricesTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/RecurringTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/RefundsTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/SecuritiesTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/prospera/data/TypedBookingTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/bank/FetchReportTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/AccountFormTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/AccountRulesTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/BackupTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/BankAccountsTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/BankImportTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/BelongingsTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/BookingTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/CashTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/CategoryTreeTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/DefaultCategoriesTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/EntriesTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/HoldingsTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/KitTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/LockDelayTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/MatchingTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/OverviewTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/PricesTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/QuantityTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/RecurringTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/RefundsTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/ReportsTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/TransactionRulesTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/theme/AppAnimationsTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/domain/theme/AppThemeTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/fints/BanksTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/fints/CamtTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/fints/FintsClientTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/fints/MessagesTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/fints/ResponsesTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/fints/SyntaxTest.kt": "reachable",
+      "app/src/test/java/com/me/prospera/ui/PickerTest.kt": "reachable"
+    },
+    "recovery": [
+      {
+        "topic": "recovery",
+        "file": "app/src/androidTest/java/com/me/prospera/data/BackupRoundTripTest.kt",
+        "line": 5
+      },
+      {
+        "topic": "update",
+        "file": "app/src/androidTest/java/com/me/prospera/data/BackupRoundTripTest.kt",
+        "line": 80
+      },
+      {
+        "topic": "update",
+        "file": "app/src/androidTest/java/com/me/prospera/data/DefaultCategoriesTest.kt",
+        "line": 23
+      },
+      {
+        "topic": "recovery",
+        "file": "app/src/androidTest/java/com/me/prospera/data/MigrationTest.kt",
+        "line": 198
+      },
+      {
+        "topic": "update",
+        "file": "app/src/androidTest/java/com/me/prospera/data/MigrationTest.kt",
+        "line": 25
+      },
+      {
+        "topic": "recovery",
+        "file": "app/src/test/java/com/me/prospera/domain/BackupTest.kt",
+        "line": 15
+      },
+      {
+        "topic": "update",
+        "file": "app/src/test/java/com/me/prospera/domain/BackupTest.kt",
+        "line": 128
+      }
+    ]
+  },
+  "Sonora": {
+    "head": "e60d8cf154",
+    "roots": {
+      "gradle.assembleDebug": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 37
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "gradle.testDebugUnitTest": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 39
+          }
+        ],
+        "files": [
+          "app/src/test/java/com/me/sonora/ExampleUnitTest.kt",
+          "app/src/test/java/com/me/sonora/data/BookmarkSnippetTest.kt",
+          "app/src/test/java/com/me/sonora/data/ControlsPinnedColumnTest.kt",
+          "app/src/test/java/com/me/sonora/data/DefaultTextRulesTest.kt",
+          "app/src/test/java/com/me/sonora/data/DocumentRepositoryTest.kt",
+          "app/src/test/java/com/me/sonora/data/FollowSpokenLineTest.kt",
+          "app/src/test/java/com/me/sonora/data/KeepVoicePauseColumnTest.kt",
+          "app/src/test/java/com/me/sonora/data/LibraryProgressTest.kt",
+          "app/src/test/java/com/me/sonora/data/LibraryViewTest.kt",
+          "app/src/test/java/com/me/sonora/data/ListenElsewhereColumnTest.kt",
+          "app/src/test/java/com/me/sonora/data/ListenTokenKeptTest.kt",
+          "app/src/test/java/com/me/sonora/data/OnboardingSeenTest.kt",
+          "app/src/test/java/com/me/sonora/data/ParagraphIndentTest.kt",
+          "app/src/test/java/com/me/sonora/data/TextRuleResolveTest.kt",
+          "app/src/test/java/com/me/sonora/data/TimeLeftScopeColumnTest.kt",
+          "app/src/test/java/com/me/sonora/data/VoiceSpeedColumnTest.kt",
+          "app/src/test/java/com/me/sonora/data/VolumeImagesTest.kt",
+          "app/src/test/java/com/me/sonora/data/VolumeStatsColumnTest.kt",
+          "app/src/test/java/com/me/sonora/domain/audio/PcmFormatTest.kt",
+          "app/src/test/java/com/me/sonora/domain/audio/WebSocketTest.kt",
+          "app/src/test/java/com/me/sonora/domain/listening/ListenTokenTest.kt",
+          "app/src/test/java/com/me/sonora/domain/listening/ListeningBookmarksTest.kt",
+          "app/src/test/java/com/me/sonora/domain/listening/ListeningCommandTest.kt",
+          "app/src/test/java/com/me/sonora/domain/listening/ListeningJsonTest.kt",
+          "app/src/test/java/com/me/sonora/domain/listening/ListeningPicturesTest.kt",
+          "app/src/test/java/com/me/sonora/domain/listening/ListeningViewTest.kt",
+          "app/src/test/java/com/me/sonora/domain/listening/MarkTimelineTest.kt",
+          "app/src/test/java/com/me/sonora/domain/reader/BookmarkPlaceTest.kt",
+          "app/src/test/java/com/me/sonora/domain/reader/ReaderDocumentTest.kt",
+          "app/src/test/java/com/me/sonora/domain/reader/TimeLeftTest.kt",
+          "app/src/test/java/com/me/sonora/domain/speech/ClauseSplitTest.kt",
+          "app/src/test/java/com/me/sonora/domain/speech/ReadingAloudDefaultsTest.kt",
+          "app/src/test/java/com/me/sonora/domain/speech/SentenceSplitTest.kt",
+          "app/src/test/java/com/me/sonora/domain/speech/SpeechEstimateSizeTest.kt",
+          "app/src/test/java/com/me/sonora/domain/speech/SpeechEstimateTest.kt",
+          "app/src/test/java/com/me/sonora/domain/speech/SpeechPlanTest.kt",
+          "app/src/test/java/com/me/sonora/domain/speech/VoiceCatalogTest.kt",
+          "app/src/test/java/com/me/sonora/domain/speech/VoiceSpeedTest.kt",
+          "app/src/test/java/com/me/sonora/domain/stats/BooksReadTest.kt",
+          "app/src/test/java/com/me/sonora/domain/stats/StatsDurationTest.kt",
+          "app/src/test/java/com/me/sonora/domain/stats/StatsFingerprintTest.kt",
+          "app/src/test/java/com/me/sonora/domain/stats/StatsTotalsTest.kt",
+          "app/src/test/java/com/me/sonora/domain/stats/VolumeStatsTest.kt",
+          "app/src/test/java/com/me/sonora/domain/theme/AppAnimationsTest.kt",
+          "app/src/test/java/com/me/sonora/domain/theme/AppThemeTest.kt",
+          "app/src/test/java/com/me/sonora/extract/PdfChapterSplitTest.kt",
+          "app/src/test/java/com/me/sonora/extract/PdfLayoutTest.kt",
+          "app/src/test/java/com/me/sonora/extract/PdfPageJoinTest.kt",
+          "app/src/test/java/com/me/sonora/playback/AudioFocusPolicyTest.kt",
+          "app/src/test/java/com/me/sonora/playback/AudioStreamMarkTest.kt",
+          "app/src/test/java/com/me/sonora/playback/AudioStreamOrderTest.kt",
+          "app/src/test/java/com/me/sonora/playback/AudioStreamRangeTest.kt",
+          "app/src/test/java/com/me/sonora/playback/AudioStreamSpokenTest.kt",
+          "app/src/test/java/com/me/sonora/playback/AudioStreamTest.kt",
+          "app/src/test/java/com/me/sonora/playback/AudioStreamTrimTest.kt",
+          "app/src/test/java/com/me/sonora/playback/PageWriterTest.kt",
+          "app/src/test/java/com/me/sonora/playback/PhonePlaybackTest.kt",
+          "app/src/test/java/com/me/sonora/playback/PlaybackStateStartingOverTest.kt",
+          "app/src/test/java/com/me/sonora/playback/SleepTimerTest.kt",
+          "app/src/test/java/com/me/sonora/playback/SpeechControllerTest.kt",
+          "app/src/test/java/com/me/sonora/playback/SpeechEstimateAgreesWithTheQueueTest.kt",
+          "app/src/test/java/com/me/sonora/playback/SpeechTimingTest.kt",
+          "app/src/test/java/com/me/sonora/playback/TrailingQuietTest.kt",
+          "app/src/test/java/com/me/sonora/text/DisplayRulesTest.kt",
+          "app/src/test/java/com/me/sonora/text/SpeechEditsTest.kt",
+          "app/src/test/java/com/me/sonora/ui/components/SettingSliderTest.kt",
+          "app/src/test/java/com/me/sonora/ui/reader/ReaderFollowTest.kt",
+          "app/src/test/java/com/me/sonora/ui/reader/ReaderZoomTest.kt",
+          "app/src/test/java/com/me/sonora/ui/reader/SheetScrollTest.kt"
+        ],
+        "inputs": [],
+        "unresolved": []
+      },
+      "gradle.lintDebug": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 773
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "instrument": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 59
+          }
+        ],
+        "files": [
+          "app/src/androidTest/java/com/me/sonora/ExampleInstrumentedTest.kt",
+          "app/src/androidTest/java/com/me/sonora/data/BookmarkDaoTest.kt",
+          "app/src/androidTest/java/com/me/sonora/domain/speech/SpeechEstimateProbe.kt",
+          "app/src/androidTest/java/com/me/sonora/extract/PdfExtractionProbe.kt",
+          "app/src/androidTest/java/com/me/sonora/speech/SynthesisSupplyProbe.kt"
+        ],
+        "inputs": [],
+        "unresolved": []
+      }
+    },
+    "flags": [],
+    "files": {
+      "app/src/androidTest/java/com/me/sonora/ExampleInstrumentedTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/sonora/data/BookmarkDaoTest.kt": "reachable",
+      "app/src/androidTest/java/com/me/sonora/domain/speech/SpeechEstimateProbe.kt": "reachable",
+      "app/src/androidTest/java/com/me/sonora/extract/PdfExtractionProbe.kt": "reachable",
+      "app/src/androidTest/java/com/me/sonora/speech/SynthesisSupplyProbe.kt": "reachable",
+      "app/src/test/java/com/me/sonora/ExampleUnitTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/BookmarkSnippetTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/ControlsPinnedColumnTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/DefaultTextRulesTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/DocumentRepositoryTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/FollowSpokenLineTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/KeepVoicePauseColumnTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/LibraryProgressTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/LibraryViewTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/ListenElsewhereColumnTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/ListenTokenKeptTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/OnboardingSeenTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/ParagraphIndentTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/TextRuleResolveTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/TimeLeftScopeColumnTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/VoiceSpeedColumnTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/VolumeImagesTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/data/VolumeStatsColumnTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/audio/PcmFormatTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/audio/WebSocketTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/listening/ListenTokenTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/listening/ListeningBookmarksTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/listening/ListeningCommandTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/listening/ListeningJsonTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/listening/ListeningPicturesTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/listening/ListeningViewTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/listening/MarkTimelineTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/reader/BookmarkPlaceTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/reader/ReaderDocumentTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/reader/TimeLeftTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/speech/ClauseSplitTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/speech/ReadingAloudDefaultsTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/speech/SentenceSplitTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/speech/SpeechEstimateSizeTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/speech/SpeechEstimateTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/speech/SpeechPlanTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/speech/VoiceCatalogTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/speech/VoiceSpeedTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/stats/BooksReadTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/stats/StatsDurationTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/stats/StatsFingerprintTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/stats/StatsTotalsTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/stats/VolumeStatsTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/theme/AppAnimationsTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/domain/theme/AppThemeTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/extract/PdfChapterSplitTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/extract/PdfLayoutTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/extract/PdfPageJoinTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/AudioFocusPolicyTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/AudioStreamMarkTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/AudioStreamOrderTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/AudioStreamRangeTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/AudioStreamSpokenTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/AudioStreamTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/AudioStreamTrimTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/PageWriterTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/PhonePlaybackTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/PlaybackStateStartingOverTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/SleepTimerTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/SpeechControllerTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/SpeechEstimateAgreesWithTheQueueTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/SpeechTimingTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/playback/TrailingQuietTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/text/DisplayRulesTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/text/SpeechEditsTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/ui/components/SettingSliderTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/ui/reader/ReaderFollowTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/ui/reader/ReaderZoomTest.kt": "reachable",
+      "app/src/test/java/com/me/sonora/ui/reader/SheetScrollTest.kt": "reachable"
+    },
+    "recovery": [
+      {
+        "topic": "update",
+        "file": "app/src/test/java/com/me/sonora/data/ControlsPinnedColumnTest.kt",
+        "line": 12
+      },
+      {
+        "topic": "update",
+        "file": "app/src/test/java/com/me/sonora/data/FollowSpokenLineTest.kt",
+        "line": 15
+      },
+      {
+        "topic": "recovery",
+        "file": "app/src/test/java/com/me/sonora/data/ListenElsewhereColumnTest.kt",
+        "line": 33
+      },
+      {
+        "topic": "update",
+        "file": "app/src/test/java/com/me/sonora/data/ListenElsewhereColumnTest.kt",
+        "line": 14
+      },
+      {
+        "topic": "update",
+        "file": "app/src/test/java/com/me/sonora/data/TimeLeftScopeColumnTest.kt",
+        "line": 40
+      },
+      {
+        "topic": "update",
+        "file": "app/src/test/java/com/me/sonora/domain/reader/BookmarkPlaceTest.kt",
+        "line": 69
+      },
+      {
+        "topic": "recovery",
+        "file": "app/src/test/java/com/me/sonora/domain/stats/VolumeStatsTest.kt",
+        "line": 80
+      },
+      {
+        "topic": "recovery",
+        "file": "app/src/test/java/com/me/sonora/ui/reader/ReaderZoomTest.kt",
+        "line": 35
+      }
+    ]
+  },
+  "Ventura": {
+    "head": "b1fe25f322",
+    "roots": {
+      "gradle.assembleDebug": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 38
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "gradle.testDebugUnitTest": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 39
+          },
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 268
+          },
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 286
+          },
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 386
+          }
+        ],
+        "files": [
+          "app/src/test/java/com/me/ventura/activity/ActivityAccuracyCheck.kt",
+          "app/src/test/java/com/me/ventura/activity/ActivityClassifierTest.kt",
+          "app/src/test/java/com/me/ventura/activity/LabelSpansTest.kt",
+          "app/src/test/java/com/me/ventura/activity/TripExportTest.kt",
+          "app/src/test/java/com/me/ventura/data/BackupFormatTest.kt",
+          "app/src/test/java/com/me/ventura/data/CameraStoreTest.kt",
+          "app/src/test/java/com/me/ventura/data/JoinPiecesTest.kt",
+          "app/src/test/java/com/me/ventura/data/PointCodecTest.kt",
+          "app/src/test/java/com/me/ventura/data/SameCoverageTest.kt",
+          "app/src/test/java/com/me/ventura/data/SegmentDecodingTest.kt",
+          "app/src/test/java/com/me/ventura/data/SettingsTest.kt",
+          "app/src/test/java/com/me/ventura/data/StandingEndsTest.kt",
+          "app/src/test/java/com/me/ventura/data/VersionedCacheTest.kt",
+          "app/src/test/java/com/me/ventura/fog/BlurTest.kt",
+          "app/src/test/java/com/me/ventura/fog/DistanceTest.kt",
+          "app/src/test/java/com/me/ventura/fog/ExploredFilterTest.kt",
+          "app/src/test/java/com/me/ventura/fog/FogCloudsTest.kt",
+          "app/src/test/java/com/me/ventura/fog/FogFieldTest.kt",
+          "app/src/test/java/com/me/ventura/fog/FogPainterTest.kt",
+          "app/src/test/java/com/me/ventura/fog/FogPatchesTest.kt",
+          "app/src/test/java/com/me/ventura/fog/FogRulePreview.kt",
+          "app/src/test/java/com/me/ventura/fog/FogSamplesTest.kt",
+          "app/src/test/java/com/me/ventura/fog/FogTilingTest.kt",
+          "app/src/test/java/com/me/ventura/fog/PngTest.kt",
+          "app/src/test/java/com/me/ventura/geo/GeoTest.kt",
+          "app/src/test/java/com/me/ventura/geo/LabelPlanTest.kt",
+          "app/src/test/java/com/me/ventura/geo/LabelStretchTest.kt",
+          "app/src/test/java/com/me/ventura/geo/OutlineTest.kt",
+          "app/src/test/java/com/me/ventura/geo/PieceSplitterTest.kt",
+          "app/src/test/java/com/me/ventura/geo/SunTimesTest.kt",
+          "app/src/test/java/com/me/ventura/look/ActivityPaletteTest.kt",
+          "app/src/test/java/com/me/ventura/look/AppAnimationsTest.kt",
+          "app/src/test/java/com/me/ventura/look/CustomTest.kt",
+          "app/src/test/java/com/me/ventura/look/FogTest.kt",
+          "app/src/test/java/com/me/ventura/look/LookTest.kt",
+          "app/src/test/java/com/me/ventura/matching/ExploredCutsTest.kt",
+          "app/src/test/java/com/me/ventura/matching/ExploredEndsTest.kt",
+          "app/src/test/java/com/me/ventura/matching/LiveActivityTest.kt",
+          "app/src/test/java/com/me/ventura/matching/MatcherTest.kt",
+          "app/src/test/java/com/me/ventura/matching/PathWalkTest.kt",
+          "app/src/test/java/com/me/ventura/matching/RemovedFixesTest.kt",
+          "app/src/test/java/com/me/ventura/matching/StreetTest.kt",
+          "app/src/test/java/com/me/ventura/matching/TripOwnershipTest.kt",
+          "app/src/test/java/com/me/ventura/pins/PinsTest.kt",
+          "app/src/test/java/com/me/ventura/places/CityShareTest.kt",
+          "app/src/test/java/com/me/ventura/places/NominatimParserTest.kt",
+          "app/src/test/java/com/me/ventura/tiles/CityTilesTest.kt",
+          "app/src/test/java/com/me/ventura/tiles/CutOffTest.kt",
+          "app/src/test/java/com/me/ventura/tiles/MvtDecoderTest.kt",
+          "app/src/test/java/com/me/ventura/tiles/TileCoverageCheck.kt",
+          "app/src/test/java/com/me/ventura/tiles/TileNetworkTest.kt",
+          "app/src/test/java/com/me/ventura/tiles/TreePlanterTest.kt",
+          "app/src/test/java/com/me/ventura/track/GpsFilterTest.kt",
+          "app/src/test/java/com/me/ventura/track/GpxFileTest.kt",
+          "app/src/test/java/com/me/ventura/track/GpxTest.kt",
+          "app/src/test/java/com/me/ventura/track/HeadStartTest.kt",
+          "app/src/test/java/com/me/ventura/track/MotionFeaturesTest.kt",
+          "app/src/test/java/com/me/ventura/track/MovementAnchorTest.kt",
+          "app/src/test/java/com/me/ventura/track/StationaryTailTest.kt",
+          "app/src/test/java/com/me/ventura/track/StatsPeriodTest.kt",
+          "app/src/test/java/com/me/ventura/track/StatsTotalsTest.kt",
+          "app/src/test/java/com/me/ventura/track/TooFastRecoveryTest.kt",
+          "app/src/test/java/com/me/ventura/track/TripReadoutTest.kt",
+          "app/src/test/java/com/me/ventura/track/TripRulesTest.kt",
+          "app/src/test/java/com/me/ventura/track/TripStatsTest.kt",
+          "app/src/test/java/com/me/ventura/tracking/LooksOnFootTest.kt",
+          "app/src/test/java/com/me/ventura/ui/journal/TripRowsTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/BandedLabelsTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/ExploredSpotsTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/FogOrderTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/GeoJsonTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/PathTilesTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/PinGeoJsonTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/StartCoverTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/StretchGeoJsonTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/StripesTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/TileHandoverTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/TreeGeoJsonTest.kt",
+          "app/src/test/java/com/me/ventura/ui/map/ZoomFadeTest.kt",
+          "app/src/test/java/com/me/ventura/ui/settings/SettingSliderTest.kt",
+          "app/src/test/java/com/me/ventura/ui/theme/AppPaletteTest.kt"
+        ],
+        "inputs": [],
+        "unresolved": []
+      },
+      "gradle.assembleInspect": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 47
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "gradle.lintDebug": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 653
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "instrument": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 66
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      }
+    },
+    "flags": [],
+    "files": {
+      "app/src/test/java/com/me/ventura/activity/ActivityAccuracyCheck.kt": "reachable",
+      "app/src/test/java/com/me/ventura/activity/ActivityClassifierTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/activity/LabelSpansTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/activity/TripExportTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/data/BackupFormatTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/data/CameraStoreTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/data/JoinPiecesTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/data/PointCodecTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/data/SameCoverageTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/data/SegmentDecodingTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/data/SettingsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/data/StandingEndsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/data/VersionedCacheTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/BlurTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/DistanceTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/ExploredFilterTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/FogCloudsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/FogFieldTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/FogPainterTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/FogPatchesTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/FogRulePreview.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/FogSamplesTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/FogTilingTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/fog/PngTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/geo/GeoTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/geo/LabelPlanTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/geo/LabelStretchTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/geo/OutlineTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/geo/PieceSplitterTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/geo/SunTimesTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/look/ActivityPaletteTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/look/AppAnimationsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/look/CustomTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/look/FogTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/look/LookTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/matching/ExploredCutsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/matching/ExploredEndsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/matching/LiveActivityTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/matching/MatcherTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/matching/PathWalkTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/matching/RemovedFixesTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/matching/StreetTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/matching/TripOwnershipTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/pins/PinsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/places/CityShareTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/places/NominatimParserTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/tiles/CityTilesTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/tiles/CutOffTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/tiles/MvtDecoderTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/tiles/TileCoverageCheck.kt": "reachable",
+      "app/src/test/java/com/me/ventura/tiles/TileNetworkTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/tiles/TreePlanterTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/GpsFilterTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/GpxFileTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/GpxTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/HeadStartTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/MotionFeaturesTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/MovementAnchorTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/StationaryTailTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/StatsPeriodTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/StatsTotalsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/TooFastRecoveryTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/TripReadoutTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/TripRulesTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/track/TripStatsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/tracking/LooksOnFootTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/journal/TripRowsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/BandedLabelsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/ExploredSpotsTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/FogOrderTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/GeoJsonTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/PathTilesTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/PinGeoJsonTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/StartCoverTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/StretchGeoJsonTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/StripesTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/TileHandoverTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/TreeGeoJsonTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/map/ZoomFadeTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/settings/SettingSliderTest.kt": "reachable",
+      "app/src/test/java/com/me/ventura/ui/theme/AppPaletteTest.kt": "reachable"
+    },
+    "recovery": [
+      {
+        "topic": "recovery",
+        "file": "app/src/test/java/com/me/ventura/data/BackupFormatTest.kt",
+        "line": 8
+      },
+      {
+        "topic": "recovery",
+        "file": "app/src/test/java/com/me/ventura/tiles/TileCoverageCheck.kt",
+        "line": 19
+      },
+      {
+        "topic": "recovery",
+        "file": "app/src/test/java/com/me/ventura/track/TooFastRecoveryTest.kt",
+        "line": 8
+      }
+    ]
+  },
+  "Vocara": {
+    "head": "316c557302",
+    "roots": {
+      "cargo.build": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 89
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "cargo.test": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 90
+          }
+        ],
+        "files": [
+          "crates/devtool/src/analyze.rs",
+          "crates/dsp/src/biquad.rs",
+          "crates/dsp/src/chain.rs",
+          "crates/dsp/src/cough.rs",
+          "crates/dsp/src/delay.rs",
+          "crates/dsp/src/measure.rs",
+          "crates/dsp/src/modules/compressor.rs",
+          "crates/dsp/src/modules/deesser.rs",
+          "crates/dsp/src/modules/dereverb.rs",
+          "crates/dsp/src/modules/eq.rs",
+          "crates/dsp/src/modules/expander.rs",
+          "crates/dsp/src/modules/gain.rs",
+          "crates/dsp/src/modules/highpass.rs",
+          "crates/dsp/src/modules/limiter.rs",
+          "crates/dsp/src/modules/noise.rs",
+          "crates/dsp/src/modules/plosive.rs",
+          "crates/dsp/src/modules/saturation.rs",
+          "crates/dsp/src/raw.rs",
+          "crates/dsp/src/smooth.rs",
+          "crates/dsp/src/voice.rs",
+          "crates/engine/src/control.rs",
+          "crates/engine/src/diagnostics.rs",
+          "crates/engine/src/drift.rs",
+          "crates/engine/src/gate.rs",
+          "crates/engine/src/guard.rs",
+          "crates/engine/src/identity.rs",
+          "crates/engine/src/keys.rs",
+          "crates/engine/src/resample.rs",
+          "crates/engine/src/ring.rs",
+          "crates/engine/src/store.rs",
+          "crates/engine/src/stream.rs",
+          "crates/engine/src/watchdog.rs",
+          "crates/harness/tests/harness.rs"
+        ],
+        "inputs": [],
+        "unresolved": []
+      },
+      "cargo.clippy": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 91
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      },
+      "cargo.fmt": {
+        "declarations": [
+          {
+            "file": "DEVELOPMENT.md",
+            "line": 92
+          }
+        ],
+        "files": [],
+        "inputs": [],
+        "unresolved": []
+      }
+    },
+    "flags": [
+      {
+        "file": "DEVELOPMENT.md",
+        "line": 91,
+        "name": "denyWarnings"
+      }
+    ],
+    "files": {
+      "crates/devtool/src/analyze.rs": "reachable",
+      "crates/dsp/src/biquad.rs": "reachable",
+      "crates/dsp/src/chain.rs": "reachable",
+      "crates/dsp/src/cough.rs": "reachable",
+      "crates/dsp/src/delay.rs": "reachable",
+      "crates/dsp/src/measure.rs": "reachable",
+      "crates/dsp/src/modules/compressor.rs": "reachable",
+      "crates/dsp/src/modules/deesser.rs": "reachable",
+      "crates/dsp/src/modules/dereverb.rs": "reachable",
+      "crates/dsp/src/modules/eq.rs": "reachable",
+      "crates/dsp/src/modules/expander.rs": "reachable",
+      "crates/dsp/src/modules/gain.rs": "reachable",
+      "crates/dsp/src/modules/highpass.rs": "reachable",
+      "crates/dsp/src/modules/limiter.rs": "reachable",
+      "crates/dsp/src/modules/noise.rs": "reachable",
+      "crates/dsp/src/modules/plosive.rs": "reachable",
+      "crates/dsp/src/modules/saturation.rs": "reachable",
+      "crates/dsp/src/raw.rs": "reachable",
+      "crates/dsp/src/smooth.rs": "reachable",
+      "crates/dsp/src/voice.rs": "reachable",
+      "crates/engine/src/control.rs": "reachable",
+      "crates/engine/src/diagnostics.rs": "reachable",
+      "crates/engine/src/drift.rs": "reachable",
+      "crates/engine/src/gate.rs": "reachable",
+      "crates/engine/src/guard.rs": "reachable",
+      "crates/engine/src/identity.rs": "reachable",
+      "crates/engine/src/keys.rs": "reachable",
+      "crates/engine/src/resample.rs": "reachable",
+      "crates/engine/src/ring.rs": "reachable",
+      "crates/engine/src/store.rs": "reachable",
+      "crates/engine/src/stream.rs": "reachable",
+      "crates/engine/src/watchdog.rs": "reachable",
+      "crates/harness/tests/harness.rs": "reachable"
+    },
+    "recovery": [
+      {
+        "topic": "recovery",
+        "file": "crates/dsp/src/modules/limiter.rs",
+        "line": 35
+      },
+      {
+        "topic": "recovery",
+        "file": "crates/engine/src/diagnostics.rs",
+        "line": 11
+      },
+      {
+        "topic": "recovery",
+        "file": "crates/engine/src/store.rs",
+        "line": 6
+      }
+    ]
+  }
+}

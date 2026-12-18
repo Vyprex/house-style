@@ -23,19 +23,22 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next — Step 3a top-up, turn 4, Codex's part. Codex (`go` in `codex`)** does step 2 below. **Read only**
-`03-topup-review-opus.md` (B1 and notes), `03-topup-review-codex.md`, the contract's `agy`,
-*Matched comparison*, and *C* sections, and the scripts step 2 names (`topup-agy.mjs`,
-`topup-compare.mjs`, `topup-runners.mjs`, their tests and `topup-plant.mjs`). Each mend gets a case
-seen failing first and its fault in `topup-plant.mjs`.
-The remaining steps, one at a time:
-1. ~~**Neon (`go` in `agy`)**~~ — done (12-18), see below.
-2. **Codex (`go` in `codex`)** checks Neon's mends against its five points (`03-topup-review-codex.md`),
-   mends Opus's B1 (`03-topup-review-opus.md`) in `topup-runners.mjs` (and the contract) with a
-   failing case first and its plant, and runs `topup-runners.mjs` once more for
-   `data/topup-runners.json`.
-3. One extraction per source on this device: Claude, `agy`, then `topup-compare.mjs`. The
-   older device's two readers go into `DEVICES.md` § `older`. Then turn 5.
+**Next — Step 3a top-up, turn 4, step 3. Opus 5.5 (`go` in `claude`)** runs the live A/B
+extraction. Read `03-topup-contract.md`, including *Samples and labels*, and *Step 3a top-up*
+below. Run `scripts/topup-claude.mjs`, then `scripts/topup-agy.mjs` once each on this device,
+then `scripts/topup-compare.mjs` on those outputs. Keep the same repository heads throughout
+and check `headMismatches` before using totals. Queue the two readers for the older device in
+`DEVICES.md` § `older`. C and D are complete. Dispatch turn 5 next.
+
+Turn 4, step 2 done (12-18, Codex). Verified Neon's `75d5ec7` against B1–B5 in
+`03-topup-review-codex.md`. The 23 reader and comparison tests reproduce the five cases
+and pass, including pooled rates, disputed joins, pending tests, split diagnostics and
+mixed call numbering. Mended Opus's B1 in C. New cases failed first, including a scoped
+build inheriting core reports and excluded tasks counted as requests. Seven suites passed
+(78/78). Of the synthetic runner faults in `topup-plant.mjs`, 26 ran, 26 caught, 0 missed.
+Extracted C once after the fix. At Manhwara `8d2ab7ef48`, `gradle.build` reaches 34 core
+and all eight desktop test files. The eight were seven unlinked and one prose. The link
+is inferred from the Gradle lifecycle. No project build or live A/B read ran.
 
 Turn 4, Neon half done (12-18, Neon): verified Opus 5.5's mends against Neon's B1–B6 and the extra
 git/shared notes (`84ee886`, `5f38b85`) — all hold. Mended Codex's B1–B5 in `topup-agy.mjs`,
@@ -273,7 +276,8 @@ reason, and mark any judged from published data alone.
   Turn 3 (12-18) added `03-topup-review-codex.md`, `scripts/topup-runners.mjs`,
   `scripts/topup-history.mjs`, their two test suites, plant lists and C/D contract. Turn 4 (12-18)
   added `03-topup-review-opus.md` and `data/topup-history.json`, mended `topup-ab.mjs`,
-  `topup-claude.mjs`, `topup-git.mjs`, `topup-agy.mjs`, `topup-compare.mjs` and the contract.
+  `topup-claude.mjs`, `topup-git.mjs`, `topup-agy.mjs`, `topup-compare.mjs`, `topup-runners.mjs`
+  and the contract, and added `data/topup-runners.json` for all seven projects.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,

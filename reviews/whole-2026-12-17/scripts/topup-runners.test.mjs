@@ -91,6 +91,41 @@ test('native suites require a declaration, source set or configured test path an
   assert.equal(inventory({'tests/test_a.py':'def test_a(): pass'}).files['tests/test_a.py'], 'unlinked');
 });
 
+const jvm = {
+  'settings.gradle.kts': 'include(":core", ":desktop")\ninclude(\n  ":other",\n  ":app"\n)\n// include(":unused")',
+  'desktop/build.gradle.kts': 'plugins { alias(libs.plugins.kotlin.jvm) }',
+  'other/build.gradle.kts': 'plugins { kotlin("jvm") }',
+  'unused/build.gradle.kts': 'plugins { id("org.jetbrains.kotlin.jvm") }',
+  'app/build.gradle.kts': 'plugins { id("com.android.application") }',
+  'desktop/src/test/kotlin/Desk.kt': '@Test fun open() {}',
+  'desktop/src/androidTest/kotlin/Phone.kt': '@Test fun open() {}',
+  'other/src/test/kotlin/Other.kt': '@Test fun open() {}',
+  'unused/src/test/kotlin/Unused.kt': '@Test fun open() {}',
+  'app/src/test/kotlin/App.kt': '@Test fun open() {}',
+};
+
+test('Gradle build and check reach the included JVM modules even without named test reports', () => {
+  const x = inventory({ ...jvm, 'DEVELOPMENT.md': 'gradlew.bat build check assembleDebug' });
+  const both = ['desktop/src/test/kotlin/Desk.kt','other/src/test/kotlin/Other.kt'];
+  assert.deepEqual(x.roots['gradle.build'].files, both);
+  assert.deepEqual(x.roots['gradle.check'].files, both);
+  assert.deepEqual(x.roots['gradle.assembleDebug'].files, []);
+  assert.equal(x.files[both[0]], 'reachable');
+});
+
+test('Gradle module tasks stay scoped and a direct JVM test request is recognized', () => {
+  const x = inventory({
+    ...jvm,
+    'DEVELOPMENT.md': 'gradlew :desktop:test :other:check :desktop:build\n' +
+      'gradlew :core:jvmTest\ntest-results/jvmTest/ testAndroidHostTest/',
+    'core/build.gradle.kts': 'plugins { kotlin("multiplatform") }',
+    'core/src/jvmTest/kotlin/Core.kt': '@Test fun open() {}',
+  });
+  assert.deepEqual(x.roots['gradle.build'].files, ['desktop/src/test/kotlin/Desk.kt']);
+  assert.deepEqual(x.roots['gradle.test']?.files, ['desktop/src/test/kotlin/Desk.kt']);
+  assert.deepEqual(x.roots['gradle.check'].files, ['other/src/test/kotlin/Other.kt']);
+});
+
 test('observations count shell invocations by session project without copying arguments or claiming success', () => {
   const session = {contract:CONTRACT,cli:'agy',key:'fake-session',project:'Agora',
     opening:Object.fromEntries(OPENING_PARTS.map(k => [k,null])),events:[]};
@@ -107,7 +142,9 @@ test('observations count shell invocations by session project without copying ar
   add('cd web; .\\gradlew.bat :core:jvmTest; cargo test --workspace; .venv\\Scripts\\python -m pytest');
   add('node tests\\run.mjs');
   add('npm run secret-task');
-  const counts = { Agora:{'npm.test':1,'gradle.jvmTest':1,'cargo.test':1,pytest:1,'node.run':1} };
+  add('gradlew.bat :desktop:test');
+  add('gradlew build -x test --exclude-task :other:test');
+  const counts = { Agora:{'npm.test':1,'gradle.jvmTest':1,'gradle.test':1,'gradle.build':1,'cargo.test':1,pytest:1,'node.run':1} };
   assert.deepEqual(observed([session]),counts);
   assert.deepEqual(buildReport({cli:'agy',device:'newer',sessions:[session],repos:{}}).runners, counts);
 });

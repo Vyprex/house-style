@@ -302,9 +302,14 @@ clone stops the run. Neither script starts project code.
   and Manhwara `web/package.json:8–11`. Reaching a helper says nothing about assertions.
 - Native discovery uses pytest testpaths and test functions, Rust workspace members
   with test attributes, and Kotlin test annotations in the declared source sets.
-  Android instrumentation has a separate entry where documented. Manhwara's build
-  explicitly names the two test reports (`DEVELOPMENT.md:123–131`,
-  `core/build.gradle.kts:37–50`). Other assembly tasks imply no test execution.
+  Android instrumentation has a separate entry where documented. For Gradle, infer
+  `build` → `check` → `test` for top-level Kotlin JVM modules included literally in
+  `settings.gradle.kts` with a recognized plugin in their `build.gradle.kts`. Each
+  of these tasks reaches annotated Kotlin files under `src/test` in those modules,
+  limited to the named module for a qualified task such as `:desktop:test`.
+  Manhwara's aggregate `build` also reaches the two documented core suites
+  (`DEVELOPMENT.md:123–131`, `core/build.gradle.kts:37–50`). Assembly alone implies
+  no test execution.
   `flags` points to enabled compiler and lint settings or documented command options.
 - `files` classifies candidate check files in order of precedence. Reachable means
   static evidence from a root, manual means a direct command in Markdown, prose means
@@ -315,14 +320,17 @@ clone stops the run. Neither script starts project code.
 - `buildReport` in `topup-git.mjs` now calls `observed` during each A/B read.
   Compare the per-project `runners` counts on each original CLI output with these roots.
   Since window B, one count per recognized command segment or named Gradle task with
-  a non-refused shell result. Only fixed labels leave the reader. A request can be
+  a non-refused shell result. Gradle tasks following `-x` or `--exclude-task` are
+  skipped. Only fixed labels leave the reader. A request can be
   backgrounded, fail, or follow a failed step in a chain. Session project is a proxy
   for directory. Historical revisions may differ from the head. No count establishes
   a particular test ran or passed. Absence of observations includes missing coverage.
 
 This is a static inventory tailored to the checked-in forms. Conditions, generated
-tasks, filters, arbitrary shell wrappers, aliased imports and computed filenames can
-defeat it. Unresolved sites are a lower bound. No claim about installed dependencies
+tasks, filters, aliased imports and computed filenames can defeat it. Observations can
+miss wrapped commands such as `timeout 600 npm test`, `cmd /c "gradlew.bat build"`,
+shell assignments, conditional blocks and options before the npm task such as
+`npm --prefix web test`. Unresolved sites are a lower bound. No claim about installed dependencies
 or the device is made.
 
 ## D. Gate history and later opportunities

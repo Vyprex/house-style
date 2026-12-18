@@ -8,7 +8,7 @@ import { HOUSE_PROJECTS } from './owner-kinds.mjs';
 import { bump, normPath, segmentsOf, WINDOW_B } from './topup-ab.mjs';
 
 const npm = /^(?:test(?::pw)?|build|check|lint)$/;
-const gradle = /^(?:build|check|assembleDebug(?:AndroidTest)?|assembleInspect|lint(?:Debug)?|testDebugUnitTest|jvmTest|testAndroidHostTest|connectedDebugAndroidTest)$/;
+const gradle = /^(?:build|check|test|assembleDebug(?:AndroidTest)?|assembleInspect|lint(?:Debug)?|testDebugUnitTest|jvmTest|testAndroidHostTest|connectedDebugAndroidTest)$/;
 const cargo = /^(?:build|test|clippy|check|fmt)$/;
 const leaf = (p) => posix.basename(normPath(p)).replace(/\.(cmd|exe|bat)$/, '');
 
@@ -28,7 +28,9 @@ function requests([bin, ...args]) {
     if (/playwright\/cli\.js$/.test(path) && args[1] === 'test') return ['playwright'];
   }
   if (cmd === 'npx' && args[0] === 'playwright' && args[1] === 'test') return ['playwright'];
-  if (cmd === 'gradlew') return args.map(a => a.split(':').at(-1)).filter(a => gradle.test(a)).map(a => 'gradle.' + a);
+  if (cmd === 'gradlew') return args
+    .filter((a,i) => !a.startsWith('-') && !['-x','--exclude-task'].includes(args[i-1]))
+    .map(a => a.split(':').at(-1)).filter(a => gradle.test(a)).map(a => 'gradle.' + a);
   if (cmd === 'cargo' && cargo.test(args[0])) return ['cargo.' + args[0]];
   if (cmd === 'pytest' || (/^(python3?|py)$/.test(cmd) && args.includes('-m') && args[args.indexOf('-m')+1] === 'pytest')) return ['pytest'];
   if (cmd === 'adb' && args.includes('instrument')) return ['instrument'];
@@ -68,6 +70,20 @@ function nativeSuite(file, text) {
   return file.endsWith('.rs') && /#\[(?:\w+::)?test\]/.test(text);
 }
 
+// Literal top-level includes and Kotlin JVM plugin spellings in Kotlin DSL.
+function jvmModules(tree) {
+  const modules = new Set();
+  const settings = clean(tree['settings.gradle.kts'] ?? '');
+  const plugin = /\b(?:alias\(\s*libs\.plugins\.kotlin\.jvm|kotlin\(\s*"jvm"|id\(\s*"org\.jetbrains\.kotlin\.jvm")\s*\)/;
+  for (const [,args] of settings.matchAll(/\binclude\s*\(([^)]*)\)/g)) {
+    for (const [,name] of args.matchAll(/":?([\w.-]+)"/g)) {
+      const config = clean(tree[name + '/build.gradle.kts'] ?? '');
+      if (plugin.test(config)) modules.add(name);
+    }
+  }
+  return modules;
+}
+
 export function inventory(tree) {
   const paths = Object.keys(tree).sort();
   const roots = {}, files = {}, flags = [], recovery = [];
@@ -98,13 +114,16 @@ export function inventory(tree) {
     });
   }
 
-  // Read only literal tasks in the development instructions. A build alone
-  // is never taken as proof of test discovery.
+  // Infer build -> check -> test for included JVM projects only.
+  const jvm = jvmModules(tree);
+  let aggregateBuild = false;
   for (const m of dev.matchAll(/\bgradlew(?:\.bat)?\s+((?::?[\w:]+[ \t]*)+)/g)) {
     for (const task of m[1].trim().split(/\s+/)) {
       const [name,module] = task.split(':').reverse();
       if (!gradle.test(name)) continue;
       const r = declared('gradle.' + name,'DEVELOPMENT.md',m.index);
+      if (task === 'build') aggregateBuild = true;
+      const runsJvm = ['build','check','test'].includes(name);
       for (const p of suites) {
         const src = /^([^/]+)\/src\/(\w+)\/.*\.kt$/.exec(p);
         if (!src || (module && src[1] !== module)) continue;
@@ -113,7 +132,8 @@ export function inventory(tree) {
         const set = src[2];
         const host = name === 'testAndroidHostTest';
         const shared = host ? /androidHostTest.*dependsOn\(jvmSharedTest\)/ : /jvmTest.*dependsOn\(jvmSharedTest\)/;
-        if ((name === 'testDebugUnitTest' && set === 'test') ||
+        if ((runsJvm && jvm.has(src[1]) && set === 'test') ||
+            (name === 'testDebugUnitTest' && set === 'test') ||
             (name === 'connectedDebugAndroidTest' && set === 'androidTest') ||
             ((host || name === 'jvmTest') && (set === (host ? 'androidHostTest' : 'jvmTest') ||
               set === 'commonTest' || (set === 'jvmSharedTest' && shared.test(config))))) r.files.push(p);
@@ -208,7 +228,7 @@ export function inventory(tree) {
 
   // The documented aggregate Gradle build in Manhwara explicitly names
   // both test reports. Keep that evidence separate from task discovery.
-  if (roots['gradle.build'] && dev.includes('test-results/jvmTest/') && dev.includes('testAndroidHostTest/')) {
+  if (aggregateBuild && dev.includes('test-results/jvmTest/') && dev.includes('testAndroidHostTest/')) {
     for (const k of ['gradle.jvmTest','gradle.testAndroidHostTest']) {
       if (roots[k]) roots['gradle.build'].files.push(...roots[k].files);
     }
