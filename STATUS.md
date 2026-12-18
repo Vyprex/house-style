@@ -48,10 +48,11 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review,
-3a top-up turn 5, step 2, Neon (`go` in `agy`, on the newer device).** Read the meter first
-(`turns.md`, at both ends). Follow `reviews/whole-2026-12-17/STATE.md` for the scope check and
-evidence write-up, then Opus 5.5 verifies it. A/B extracted and 240 blind labels tallied (12-18).
-Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built. Blind designs before 3b.
+3a top-up turn 5, step 3, Opus 5.5 (`go` in `claude`, on the newer device).** Read the meter first
+(`turns.md`, at both ends). Follow `reviews/whole-2026-12-17/STATE.md` to verify Neon's top-up
+section in `02-evidence.md` against `data/topup-*.json` and dispatch the open designs. Diffs checked
+(no blocking point), top-up evidence written (12-18). Plan comparison agreed (`01-scope.md` S9),
+`tools/usage.mjs` built. Blind designs before 3b.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
 Stages 0–2 done, `older` in `DEVICES.md`. `COLLECT.md` held.
 Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,

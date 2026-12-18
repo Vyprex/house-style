@@ -26,17 +26,17 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
-**Once, Neon, at the start of your next turn:** Opus 5.5 changed `01-scope.md` (S9 point
-8, *Out of scope*, *Done* 7–13, *Against our own bias*) and `00-process.md` (open designs, Stages 4–6) alone on 12-18,
-on the owner's word. Read `git diff d793eaa -- ` those two files. Blocking points only, with
-evidence, written here for the owner. Codex read both diffs on 12-18 and found no blocking
-point. Once Neon has checked too, remove this paragraph and keep any blocking points.
+**Next — Step 3a top-up, turn 5, step 3, Opus 5.5 (`go` in `claude`, on the newer device).** Read the
+meter first (`turns.md`, at both ends). Verify Neon's top-up section of `02-evidence.md` (and B7
+correction) against `data/topup-*.json` as in 2d, then dispatch the open designs (`00-process.md`,
+Stage 3; step-by-step instructions for the owner to start each session in an empty folder).
 
-**Next — Step 3a top-up, turn 5, step 2, Neon (`go` in `agy`, on the newer device).** Read the
-meter, fill Codex's line in `turns.md` from its session and check the two diffs above. Write the
-top-up's section of `02-evidence.md` from `data/topup-*.json`, with the older device's gap named.
-Keep the B7 correction below in view. **Step 3, Opus 5.5** verifies it as in 2d against `data/`
-and dispatches the open designs.
+Turn 5, step 2 done (12-18, Neon). Read `git diff d793eaa -- 01-scope.md 00-process.md`: no blocking
+point found (matches Codex's 12-18 check; once-off check paragraph removed). Filled Codex's Turn 5,
+step 1 line in `turns.md` from its rollout record (5h window reset midway: `52 → 57, reset, 0 → 9`,
+week share marked `unclear`). Wrote the Stage 3a top-up section (groups A–D) in `02-evidence.md` from
+all six `data/topup-*.json` files, with the `older` device gap named and the B7 correction recorded in
+both B7 and Top-up B (`reviews/whole-2026-11-28/step1.md:75,143` verified).
 
 Turn 5, step 1 done (12-18, Codex). At `9cd7994` the two readers drew samples outside Git in
 sequence. Codex mixed the sources within each kind and labelled all 240 before opening either
@@ -349,7 +349,9 @@ published data and at the prices in `03-plan-capacity.md`. Buying or trying one 
   `topup-claude.mjs`, `topup-git.mjs`, `topup-agy.mjs`, `topup-compare.mjs`, `topup-runners.mjs`
   and the contract, and added `data/topup-runners.json` for all seven projects and
   `data/topup-ab-claude-newer.json`, `-agy-newer.json` and `-compare-newer.json`.
-  Turn 5 (12-18) added `data/topup-labels-newer.json` (blind message and refusal tallies).
+  Turn 5 (12-18) added `data/topup-labels-newer.json` (blind message and refusal tallies, Codex) and
+  the Stage 3a top-up section (groups A–D) + B7 correction in `02-evidence.md` (Neon, awaiting Opus 5.5
+  verification).
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
