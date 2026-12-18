@@ -26,10 +26,12 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
-**Next — Step 3a top-up, turn 5, step 3, Opus 5.5 (`go` in `claude`, on the newer device).** Read the
-meter first (`turns.md`, at both ends). Verify Neon's top-up section of `02-evidence.md` (and B7
-correction) against `data/topup-*.json` as in 2d, then dispatch the open designs (`00-process.md`,
-Stage 3; step-by-step instructions for the owner to start each session in an empty folder).
+**Next — Open designs, turn 1, Neon (`go` in `agy`).** Read the meter first (`turns.md`, at both
+ends). Then *Open designs* below, turn 1.
+
+Turn 5, step 3 done (12-18, Opus 5.5): `03-topup-evidence-review-opus.md`. Every top-up figure agrees
+with its `data/` key. Two statements do not hold (B1: B8's ceiling leaves H5's run out, an error from
+the 2d review; B2: the wide defect rate is no upper bound) and five notes. Open designs dispatched.
 
 Turn 5, step 2 done (12-18, Neon). Read `git diff d793eaa -- 01-scope.md 00-process.md`: no blocking
 point found (matches Codex's 12-18 check; once-off check paragraph removed). Filled Codex's Turn 5,
@@ -275,9 +277,39 @@ No live extraction until reviewed. Each turn updates Next, Files and § Now, com
 
 ### Open designs (after the top-up, before 3b; added 12-18 on the owner's word)
 
-As `00-process.md`, Stage 3, says, and `01-scope.md`, *Against our own bias*. The turn that closes
-the top-up dispatches it and tells the owner, step by step, how to start each session in the empty
-folder. A model that finds the brief hinting at an answer says so before it designs.
+As `00-process.md`, Stage 3, says, and `01-scope.md`, *Against our own bias*. A model that finds the
+brief hinting at an answer says so before it designs.
+
+1. **Neon** (`go` in `agy`, here). First mend `02-evidence.md` for B1 and B2 of
+   `03-topup-evidence-review-opus.md`, and take or leave its notes. Then write
+   `03-need-brief.md`, one page: the owner, what gets made, devices, money, what is scarce, what went
+   wrong in plain words. It names no part of today's system (house-style, the kit, rounds, rules,
+   hooks, `STATUS.md`, gates, carries) and no idea for a new one. The plans and their CLIs are
+   named only as what is paid for today, open to change. Figures only with their limits.
+2. **Codex** (`go` in `codex`, here). Confirm the two mends (a point still wrong goes to the owner).
+   Strike from the brief whatever hints at an answer, and list in this file what was struck and why.
+   Then show the owner the brief whole in the chat and ask what is wrong or missing. **Wait for the
+   answer**, put it in, commit. Only then make three folders outside every repository,
+   `C:\Coding\designs\opus`, `…\neon` and `…\codex`, each holding `brief.md` alone, and tell the
+   owner the steps of 3.
+3. **Each model, a new session in its own folder** (any order, one after the other). The owner
+   opens a terminal there (`cd C:\Coding\designs\opus`, then `claude`; `neon`, then `agy`;
+   `codex`, then `codex`), at High as before, and pastes this:
+
+   > Read brief.md in this folder. It is all you get: open no other folder or file on this device and
+   > no earlier conversation or memory. If the brief hints at an answer, say where before you design.
+   > Research widely on the web how others meet a need like this, with each source's date and how
+   > strong it is. Then write design.md here: two or three designs that truly differ, one of them far
+   > smaller than seems enough. For each: how it works day to day, what it costs, what it gives up,
+   > and what would show it wrong. Choose none. Publish nothing and change nothing outside this folder.
+
+   No user-level instruction file exists for any of the three CLIs on the newer device (looked up 12-18), so
+   nothing of today's system loads there. Skills, plugins and connectors still do.
+4. **Opus 5.5** (`go` in `claude`, here), once all three `design.md` exist. Copy them unchanged to
+   `03-design-opus.md`, `-neon.md` and `-codex.md` (rule 4 scan first) and commit. Then
+   `03-design-differences.md`: where the designs and today's system differ, and what evidence would
+   decide each. Nothing is chosen. Fill in the three lines in `turns.md`: Codex's from its record, the
+   others from the meter readings before and after, else *unclear*. Then dispatch 3b by area.
 
 ### Step 3b — Depth + verification + merge
 
@@ -350,8 +382,8 @@ published data and at the prices in `03-plan-capacity.md`. Buying or trying one 
   and the contract, and added `data/topup-runners.json` for all seven projects and
   `data/topup-ab-claude-newer.json`, `-agy-newer.json` and `-compare-newer.json`.
   Turn 5 (12-18) added `data/topup-labels-newer.json` (blind message and refusal tallies, Codex) and
-  the Stage 3a top-up section (groups A–D) + B7 correction in `02-evidence.md` (Neon, awaiting Opus 5.5
-  verification).
+  the Stage 3a top-up section (groups A–D) + B7 correction in `02-evidence.md` (Neon; checked in
+  `03-topup-evidence-review-opus.md`, two blocking points for Neon to mend).
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,

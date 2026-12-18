@@ -21,4 +21,5 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | Top-up 4, step 2: C mended, Neon's fixes checked (12-18) | mending and checking | GPT-6.3 Astra, high | 41 → 52 | 1.7% | |
 | Top-up 4, step 3: A/B extracted, the command reader mended (12-18) | extraction and mending | Opus 5.5, high | 0 → 6 | 0.8% | |
 | Top-up 5, step 1 (12-18) | blind labels and tally | GPT-6.3 Astra, high | 52 → 57, reset, 0 → 9 | unclear (window reset midway) | |
-| Top-up 5, step 2: scope/process diffs checked, top-up evidence written (12-18) | evidence write-up and review | Neon, high | 26 → 30 | 1.1% | |
+| Top-up 5, step 2: scope/process diffs checked, top-up evidence written (12-18) | evidence write-up and review | Neon, high | 26 → 30 | 1.1% | 1 blocking point (the wide rate), given to open designs turn 1 |
+| Top-up 5, step 3: top-up evidence checked, open designs dispatched (12-18) | checking figures | Opus 5.5, high | 8 → 12 | 0.5% | |
