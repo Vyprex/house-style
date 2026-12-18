@@ -89,6 +89,25 @@ Added by the owner after the gate (2026-12-17), before Stage 2 began, verbatim a
   tasks, and settings. For each: what it would replace or make easier in our workflow, and what
   carries across the three CLIs.
 
+The owner's questions of 2026-12-18 (Stage 2d), answered from the scope above and confirmed by the
+owner, in short:
+
+- **Under S4 and S2:** existing code is not cleaned up in this round. The round delivers one
+  central routine, the replacement for `HEALTH.md`, that any project runs whenever it chooses to
+  clean up and structure its code, and Stage 4 names each project's first pass. The first pass
+  should be the big one and later passes should find little, but the routine stays for every
+  later pass, since the rules keep changing.
+- **Under S11:** the structure is to improve itself, so that no restructure of this size is
+  needed again: later change comes in small, continuous steps. This is the aim, not a promise
+  (models and CLIs change), and Stage 4's plan shows how it is met.
+- **Under S1, S2 and S14:** the kit is questioned as a whole: whether it makes sense as it is,
+  whether there is a better way to handle it, and whether it is needed at all. So is what else,
+  besides frontend design, should have a central place like the kit (the 3a clean sheets are where
+  such candidates surface). Something central for the Android projects may be found and designed.
+  Building it needs the owner's go, since `kit/android/` is out of scope.
+- **For reading the baselines:** a figure from git history compared across projects also compares
+  eras, because the house rules changed throughout (`02-evidence-review-opus.md`, note 5).
+
 ## Baselines (fixed in Stage 2, judged in Stage 6)
 
 At least, wherever the data supports them:
