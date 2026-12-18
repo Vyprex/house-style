@@ -1,5 +1,5 @@
 // Plants each fault in a copy of the top-up's scripts and says whether that script's test sees it.
-// Usage, from the repository's root: node reviews/whole-2026-12-17/scripts/topup-plant.mjs <ab|git|claude|agy>
+// Usage, from the repository's root: node reviews/whole-2026-12-17/scripts/topup-plant.mjs <ab|git|claude|agy|compare>
 // A new script adds its own list under its name (topup-<name>.mjs, topup-<name>.test.mjs).
 import { spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -127,6 +127,37 @@ const FAULTS = {
     ['old sessions kept', "else if (events.at(-1).t < SINCE) leftOut.beforeWindow++;", ''],
     ['other projects read', "if (group !== 'house') continue;", ''],
     ['samples always drawn', "if (samples) {", "if (true) {"],
+    ['mistyped CLI option let through', "else throw new Error(`not an option", "else if (false) throw new Error(`not an option"],
+  ],
+  compare: [
+    ['wrong contract accepted for claude', "if (claude.contract !== CONTRACT) throw", "if (false) throw"],
+    ['wrong contract accepted for agy', "if (agy.contract !== CONTRACT) throw", "if (false) throw"],
+    ['non-claude report accepted as claude', "if (claude.cli !== 'claude') throw", "if (false) throw"],
+    ['non-agy or codex report accepted as agy', "if (agy.cli !== 'agy') throw", "if (false) throw"],
+    ['mismatched windows accepted', "if (claude.windows?.a !== agy.windows?.a || claude.windows?.b !== agy.windows?.b) {", "if (false) {"],
+    ['head mismatch ignored', "mismatches.push({ project, claude: c, agy: a });", ''],
+    ['claude window does not beat agy interval', "if (cJoin === 'window' && aJoin === 'interval') return { cli: 'claude', join: 'window', windowOverInterval: true };", ''],
+    ['agy window does not beat claude interval', "if (aJoin === 'window' && cJoin === 'interval') return { cli: 'agy', join: 'window', windowOverInterval: true };", ''],
+    ['same-rank both-CLI join picks claude instead of ambiguous', "return { cli: 'both', join: 'ambiguous', windowOverInterval: false };", "return { cli: 'claude', join: cJoin, windowOverInterval: false };"],
+    ['ambiguous non-match downgraded to unmatched', "const join = (cJoin === 'ambiguous' || aJoin === 'ambiguous') ? 'ambiguous' : 'unmatched';", "const join = 'unmatched';"],
+    ['mergeRows sorts by hash breaking chronological order', "for (const { claude: c, agy: a } of byKey.values()) {", "for (const key of [...byKey.keys()].sort(sortText)) { const { claude: c, agy: a } = byKey.get(key);"],
+    ['mergeRows double-counts commits instead of merging by hash', "if (byKey.has(k)) byKey.get(k).agy = r;\n    else byKey.set(k, { claude: null, agy: r });", "byKey.set(`${k}|agy`, { claude: null, agy: r });"],
+    ['ambiguous both-CLI commit keeps observed finder', "finder = { result: stated ? 'stated' : 'unclear', stated, observed: null };", "finder = f;"],
+    ['showingDefectWide omits defectWideOnly', "const showingWide = showingStrict + (s.showingNext?.defectWideOnly || 0);", "const showingWide = showingStrict;"],
+    ['diffMetrics flips sign', "round1(a.share - b.share)", "round1(b.share - a.share)"],
+    ['unmatched stratum leaked into matched', "if (hasC && hasA) {", "if (hasC || hasA) {"],
+    ['unmatched strata not sorted Agora agy-only first', "const rank = (x) => (x.project === 'Agora' && x.cli === 'agy' ? 0 : x.cli === 'agy' ? 1 : 2);", "const rank = () => 0;"],
+    ['zero-session stratum kept in comparison', "if (!hasC && !hasA) continue;", "if (false) continue;"],
+    ['episodes double-counted instead of deduplicated', "const allKeys = [...new Set([...cMap.keys(), ...aMap.keys()])].sort(sortText);", "const allKeys = [...cMap.keys(), ...aMap.keys()].sort(sortText);"],
+    ['episode mismatch not detected', "&& ae.outcome === ce.outcome", "&& true"],
+    ['mixed-CLI episode attributed to one CLI', "const cli = clis.size === 2 || uRows.some((r) => r.cli === 'both') ? 'mixed'", "const cli = false ? 'mixed'"],
+    ['rule14 byHash double-counts opportunities', "if (byKey.has(k)) byKey.get(k).agy = r;\n      else byKey.set(k, { claude: null, agy: r });", "byKey.set(`${k}|agy`, { claude: null, agy: r });"],
+    ['rule14 perCliOnly adds opportunities across CLIs', "opportunities: cOpp,", "opportunities: cOpp + aOpp,"],
+    ['rule14 perCliOnly ignores repo count mismatch', "matchesRepoCounts: cOpp === aOpp && cListed === aListed,", "matchesRepoCounts: true,"],
+    ['stillness adds opportunities across CLIs', "const opp = cStill.opportunities ?? 0;", "const opp = (cStill.opportunities ?? 0) + (aStill.opportunities ?? 0);"],
+    ['stillness ignores mismatch', "&& (cStill.motionAdded ?? 0) === (aStill.motionAdded ?? 0)", "&& true"],
+    ['rule11 warnedRate divides by past150k instead of sessions', "warnedRate: wilson(r11.warned ?? 0, r11.sessions ?? 0),", "warnedRate: wilson(r11.warned ?? 0, r11.past150k ?? 0),"],
+    ['assertClean bypassed on output', "return assertClean({", "return ((x) => x)({"],
     ['mistyped CLI option let through', "else throw new Error(`not an option", "else if (false) throw new Error(`not an option"],
   ],
 };

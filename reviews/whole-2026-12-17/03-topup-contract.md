@@ -181,7 +181,20 @@ the join is by time:
 
 **Matched comparison (Neon):** only strata both CLIs hold are compared. Every other stratum is
 listed with its size, Agora's `agy`-only ones first. Rates carry their counts. No cause is named,
-and Codex is not ranked.
+and Codex is not ranked. Settled by `topup-compare.mjs` (12-18):
+- Inputs must carry `contract: 'topup-ab/1'`, `cli: 'claude'` and `cli: 'agy'` (never Codex or
+  duplicate/swapped CLIs), and matching `windows`; repo `heads` drift is flagged in `headMismatches`.
+- `a.rows` merges by `(project, hash)` while keeping chronological input order (so `episodes`'s
+  `shownBy` takes the first `shown` commit). When both CLIs match a commit, `window` outranks
+  `interval` (counted in `windowOverInterval`); same-rank overlap (`window`+`window` or
+  `interval`+`interval`) stays `cli: 'both'`, `join: 'ambiguous'`, `kind: 'unjoined'`, with
+  `observed: null`.
+- `a.episodes` and `b.stillness` are deduplicated across CLIs (never added); episodes are tagged
+  `cli: 'claude' | 'agy' | 'mixed' | 'none'`. `b.rule14` merges by `(project, hash)`
+  (`mergeMode: 'byHash'`) when both outputs carry per-commit `rows` (B4), and otherwise keeps
+  repository totals once with per-CLI counts apart (`mergeMode: 'perCliOnly'`).
+- `b.rule11.warnedRate` uses `rule11.sessions` as denominator (warnings can fire before 150k).
+- Writes `data/topup-ab-compare-<device>.json` (or `--stdout`), gated by `assertClean`.
 
 ## B. Refusals, opening, rules
 
