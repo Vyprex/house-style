@@ -52,9 +52,7 @@ named `newer`), or asks a device with none to be named; the projects' copies of 
 at their next carry (`check-shared.sh` names them changed till then). **Next: the whole structural review** (on owner **`go`**: read
 `reviews/whole-2026-12-17/STATE.md` and run only your model's section — Opus 5.5 or Neon — honoring
 every "do not read yet" guard; verbatim brief in `owner-brief.md`, `COLLECT.md` held for this joint
-round, never solo). 0–2b, Codex setup done 12-17; 2c done 12-18 (the older's transcripts a
-`DEVICES.md` task); next step 2d, Neon's `02-evidence.md` (`go` in `agy`).
-Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
+round, never solo). 0–2b & Codex setup done 12-17; 2c & 2d draft (`02-evidence.md`) done 12-18 (`older` transcripts in `DEVICES.md`); next: 2d verify, Opus 5.5 (`go` in `claude`). Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
 prototype bar, Agora's shell with no top bar, Manhwara's failed reader page and placeholder note,
 mark on `.hk-progress` for Agora; to sort: Manhwara's *a short wait shows nothing*) paused until
 the Stage 4 plan (Opus 5.5's call on the owner's word, 12-17). House-rules entries waiting for the

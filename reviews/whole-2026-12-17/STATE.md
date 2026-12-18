@@ -28,11 +28,17 @@ whole; its transcripts name model, effort, tokens per request, the owner's turns
 id) and both limit windows; it runs neither the start-of-session check nor the status line (a hook
 wrapper, Stage 4). Codex transcripts are one more source for 2c's scripts, from 12-17 on.
 
-**Next:** step 2d — **Neon** (`go` in `agy`): write `02-evidence.md` from the seven scripts'
-`data/` files (below, *Step 2d*), with your own review notes (`02-script-review-neon.md`, turn 5
-notes 1–3, 5, 6, and note 4's two parts not taken) read into what each number cannot tell; the
-older device's transcripts (`DEVICES.md`, under `older`) named as a gap until they are in. Then
-**Next** becomes Opus 5.5's check of every pointer.
+**Next:** step 2d verify — **Opus 5.5** (`go` in `claude`): check every pointer in
+`02-evidence.md` (blocking-only). Once cleared, **Next** becomes Stage 3a (blind whole views,
+opening with the clean-sheet sketch; Codex joins at the Stage 3 boundary per `00-process.md`).
+Step 2d written 12-18 (Neon): `02-evidence.md` compiles all 11 `01-scope.md` baselines (B1–B11) plus
+supplementary S5/S10/S12 facts from the 7 `data/` files and `02-codex-setup.md`, incorporating all
+review notes from `02-script-review-neon.md` (turn 3 notes 1–4; turn 5 notes 1–3, 5, 6 and note 4's
+two untaken parts) and `02-script-review-opus.md` (notes 1–4), documenting the `older` device
+transcript gap (`DEVICES.md`), flagging `gitFaultHistory` summary/tag restatements (`da1072e`,
+`a09f0eb`, `b39da9a`), and verifying the two outside-view doc limits (`02-inventory.md` § 7:
+Anthropic's 200-line `CLAUDE.md` guideline and Codex's 32 KiB `project_doc_max_bytes` default).
+Scanned rule-4 clean (no drive letters, home paths, or account names).
 Turn 6 done 12-18 (Opus 5.5): Neon's 3 blocking points fixed, each fixture seen to fail first:
 B1 `pendingEntries` takes a batch before the colon (Manhwara 55 interface entries, as Neon
 counted); B2 `health` reads `health pass` or `HEALTH.md` only, a carry seeding one as a backlog
@@ -149,7 +155,7 @@ top-up, no more (`00-process.md`, *No loops*).
   `transcripts-agy-newer.json`, `checks-and-gates.json`, `docs-and-drift.json`,
   `transcripts-claude-newer.json`, `reviews-and-lessons.json`, `project-quality.json` written;
   `transcripts-claude-older.json`, `transcripts-agy-older.json` waiting on the older device),
-  `02-evidence.md` (waiting).
+  `02-evidence.md` (written, awaiting verification).
 - Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
   `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.
 - Stage 0: `00-process.md` (agreed), `00-process-*.md`, `00-review-*.md`.
