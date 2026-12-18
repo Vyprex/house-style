@@ -83,10 +83,13 @@ Numbered so Stage 2–6 can point at them. Each names the baselines it is judged
        *measured*, *published* or *guessed*.
      - Stage 4 also names the fixed set of real past tasks (§ Decisions 2): which, their known right
        outcomes, which models and efforts, and what it costs of each plan. Frontend and app
-       code are in it. It runs early in Stage 5, each task blind, some at two efforts, once the
-       owner has heard the cost and said go.
-     - Stage 6 judges the split on those tasks, Stage 5's lines in `turns.md` and the owner's
-       corrections. What is still thin stays marked as a trial.
+       code are in it. It holds **only what existing data and real work leave open** (a model or
+       effort never used here, say), as the owner trusts those over trials (the brief; 12-17). It
+       runs early in Stage 5, each task blind, once the owner has heard the cost and said go.
+     - Stage 6 judges the split on the owner's corrections and Stage 5's real work first, the tasks
+       as support. What is still thin stays marked as a trial.
+     - **Combinations are compared, not only single models:** who plans, builds and checks may each
+       be another model, effort or provider, or all one (the owner, 12-18).
      - A plan's worth is decided at its renewal, after some weeks of normal project work. Until then
        this review's figures are no ground for a larger plan or a yearly one.
 - **S10 Roles.** Orchestrator, implementer and tester as one model today, against splits: fresh
@@ -220,10 +223,12 @@ These are results to show. How is open: no means is set here, and one named anyw
 8. **Small gains count together.** Parts are judged by what they do for the whole. One that only
    adds, and serves none of the numbers, is left out.
 9. **The whole of what is agreed is built,** and real project work shows early whether it helps.
-10. **A way of working stays only where it beat the alternatives** on like work, its whole chain
+10. **The owner is asked less:** Stage 4 proposes what runs on without a `go`, what is decided within
+    set bounds, and what stays the owner's (`01-owner-answers.md`, question 8).
+11. **A way of working stays only where it beat the alternatives** on like work, its whole chain
     counted. One top model alone is among them.
-11. **The result can correct itself and shrink,** shown once on a real case before the round closes.
-12. **A missed target** has its cause found and is mended once. Missed again, what was built for it
+12. **The result can correct itself and shrink,** shown once on a real case before the round closes.
+13. **A missed target** has its cause found and is mended once. Missed again, what was built for it
     is taken out, unless the owner keeps it with a reason.
 
 ### Against our own bias (the owner, 12-18)

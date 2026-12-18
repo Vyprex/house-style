@@ -54,7 +54,8 @@ Each stage writes numbered files in `reviews/whole-2026-12-17/` (`01-…`, `02-�
      of 2a covered mostly the CLIs' own documents. So:
      1. One model writes a need brief of one page: the owner, what gets made, devices, money, what is
         scarce, what went wrong in plain words. No part of today's system or idea for a new one is
-        named. Another model strikes whatever hints at an answer.
+        named. Another model strikes whatever hints at an answer. The owner reads it once and says
+        what is wrong or missing, before any design starts.
      2. Each model, in a **new session in an empty folder outside every repository** (a session here
         loads `AGENTS.md` by itself), reads that brief alone, researches widely how others solve this
         need, sources dated and their strength said, and writes two or three designs that truly
@@ -79,7 +80,7 @@ Each stage writes numbered files in `reviews/whole-2026-12-17/` (`01-…`, `02-�
      move.
    - The split between models, efforts and plans is a trial one, and the plan names the fixed task
      set that tests it (`01-scope.md`, S9 point 8; added 12-18).
-   - Each plan also says how it meets `01-scope.md`, *Done* 7–12, and which designs it weighed and
+   - Each plan also says how it meets `01-scope.md`, *Done* 7–13, and which designs it weighed and
      why they lost (added 12-18).
 5. **Build (no routine gate, except normal house-rule stops):**
    - **Turns throughout** in `C:\Coding\house-style`, non-overlapping item ownership.
@@ -100,7 +101,7 @@ Each stage writes numbered files in `reviews/whole-2026-12-17/` (`01-…`, `02-�
 6. **Test the outcome (owner gate):**
    - Re-run the Stage 2 audit scripts. Both models write blind verdicts on whether each item moved
      its baseline number and what remains wrong. They judge the trial split too (S9 point 8),
-     and *Done* 7–12.
+     and *Done* 7–13.
    - One merged report and owner gate: close the round, or send named items back to Stage 5.
 7. **`COLLECT.md`:** runs after Stage 6 closes. Its lessons include how this process itself went.
 

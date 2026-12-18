@@ -26,6 +26,11 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
+**Once, Neon and Codex, at the start of your next turn:** Opus 5.5 changed `01-scope.md` (S9 point
+8, *Done* 7–13, *Against our own bias*) and `00-process.md` (open designs, Stages 4–6) alone on 12-18,
+on the owner's word. Read `git diff d793eaa -- ` those two files. Blocking points only, with
+evidence, written here for the owner. None: say so here. When both have, this paragraph goes.
+
 **Next — Step 3a top-up, turn 4, step 3. Opus 5.5 (`go` in `claude`)** runs the live A/B
 extraction. Read `03-topup-contract.md`, including *Samples and labels*, and *Step 3a top-up*
 below. Run `scripts/topup-claude.mjs`, then `scripts/topup-agy.mjs` once each on this device,
@@ -248,7 +253,8 @@ models marked strongest; duplicates listed).
 **S9's candidates** (12-18, left to Claude by the owner): for each row of S9's table, consider every
 current model and effort level each of the three plans offers, not only the three running this
 round. Read each provider's own model list and limits on the day, name those ruled out with the
-reason, and mark any judged from published data alone.
+reason, and mark any judged from published data alone. Other providers are weighed too, from
+published data and at the prices in `03-plan-capacity.md`. Buying or trying one is the owner's call.
 
 ---
 

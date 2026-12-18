@@ -116,6 +116,11 @@ share, and later what had to be mended. Stage 4 decides on that, not on the tabl
 
 ## The owner's answers (12-18)
 
+- **A new subscription costs the normal price:** Claude Pro 22 €, Gemini Pro 22 €, ChatGPT Plus 23 €
+  a month. The 6 € and 0 € above hold for the accounts there are, not for another.
+- **More usage is always of use:** there is always more to do on the projects. So a plan is worth
+  what its room gets done, and room saved on one piece goes into the next, not into a lower bill.
+- Plans from other providers are open.
 - The second Claude Pro account in the records (used 12-14 to 12-17) is not reliably available: it
   is not counted as capacity.
 - Several accounts in Claude Code or in `agy` are no problem (the owner's word), so a second account
