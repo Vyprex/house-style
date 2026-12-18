@@ -77,6 +77,18 @@ Numbered so Stage 2–6 can point at them. Each names the baselines it is judged
      worth its fee for the work it really did. This is how points 1, 2 and 4 measure cost and
      size. The rules are in `03-plan-capacity.md`, *How plans and models are compared*. Stage 4
      decides on `turns.md`, kept from here on, and may change the method if the log shows it wrong.
+  8. **A trial split first** (left to Claude by the owner, 12-18). `turns.md` will hold only review
+     work, all at High, so it cannot settle frontend, app code, effort or a plan's worth. So:
+     - Stage 4 sets a **trial** split of work between models, efforts and plans, each choice marked
+       *measured*, *published* or *guessed*.
+     - Stage 4 also names the fixed set of real past tasks (§ Decisions 2): which, their known right
+       outcomes, which models and efforts, and what it costs of each plan. Frontend with the kit and
+       app code are in it. It runs early in Stage 5, each task blind, some at two efforts, once the
+       owner has heard the cost and said go.
+     - Stage 6 judges the split on those tasks, Stage 5's lines in `turns.md` and the owner's
+       corrections. What is still thin stays marked as a trial.
+     - A plan's worth is decided at its renewal, after some weeks of normal project work. Until then
+       this review's figures are no ground for a larger plan or a yearly one.
 - **S10 Roles.** Orchestrator, implementer and tester as one model today, against splits: fresh
   contexts and subagents within one CLI as the cheap form, and cross-model review or testing for
   higher-stakes work. Weighed against coordination cost. The owner's own switching effort can be

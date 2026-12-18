@@ -64,8 +64,12 @@ Each stage writes numbered files in `reviews/whole-2026-12-17/` (`01-â€¦`, `02-â
    - Each item names: the finding number(s) it answers, what it changes (rules, tools, scripts,
      templates, projects), its cost, how it will be tested, and which baseline number it should
      move.
+   - The split between models, efforts and plans is a trial one, and the plan names the fixed task
+     set that tests it (`01-scope.md`, S9 point 8; added 12-18).
 5. **Build (no routine gate, except normal house-rule stops):**
    - **Turns throughout** in `C:\Coding\house-style`, non-overlapping item ownership.
+   - **The fixed task set runs early**, blind, once the owner has heard its cost and said go
+     (S9 point 8). Every build and review turn leaves its line in `turns.md`.
    - **Branch-and-review before `main` (this round only; the owner's 11-30 standing rule stays
      unchanged outside this round):** for every `house-style` build item and any bespoke project
      structural edit, the implementer works on branch `whole/<item>`, writes checks and sees each
@@ -80,7 +84,7 @@ Each stage writes numbered files in `reviews/whole-2026-12-17/` (`01-â€¦`, `02-â
      over the batch rather than per-project branch/merge cycles.
 6. **Test the outcome (owner gate):**
    - Re-run the Stage 2 audit scripts. Both models write blind verdicts on whether each item moved
-     its baseline number and what remains wrong.
+     its baseline number and what remains wrong. They judge the trial split too (S9 point 8).
    - One merged report and owner gate: close the round, or send named items back to Stage 5.
 7. **`COLLECT.md`:** runs after Stage 6 closes. Its lessons include how this process itself went.
 
