@@ -49,6 +49,18 @@ Each stage writes numbered files in `reviews/whole-2026-12-17/` (`01-…`, `02-�
 3. **Audit (no routine gate; conditional pause):**
    - **3a — Whole view (both, blind):** each writes the ~10 structural problems it sees across
      everything from `data/` and its own reading (kept short so the whole is not lost).
+   - **Open designs (all, blind, one pass; added 12-18, before 3b):** `01-scope.md`, *Against our own
+     bias*. The 3a sketches were written after reading the scope and baselines, and the outside view
+     of 2a covered mostly the CLIs' own documents. So:
+     1. One model writes a need brief of one page: the owner, what gets made, devices, money, what is
+        scarce, what went wrong in plain words. No part of today's system or idea for a new one is
+        named. Another model strikes whatever hints at an answer.
+     2. Each model, in a **new session in an empty folder outside every repository** (a session here
+        loads `AGENTS.md` by itself), reads that brief alone, researches widely how others solve this
+        need, sources dated and their strength said, and writes two or three designs that truly
+        differ, one of them far smaller than seems enough. For each: what would show it wrong.
+     3. Once all are committed, one model lists where the designs and today's system differ, and what
+        evidence would decide each. 3b looks for that evidence too. Nothing is chosen here.
    - **3b — Depth (split by area + verification):** scope areas split equally (and by measured
      strength where data supports it), sized below ~150k per turn. Each audits its areas in depth.
      The other model **verifies** every finding's evidence pointer and **samples the area for
@@ -59,15 +71,16 @@ Each stage writes numbered files in `reviews/whole-2026-12-17/` (`01-…`, `02-�
      disagreement between the models or challenges an established owner preference — in that case,
      pause briefly for an owner call before blind Stage 4 planning.
 4. **Plan (owner gate):**
-   - Blind Pass 1 from `03-findings.md` (`04-plan-<model>.md`), Pass 2 (`04-review-<model>.md`),
+   - Blind Pass 1 from the open designs and `03-findings.md`, today's system as one candidate among
+     them (`04-plan-<model>.md`), Pass 2 (`04-review-<model>.md`),
      owner gate -> `04-plan.md` (ordered).
    - Each item names: the finding number(s) it answers, what it changes (rules, tools, scripts,
      templates, projects), its cost, how it will be tested, and which baseline number it should
      move.
    - The split between models, efforts and plans is a trial one, and the plan names the fixed task
      set that tests it (`01-scope.md`, S9 point 8; added 12-18).
-   - Each plan also gives the targets, the groups and waves, the path a piece of work takes through
-     the roles, and the upkeep loop (`01-scope.md`, *Done* 7–12; added 12-18).
+   - Each plan also says how it meets `01-scope.md`, *Done* 7–12, and which designs it weighed and
+     why they lost (added 12-18).
 5. **Build (no routine gate, except normal house-rule stops):**
    - **Turns throughout** in `C:\Coding\house-style`, non-overlapping item ownership.
    - **The fixed task set runs early**, blind, once the owner has heard its cost and said go
@@ -87,7 +100,7 @@ Each stage writes numbered files in `reviews/whole-2026-12-17/` (`01-…`, `02-�
 6. **Test the outcome (owner gate):**
    - Re-run the Stage 2 audit scripts. Both models write blind verdicts on whether each item moved
      its baseline number and what remains wrong. They judge the trial split too (S9 point 8),
-     the targets, and whether the upkeep loop has gone round once (*Done* 7, 11, 12).
+     and *Done* 7–12.
    - One merged report and owner gate: close the round, or send named items back to Stage 5.
 7. **`COLLECT.md`:** runs after Stage 6 closes. Its lessons include how this process itself went.
 

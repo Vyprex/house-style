@@ -226,10 +226,18 @@ No live extraction until reviewed. Each turn updates Next, Files and § Now, com
    Then dispatch the reviewed scripts for one extraction per source, with the older-device
    work coordinated through `DEVICES.md` where needed. Keep missing coverage explicit.
 5. Add sanitized aggregates and repo-relative pointers in `data/`, summarize in
-   `02-evidence.md` and independently verify as in 2d before dispatching 3b. Carry the
+   `02-evidence.md` and independently verify as in 2d before dispatching the open designs. Carry the
    approved questions into depth review even when the data cannot answer them directly.
 
+### Open designs (after the top-up, before 3b; added 12-18 on the owner's word)
+
+As `00-process.md`, Stage 3, says, and `01-scope.md`, *Against our own bias*. The turn that closes
+the top-up dispatches it and tells the owner, step by step, how to start each session in the empty
+folder. A model that finds the brief hinting at an answer says so before it designs.
+
 ### Step 3b — Depth + verification + merge
+
+Besides S1–S14, it takes the list of where the open designs and today's system differ.
 
 Scope areas S1–S14 split across all three models (equally and by measured strength where data
 supports it), sized below ~150k per turn. Each audits its areas in depth; another model **verifies**
