@@ -45,11 +45,27 @@ from the desktop app's sessions, whose account no record read here names.
 page, `learn.chatgpt.com/docs/pricing`, read that day). Every call priced here was Astra's. Bought credits
 follow API prices exactly (25 to the API dollar, Astra and Sol alike), but the messages included in
 Plus's five hours do not: 6.3 Astra 18–150, 6.2 Astra 6–50 at the same price, 6.2 Sol 17–180 at a
-quarter of it. So 6.3 Astra gets about 3 to 4 times the API dollars the others do. Inferred, if a
-message costs about the same tokens on each: a week on Sol or 6.2 Astra is about $26–41, not
-$109–124. OpenAI calls the ranges estimates and gives no weekly figure. A measurement would settle
-it: one real task on Sol alone, `tools/usage.mjs` before and after. Until then the capacity table
-gives Plus a size per model, and a size read over mixed models is not used.
+quarter of it. So Plus's limits do not follow API prices, and dollars cannot say how much work a plan
+holds. (A week of $26–41 on the other models, written here earlier that day, is withdrawn: it was
+fewer dollars, not less work.)
+
+**By work done, the three are close** (12-18, the owner's second doubt). Turns of this review, each
+as a share of its own plan's week, from each CLI's meter. API prices only split a plan's use
+between its own sessions:
+
+| Like work | Claude Pro (Opus 5.5) | Gemini Pro, one account (Neon) | ChatGPT Plus (6.3 Astra) |
+|---|---|---|---|
+| 3a, the blind whole view | 0.9% | 1.0% | 1.8% |
+| Top-up, the main script turn | 3.4% | 4.8% | 4.5% |
+| Top-up, a mending turn | about 1% | 2.2% | 1.7% |
+| Together | about 5.3% | 8.0% | 8.0% |
+
+So Plus held about as much of this work as one Gemini Pro account, and about two thirds of Claude
+Pro. Rough: three turns each, not the same size, effort settings not matched, quality not weighed,
+Codex's meter in whole per cents.
+
+**Proposed, not yet agreed:** the capacity table counts a plan by the share of its week an accepted
+piece of work takes. API dollars stay only for splitting one plan's use between its sessions.
 
 ## Agreed
 
