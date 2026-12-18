@@ -298,17 +298,117 @@ test('tool kinds, parallel FIFO pairing, exit codes and refusals', () => {
   ]);
   assert.equal(results[4].text, guardText);
   assert.equal(results[5].text, 'Do not write files from an inline node command');
+  // B3: RUNNING command carries pending: true; completed commands do not.
+  assert.equal(results[9].pending, true);
+  assert.equal(results[7].pending, undefined);
 });
 
-test('ask_question extracts owner answers on ok and emits nothing when declined', () => {
+test('B3 & INVALID: RUNNING test is pending (not passed, still attempted); INVALID maps to refusal invalid', () => {
+  const events = readOne([
+    toolStep(T + 1000, [
+      { name: 'run_command', args: { CommandLine: 'npm test', WaitMsBeforeAsync: 500 } },
+      { name: 'run_command', args: { CommandLine: 'git commit -qm "Ship"' } },
+      { name: 'run_command', args: { CommandLine: 'node bad.mjs' } },
+      { name: 'run_command', args: { CommandLine: 'sed -i s/a/b/ x.js' } },
+    ]),
+    generic(T + 2000, { status: 'RUNNING', content: 'Command still running' }),
+    generic(T + 3000, { content: '' }),
+    generic(T + 4000, { status: 'INVALID', error: 'Invalid arguments: missing WaitMsBeforeAsync' }),
+    generic(T + 4500, { status: 'INVALID', error: 'tool call denied by pre-tool hook: Do not edit files in place with sed -i' }),
+    planner(T + 5000, { step_index: 2, content: 'Ready for your look:\n1. Open the page.' }),
+    user(T + 6000, '<USER_REQUEST>\nlooks good\n</USER_REQUEST>'),
+  ]);
+  const results = events.filter((e) => e.kind === 'result');
+  assert.deepEqual(results.map((r) => [r.ok, r.refusal, r.pending ?? false]), [
+    [true, null, true],
+    [true, null, false],
+    [false, 'invalid', false],
+    [false, 'guard', false],
+  ]);
+
+  const dir = makeAgy({
+    convs: {
+      pending: [
+        firstCall,
+        toolStep(T + 1000, [{ name: 'run_command', args: { CommandLine: 'npm test', WaitMsBeforeAsync: 500 } }]),
+        generic(T + 2000, { status: 'RUNNING', content: 'still running' }),
+        toolStep(T + 2500, [{ name: 'run_command', args: { CommandLine: 'git commit -qm "Ship"' } }]),
+        generic(T + 3000, { content: '' }),
+        toolStep(T + 3500, [{ name: 'run_command', args: { CommandLine: 'node bad.mjs' } }]),
+        generic(T + 4000, { status: 'INVALID', error: 'Invalid arguments' }),
+        planner(T + 5000, { step_index: 2, content: 'Ready for your look:\n1. Open the page.' }),
+        user(T + 6000, '<USER_REQUEST>\nlooks good\n</USER_REQUEST>'),
+      ],
+    },
+    history: [{ conversationId: 'pending', workspace: AGORA_WS, timestamp: T }],
+  });
+  const { sessions } = readAgy(dir);
+  const agg = ab.aggregate(sessions);
+  assert.equal(agg.b.rule9.opportunities, 1);
+  assert.equal(agg.b.rule9.testsPassed, 0);
+  assert.equal(agg.b.invalid, 1);
+  assert.equal(agg.b.denied, 0);
+  assert.deepEqual(ab.findSignals(sessions[0]), []);
+  // Attempted invocation is still visible to buildReport's observed runners.
+  const rep = reportAgy({ agyDir: dir, device: 'newer', repos: {} });
+  assert.equal(rep.runners.Agora['npm.test'], 1);
+});
+
+test('B4: GENERIC ERROR with both error and content preserves pre-commit refusal without duplicating text', () => {
+  const dir = makeAgy({
+    convs: {
+      gitref: [
+        firstCall,
+        toolStep(T + 1000, [{ name: 'run_command', args: { CommandLine: 'git commit -qm "a very long subject"' } }]),
+        generic(T + 2000, { status: 'ERROR', error: 'Command failed', content: 'Created At: x\npre-commit: STATUS.md is over its budget' }),
+        toolStep(T + 3000, [{ name: 'run_command', args: { CommandLine: 'git commit -qm "short"' } }]),
+        generic(T + 4000, { status: 'ERROR', error: 'exit status 1', content: 'exit status 1\ncommit-msg: the message has no body' }),
+        toolStep(T + 5000, [{ name: 'run_command', args: { CommandLine: 'echo hi' } }]),
+        generic(T + 6000, { status: 'ERROR', error: 'same error', content: 'same error' }),
+      ],
+    },
+    history: [{ conversationId: 'gitref', workspace: AGORA_WS, timestamp: T }],
+  });
+  const { sessions } = readAgy(dir);
+  const results = sessions[0].events.filter((e) => e.kind === 'result');
+  assert.equal(results[0].text, 'Command failed\nCreated At: x\npre-commit: STATUS.md is over its budget');
+  assert.equal(results[1].text, 'exit status 1\ncommit-msg: the message has no body');
+  assert.equal(results[2].text, 'same error');
+  const refs = ab.gitRefusals(sessions[0]);
+  assert.equal(refs.length, 2);
+  assert.deepEqual(refs[0].reasons, ['statusBudget']);
+  assert.deepEqual(refs[1].reasons, ['noBody']);
+});
+
+test('B5: mixed and duplicate step_index call numbering stays unique through checkSession and aggregate', () => {
+  const dir = makeAgy({
+    convs: {
+      mixed: [
+        planner(T, { step_index: 1, content: 'One.' }),
+        planner(T + 1000, { content: 'Two without step_index.' }),
+        planner(T + 2000, { step_index: 1, content: 'Three with duplicate step_index 1.' }),
+      ],
+    },
+    history: [{ conversationId: 'mixed', workspace: AGORA_WS, timestamp: T }],
+  });
+  const { sessions } = readAgy(dir);
+  assert.equal(sessions.length, 1);
+  assert.deepEqual(ab.checkSession(sessions[0]), []);
+  const calls = sessions[0].events.filter((e) => e.kind === 'call');
+  assert.equal(calls.length, 3);
+  assert.equal(new Set(calls.map((c) => c.id)).size, 3);
+  assert.doesNotThrow(() => ab.aggregate(sessions));
+});
+
+test('ask_question extracts multiline owner answers on ok and emits nothing when declined', () => {
   const events = readOne([
     toolStep(T + 1000, [{ name: 'ask_question', args: { questions: [] } }]),
-    generic(T + 2000, { content: 'Created At: x\nCompleted At: y\nDuration: 5s\nA1: Option A\nA2: Option B' }),
+    generic(T + 2000, { content: 'Created At: x\nCompleted At: y\nDuration: 5s\nQ1: First?\nA1: Option A\nmore detail\nQ2: Second?\nignored question wrap\nA2: Option B' }),
     toolStep(T + 3000, [{ name: 'ask_question', args: { questions: [] } }]),
     generic(T + 4000, { status: 'ERROR', error: 'The user declined this tool call.', content: 'Created At: x\nThe user declined this tool call.' }),
   ]);
   assert.deepEqual(events.filter((e) => e.kind === 'owner'), [
-    { t: T + 2000, kind: 'owner', text: 'Option A\nOption B', via: 'question' },
+    { t: T + 2000, kind: 'owner', text: 'Option A\nmore detail\nOption B', via: 'question' },
   ]);
   assert.deepEqual(events.map((e) => e.kind), ['tool', 'result', 'owner', 'tool', 'result']);
 });

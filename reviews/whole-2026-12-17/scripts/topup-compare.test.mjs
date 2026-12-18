@@ -44,7 +44,7 @@ function baseReport(cli, overrides = {}) {
     guard: 'abcdef123456',
     notes: NOTES,
     reader: { sessions: 1, leftOut: {}, dropped: {} },
-    a: { strata: {}, git: {}, episodes: { startedBeforeWindow: 0, byProject: {}, list: [] }, rows: [] },
+    a: { strata: {}, git: {}, commits: [], episodes: { startedBeforeWindow: 0, byProject: {}, list: [] }, rows: [] },
     b: {
       sessions: 0,
       guard: { total: 0, byRule: {}, target: {}, next: {}, todayRefuses: 0 },
@@ -52,6 +52,7 @@ function baseReport(cli, overrides = {}) {
       otherHookRefusals: 0,
       declined: 0,
       denied: 0,
+      invalid: 0,
       opening: Object.fromEntries(OPENING_PARTS.map((p) => [p, { recorded: 0 }])),
       firstReads: {
         reachedWork: 0, truncated: 0, byClass: {},
@@ -167,6 +168,28 @@ test('compareStrata: matches only shared strata, orders Agora agy-only first, ke
   agy.a.strata['Manhwara|2026-12-H1|ui'] = s(3, 20, 4, 6, 5, { defectStrict: 2, defectWideOnly: 1, approval: 2 }, { approvals: 4, resume: 3, signoff: 1 });
   claude.a.git['Manhwara|2026-12-H1|ui'] = { commits: 4, byJoin: { window: 4 }, roles: { fix: 1 }, finders: {} };
   agy.a.git['Manhwara|2026-12-H1|ui'] = { commits: 5, byJoin: { window: 5 }, roles: { rework: 2 }, finders: {} };
+  claude.a.commits = [
+    { project: 'Manhwara', hash: 'a1', join: 'window', when: '2026-12-H1', kind: 'ui' },
+    { project: 'Manhwara', hash: 'c2', join: 'window', when: '2026-12-H1', kind: 'ui' },
+    { project: 'Manhwara', hash: 'c3', join: 'window', when: '2026-12-H1', kind: 'ui' },
+    { project: 'Manhwara', hash: 'c4', join: 'window', when: '2026-12-H1', kind: 'ui' },
+    { project: 'Manhwara', hash: 'a2', join: 'unmatched', when: '2026-12-H1', kind: 'unjoined' },
+    { project: 'Manhwara', hash: 'a3', join: 'unmatched', when: '2026-12-H1', kind: 'unjoined' },
+    { project: 'Manhwara', hash: 'a4', join: 'unmatched', when: '2026-12-H1', kind: 'unjoined' },
+    { project: 'Manhwara', hash: 'a5', join: 'unmatched', when: '2026-12-H1', kind: 'unjoined' },
+    { project: 'Manhwara', hash: 'a6', join: 'unmatched', when: '2026-12-H1', kind: 'unjoined' },
+  ];
+  agy.a.commits = [
+    { project: 'Manhwara', hash: 'a1', join: 'unmatched', when: '2026-12-H1', kind: 'unjoined' },
+    { project: 'Manhwara', hash: 'c2', join: 'unmatched', when: '2026-12-H1', kind: 'unjoined' },
+    { project: 'Manhwara', hash: 'c3', join: 'unmatched', when: '2026-12-H1', kind: 'unjoined' },
+    { project: 'Manhwara', hash: 'c4', join: 'unmatched', when: '2026-12-H1', kind: 'unjoined' },
+    { project: 'Manhwara', hash: 'a2', join: 'window', when: '2026-12-H1', kind: 'ui' },
+    { project: 'Manhwara', hash: 'a3', join: 'window', when: '2026-12-H1', kind: 'ui' },
+    { project: 'Manhwara', hash: 'a4', join: 'window', when: '2026-12-H1', kind: 'ui' },
+    { project: 'Manhwara', hash: 'a5', join: 'window', when: '2026-12-H1', kind: 'ui' },
+    { project: 'Manhwara', hash: 'a6', join: 'window', when: '2026-12-H1', kind: 'ui' },
+  ];
 
   // Zero-session stratum should be ignored
   claude.a.strata['Manhwara|2026-12-H2|docs'] = s(0, 0, 0, 0, 0);
@@ -246,12 +269,70 @@ test('compareStrata: matches only shared strata, orders Agora agy-only first, ke
   });
 });
 
+test('B1 & ownerWide: merged commit denominators follow the same ownership decision; ownerWide stays apart from strict owner', () => {
+  const st = {
+    sessions: 1, ownerMessages: 4, queuedMessages: 0, questionAnswers: 0,
+    byKind: { corrections: 0, asking_again: 0, re_explaining: 0, approvals: 1 },
+    defectStrict: 0, defectWide: 1, approvals: { resume: 1, signoff: 0, answer: 0, continue: 0 },
+    showings: 0, showingNext: {},
+  };
+  const key = 'Manhwara|2026-12-H1|ui';
+
+  // Case 1: sole fix joined by Claude window and agy interval -> Claude 1/1, agy 0/0 (not 0/1)
+  const c1 = baseReport('claude');
+  const a1 = baseReport('agy');
+  c1.a.strata[key] = st;
+  a1.a.strata[key] = st;
+  c1.a.git[key] = { commits: 1, byJoin: { window: 1 }, roles: { fix: 1 }, finders: {} };
+  a1.a.git[key] = { commits: 1, byJoin: { interval: 1 }, roles: { fix: 1 }, finders: {} };
+  c1.a.commits = [{ project: 'Manhwara', hash: 'fix0000001', join: 'window', when: '2026-12-H1', kind: 'ui' }];
+  a1.a.commits = [{ project: 'Manhwara', hash: 'fix0000001', join: 'interval', when: '2026-12-H1', kind: 'ui' }];
+  c1.a.rows = [{ project: 'Manhwara', hash: 'fix0000001', unit: 'round-1', roles: ['fix'], join: 'window', when: '2026-12-H1', kind: 'ui', finder: { result: 'observed', stated: null, observed: 'ownerWide' } }];
+  a1.a.rows = [{ project: 'Manhwara', hash: 'fix0000001', unit: 'round-1', roles: ['fix'], join: 'interval', when: '2026-12-H1', kind: 'ui', finder: { result: 'observed', stated: null, observed: 'owner' } }];
+  c1.b.invalid = 2;
+  a1.b.invalid = 1;
+
+  const rep1 = tc.compareReports(c1, a1);
+  assert.equal(rep1.a.matched[0].claude.joinedCommits, 1);
+  assert.equal(rep1.a.matched[0].agy.joinedCommits, 0);
+  assert.deepEqual([rep1.a.matched[0].claude.fixOrReworkRate.hits, rep1.a.matched[0].claude.fixOrReworkRate.n], [1, 1]);
+  assert.deepEqual([rep1.a.matched[0].agy.fixOrReworkRate.hits, rep1.a.matched[0].agy.fixOrReworkRate.n, rep1.a.matched[0].agy.fixOrReworkRate.share], [0, 0, null]);
+  assert.deepEqual([rep1.a.matchedTotals.claude.fixOrReworkRate.hits, rep1.a.matchedTotals.claude.fixOrReworkRate.n], [1, 1]);
+  assert.deepEqual([rep1.a.matchedTotals.agy.fixOrReworkRate.hits, rep1.a.matchedTotals.agy.fixOrReworkRate.n], [0, 0]);
+  // ownerWide stays separate from strict ownerFoundObservedRate / ownerFoundAnyRate, counted in *WideRate
+  assert.equal(rep1.a.matched[0].claude.ownerFoundObservedRate.hits, 0);
+  assert.equal(rep1.a.matched[0].claude.ownerFoundAnyRate.hits, 0);
+  assert.equal(rep1.a.matched[0].claude.ownerFoundObservedWideRate.hits, 1);
+  assert.equal(rep1.a.matched[0].claude.ownerFoundAnyWideRate.hits, 1);
+  assert.equal(rep1.b.claude.invalid, 2);
+  assert.equal(rep1.b.agy.invalid, 1);
+
+  // Case 2: two interval joins -> neither side keeps numerator OR denominator; overlap recorded in commitsSummary
+  const c2 = baseReport('claude');
+  const a2 = baseReport('agy');
+  c2.a.strata[key] = st;
+  a2.a.strata[key] = st;
+  c2.a.git[key] = { commits: 1, byJoin: { interval: 1 }, roles: { fix: 1 }, finders: {} };
+  a2.a.git[key] = { commits: 1, byJoin: { interval: 1 }, roles: { fix: 1 }, finders: {} };
+  c2.a.commits = [{ project: 'Manhwara', hash: 'fix0000002', join: 'interval', when: '2026-12-H1', kind: 'ui' }];
+  a2.a.commits = [{ project: 'Manhwara', hash: 'fix0000002', join: 'interval', when: '2026-12-H1', kind: 'ui' }];
+  c2.a.rows = [{ project: 'Manhwara', hash: 'fix0000002', unit: 'round-1', roles: ['fix'], join: 'interval', when: '2026-12-H1', kind: 'ui', finder: { result: 'observed', stated: null, observed: 'owner' } }];
+  a2.a.rows = [{ project: 'Manhwara', hash: 'fix0000002', unit: 'round-1', roles: ['fix'], join: 'interval', when: '2026-12-H1', kind: 'ui', finder: { result: 'observed', stated: null, observed: 'owner' } }];
+
+  const rep2 = tc.compareReports(c2, a2);
+  assert.equal(rep2.a.matched[0].claude.joinedCommits, 0);
+  assert.equal(rep2.a.matched[0].agy.joinedCommits, 0);
+  assert.deepEqual([rep2.a.matched[0].claude.fixOrReworkRate.hits, rep2.a.matched[0].claude.fixOrReworkRate.n], [0, 0]);
+  assert.deepEqual([rep2.a.matched[0].agy.fixOrReworkRate.hits, rep2.a.matched[0].agy.fixOrReworkRate.n], [0, 0]);
+  assert.equal(rep2.a.commitsSummary.byCli.both, 1);
+});
+
 test('mergeEpisodes: deduplicates repository episodes and attributes CLI + first chronological shownBy', () => {
   const list = [
-    { project: 'Manhwara', unit: 'round-1', outcome: 'corrected', corrections: 1, rework: 1, partlyDeferred: false, when: '2026-12-H1' },
-    { project: 'Agora', unit: 'screen-3', outcome: 'clean', corrections: 0, rework: 0, partlyDeferred: false, when: '2026-12-H1' },
-    { project: 'Manhwara', unit: 'round-2', outcome: 'open', corrections: 0, rework: 0, partlyDeferred: false, when: '2026-12-H2' },
-    { project: 'Vocara', unit: 'round-9', outcome: 'deferred', corrections: 0, rework: 0, partlyDeferred: false, when: '2026-12-H2' },
+    { project: 'Manhwara', unit: 'round-1', outcome: 'corrected', corrections: 1, rework: 1, partlyDeferred: false, when: '2026-12-H1', hashes: ['zzzz000001', 'aaaa000002'] },
+    { project: 'Agora', unit: 'screen-3', outcome: 'clean', corrections: 0, rework: 0, partlyDeferred: false, when: '2026-12-H1', hashes: ['bbbb000003'] },
+    { project: 'Manhwara', unit: 'round-2', outcome: 'open', corrections: 0, rework: 0, partlyDeferred: false, when: '2026-12-H2', hashes: ['cccc000004'] },
+    { project: 'Vocara', unit: 'round-9', outcome: 'deferred', corrections: 0, rework: 0, partlyDeferred: false, when: '2026-12-H2', hashes: [] },
   ];
   const ep = { startedBeforeWindow: 2, byProject: { Manhwara: { corrected: 1, open: 1 }, Agora: { clean: 1 }, Vocara: { deferred: 1 } }, list };
   // For round-1, first shown is by claude (hash zzz), second shown is by agy (hash aaa) -> mixed, shownBy: claude.
@@ -275,6 +356,38 @@ test('mergeEpisodes: deduplicates repository episodes and attributes CLI + first
   // Detects mismatch when an episode outcome differs between reports
   const modified = { ...ep, list: [{ ...list[0], outcome: 'clean' }, ...list.slice(1)] };
   assert.equal(tc.mergeEpisodes(ep, modified, rows).matches, false);
+});
+
+test('B2 episodes: lone ambiguous showing is ambiguous (not mixed), pre-showing fix excluded by span, unmatched confirmation kept without showing', () => {
+  const ep = {
+    startedBeforeWindow: 0,
+    byProject: {},
+    list: [
+      // 1. Lone ambiguous showing -> ambiguous, NOT mixed
+      { project: 'Manhwara', unit: 'round-1', outcome: 'open', corrections: 0, rework: 0, partlyDeferred: false, when: '2026-12-H1', hashes: ['amb0000001'] },
+      // 2. Fix by agy before Claude showing + Claude confirmation -> claude (span excludes pre0000002)
+      { project: 'Manhwara', unit: 'round-2', outcome: 'clean', corrections: 0, rework: 0, partlyDeferred: false, when: '2026-12-H1', hashes: ['shw0000003', 'cnf0000004'] },
+      // 3. Unmatched confirmation by agy, even with a later showing on the same unit -> agy, shownBy none
+      { project: 'Agora', unit: 'screen-9', outcome: 'unmatched', corrections: 0, rework: 0, partlyDeferred: false, when: '2026-12-H1', hashes: ['unm0000005'] },
+    ],
+  };
+  const rows = [
+    { project: 'Manhwara', hash: 'amb0000001', unit: 'round-1', roles: ['shown'], cli: 'both' },
+    { project: 'Manhwara', hash: 'pre0000002', unit: 'round-2', roles: ['fix'], cli: 'agy' },
+    { project: 'Manhwara', hash: 'shw0000003', unit: 'round-2', roles: ['shown'], cli: 'claude' },
+    { project: 'Manhwara', hash: 'cnf0000004', unit: 'round-2', roles: ['confirmed'], cli: 'claude' },
+    { project: 'Agora', hash: 'unm0000005', unit: 'screen-9', roles: ['confirmed'], cli: 'agy' },
+    { project: 'Agora', hash: 'lat0000006', unit: 'screen-9', roles: ['shown'], cli: 'claude' },
+  ];
+  const merged = tc.mergeEpisodes(ep, ep, rows);
+  const byUnit = Object.fromEntries(merged.list.map((e) => [e.unit, e]));
+  assert.equal(byUnit['round-1'].cli, 'ambiguous');
+  assert.equal(byUnit['round-1'].shownBy, 'ambiguous');
+  assert.equal(byUnit['round-2'].cli, 'claude');
+  assert.equal(byUnit['round-2'].shownBy, 'claude');
+  assert.equal(byUnit['screen-9'].cli, 'agy');
+  assert.equal(byUnit['screen-9'].shownBy, 'none');
+  assert.deepEqual(merged.byCli, { ambiguous: { open: 1 }, claude: { clean: 1 }, agy: { unmatched: 1 } });
 });
 
 test('mergeRule14: supports exact byHash merge (B4) and non-adding perCliOnly fallback', () => {
@@ -304,9 +417,38 @@ test('mergeRule14: supports exact byHash merge (B4) and non-adding perCliOnly fa
   assert.equal(hashed.both, 2);
   assert.equal(hashed.neither, 1);
   assert.deepEqual(hashed.byCli, { claude: 1, agy: 2, both: 0, none: 0 });
-  assert.deepEqual(hashed.byProject, { Agora: { opportunities: 1, evidence: 1 }, Manhwara: { opportunities: 2, evidence: 1 } });
+  assert.deepEqual(hashed.byProject, { Agora: { opportunities: 1, evidence: 1, unknown: 0 }, Manhwara: { opportunities: 2, evidence: 1, unknown: 0 } });
   assert.equal(hashed.anyEvidenceRate.hits, 2);
   assert.equal(hashed.anyEvidenceRate.n, 3);
+
+  // B2: ambiguous interval+interval overlap with conflicting runs stays unknown (not positive evidence)
+  const amb = tc.mergeRule14(
+    {
+      opportunities: 2,
+      rows: [
+        { project: 'Manhwara', hash: 'h_amb1', join: 'interval', run: true, listed: false },
+        { project: 'Manhwara', hash: 'h_amb2', join: 'interval', run: true, listed: true },
+      ],
+    },
+    {
+      opportunities: 2,
+      rows: [
+        { project: 'Manhwara', hash: 'h_amb1', join: 'interval', run: false, listed: false },
+        { project: 'Manhwara', hash: 'h_amb2', join: 'interval', run: false, listed: true },
+      ],
+    },
+  );
+  assert.equal(amb.opportunities, 2);
+  assert.equal(amb.joined, 0);
+  assert.equal(amb.ambiguousOverlap, 2);
+  assert.equal(amb.ownPartsRun, 0);
+  assert.equal(amb.ownPartsListed, 1);
+  assert.equal(amb.unknownRun, 2);
+  assert.equal(amb.unknownEvidence, 1);
+  assert.equal(amb.neither, 0);
+  assert.deepEqual(amb.byProject, { Manhwara: { opportunities: 2, evidence: 1, unknown: 1 } });
+  assert.equal(amb.anyEvidenceRate.hits, 1);
+  assert.equal(amb.anyEvidenceRate.n, 2);
 
   // Mode 2: perCliOnly fallback (no rows)
   const fallback = tc.mergeRule14(

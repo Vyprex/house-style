@@ -92,15 +92,20 @@ device's 337 conversations; no live extraction run):
   `unwrapOwnerText`. `SYSTEM_MESSAGE` `[Message]` notifications (subagents/tasks/system) and
   `SessionStart` hooks are not owner words; only `source: 'SYSTEM_SDK'` matching `past \d+k` emits
   `warning`.
-- `PLANNER_RESPONSE` writes one record per call (`context = input_tokens + cache_read_tokens`);
-  `tool_calls` carry no id and pair FIFO with subsequent `GENERIC` records. Times are whole seconds.
+- `PLANNER_RESPONSE` writes one record per call (`context = input_tokens + cache_read_tokens`),
+  numbered sequentially (`c1`, `c2`, …) per conversation so missing or repeated `step_index` values
+  never collide; `tool_calls` carry no id and pair FIFO with subsequent `GENERIC` records. Times are
+  whole seconds.
 - `GENERIC` results mark `ok: false` on `status: 'ERROR' | 'INVALID'`, non-empty `error`, or (for
-  `run_command`) non-zero `exit_code` or multiline `^Command exited with code (\d+)\b`. A
-  `WaitMsBeforeAsync` command returns `status: 'RUNNING'` (`ok: true`), so the commit window can
-  miss and the interval join applies. Hook refusal heading is `tool call denied by pre-tool hook: `
-  (stripped; falls back to `content` when empty after the colon); CLI permission denials
-  (`permission check failed ... Permission denied`) map to `denied`; `ask_question` `ok` results
-  extract `A\d+:` lines as `via: 'question'`.
+  `run_command`) non-zero `exit_code` or multiline `^Command exited with code (\d+)\b`. Non-empty
+  `error` and `content` are both kept (`error` first, avoiding duplicates) so a shell error cannot
+  hide a `pre-commit:`/`commit-msg:` line in `content`. A `WaitMsBeforeAsync` command returning
+  `status: 'RUNNING'` carries `pending: true` (`ok: true`, `refusal: null`): it counts as an
+  attempted invocation (and commit call), never as a passed or failed check. Hook refusal heading is
+  `tool call denied by pre-tool hook: ` (stripped; falls back to `content` when empty after the
+  colon); CLI permission denials (`permission check failed ... Permission denied`) map to `denied`;
+  `status: 'INVALID'` without a higher-priority refusal maps to `invalid`; `ask_question` `ok`
+  results extract `A\d+:` answers (including continuation lines) as `via: 'question'`.
 - Slash commands (`/clear`, `/usage`, …) live in `history.jsonl` (`type: 'slash_command'`,
   `conversationId`, epoch-ms `timestamp`) and are merged into their session in time order.
 - Subagent sessions (`parent_conversation_id` or `nesting_depth > 0` in
@@ -200,14 +205,24 @@ listed with its size, Agora's `agy`-only ones first. Rates carry their counts. N
 and Codex is not ranked. Settled by `topup-compare.mjs` (12-18):
 - Inputs must carry `contract: 'topup-ab/1'`, `cli: 'claude'` and `cli: 'agy'` (never Codex or
   duplicate/swapped CLIs), and matching `windows`; repo `heads` drift is flagged in `headMismatches`.
-- `a.rows` merges by `(project, hash)` while keeping chronological input order (so `episodes`'s
-  `shownBy` takes the first `shown` commit). When both CLIs match a commit, `window` outranks
-  `interval` (counted in `windowOverInterval`); same-rank overlap (`window`+`window` or
-  `interval`+`interval`) stays `cli: 'both'`, `join: 'ambiguous'`, `kind: 'unjoined'`, with
-  `observed: null`.
-- `a.episodes` and `b.stillness` are deduplicated across CLIs (never added); episodes are tagged
-  `cli: 'claude' | 'agy' | 'mixed' | 'none'`. `b.rule14` merges by `(project, hash)`
-  (`mergeMode: 'byHash'`) when both outputs carry per-commit `rows` (B4), and otherwise keeps
+- `a.rows` and `a.commits` both merge by `(project, hash)` using the exact same ownership decision
+  so commit-rate numerators and denominators (per-stratum and pooled) share one population. When
+  both CLIs match a commit, `window` outranks `interval` (counted in `windowOverInterval`);
+  same-rank overlap (`window`+`window` or `interval`+`interval`) stays `cli: 'both'`,
+  `join: 'ambiguous'`, `kind: 'unjoined'`, with `observed: null` (counted in `commitsSummary` /
+  `rowsSummary`, never in either CLI's denominator or numerator). `a.rows` keeps chronological input
+  order.
+- Strict `ownerFoundObservedRate` / `ownerFoundAnyRate` count `observed === 'owner'` only; wide
+  upper-bound hits (`ownerWide`) are reported apart in `ownerFoundObservedWideRate` /
+  `ownerFoundAnyWideRate` (including strict), matching `defectStrictRate` / `defectWideRate`.
+  `b.claude.invalid` and `b.agy.invalid` forward `b.invalid`.
+- `a.episodes` and `b.stillness` are deduplicated across CLIs (never added); episodes attribute
+  contributors strictly over each episode's own `hashes` span as
+  `cli: 'claude' | 'agy' | 'mixed' | 'ambiguous' | 'none'` (`mixed` requires both CLIs on distinct
+  commits; a lone or partial `both` overlap is `ambiguous`; unmatched confirmations carry `shownBy: 'none'`).
+  `b.rule14` merges by `(project, hash)` (`mergeMode: 'byHash'`) when both outputs carry per-commit
+  `rows`, keeping ambiguous overlaps (`cli: 'both'`) out of `joined` and `ownPartsRun` and reporting
+  them separately in `ambiguousOverlap`, `unknownRun` and `unknownEvidence`; without `rows`, it keeps
   repository totals once with per-CLI counts apart (`mergeMode: 'perCliOnly'`).
 - `b.rule11.warnedRate` uses `rule11.sessions` as denominator (warnings can fire before 150k).
 - Writes `data/topup-ab-compare-<device>.json` (or `--stdout`), gated by `assertClean`.

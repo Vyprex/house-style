@@ -49,11 +49,10 @@ in on the newer device (12-17), by hand, not `--apply` (left to Claude by the ow
 step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the shared
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
-at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural
-review, 3a top-up turn 4, Neon's part (`go` in `agy`).** Follow `reviews/whole-2026-12-17/STATE.md`,
-its short reading list: Neon checks the git mends and mends Codex's points; then Codex and the live
-A/B extraction. Done (12-18): C/D reviewed, D run, shared definitions and Claude reader mended (108
-ran, 108 caught, 0 missed), the git reader too (39 ran, 39 caught, 0 missed). Stages 0–2 done (`older` in `DEVICES.md`). `COLLECT.md` held.
+at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review, 3a top-up turn 4, Codex (`go` in `codex`).**
+Follow `reviews/whole-2026-12-17/STATE.md`: check Neon's mends, mend Opus's B1 in C and rerun
+`topup-runners.mjs`; then live A/B extraction. Done (12-18): C/D reviewed, D run, A/B mends done
+(224 ran, 224 caught, 0 missed; Stages 0–2 done, `older` in `DEVICES.md`). `COLLECT.md` held.
 Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
 prototype bar, Agora's shell with no top bar, Manhwara's failed reader page and placeholder note,
 mark on `.hk-progress` for Agora; to sort: Manhwara's *a short wait shows nothing*) paused until

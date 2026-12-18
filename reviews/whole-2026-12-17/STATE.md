@@ -23,21 +23,36 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next — Step 3a top-up, turn 4, Neon's part. Neon (`go` in `agy`)** does step 1 below. **Read only**
-the table of `03-topup-review-opus.md`, `03-topup-review-codex.md`, the contract's *The git index*,
-*A* and *Output*, and the scripts step 1 names with their tests: reading everything took one
-session past 150k. Each mend gets a case seen failing first and its fault in `topup-plant.mjs`.
-The steps, one at a time:
-1. **Neon (`go` in `agy`)** checks the mends against its six points, then mends Codex's B1–B5
-   (`03-topup-review-codex.md`) on the new fields: `pending: true` for `RUNNING` and refusal
-   `invalid` for `INVALID` in `topup-agy.mjs`. `mergeRule14` now takes its `byHash` way, as the rows are
-   there, so B2 is live. In `topup-compare.mjs`, decide how a finder's
-   `ownerWide` is counted: today it is not `owner`.
-2. **Codex (`go` in `codex`)** checks Neon's mends against its five points, mends Opus's B1
-   (`03-topup-review-opus.md`) and runs `topup-runners.mjs` once more for
+**Next — Step 3a top-up, turn 4, Codex's part. Codex (`go` in `codex`)** does step 2 below. **Read only**
+`03-topup-review-opus.md` (B1 and notes), `03-topup-review-codex.md`, the contract's `agy`,
+*Matched comparison*, and *C* sections, and the scripts step 2 names (`topup-agy.mjs`,
+`topup-compare.mjs`, `topup-runners.mjs`, their tests and `topup-plant.mjs`). Each mend gets a case
+seen failing first and its fault in `topup-plant.mjs`.
+The remaining steps, one at a time:
+1. ~~**Neon (`go` in `agy`)**~~ — done (12-18), see below.
+2. **Codex (`go` in `codex`)** checks Neon's mends against its five points (`03-topup-review-codex.md`),
+   mends Opus's B1 (`03-topup-review-opus.md`) in `topup-runners.mjs` (and the contract) with a
+   failing case first and its plant, and runs `topup-runners.mjs` once more for
    `data/topup-runners.json`.
 3. One extraction per source on this device: Claude, `agy`, then `topup-compare.mjs`. The
    older device's two readers go into `DEVICES.md` § `older`. Then turn 5.
+
+Turn 4, Neon half done (12-18, Neon): verified Opus 5.5's mends against Neon's B1–B6 and the extra
+git/shared notes (`84ee886`, `5f38b85`) — all hold. Mended Codex's B1–B5 in `topup-agy.mjs`,
+`topup-compare.mjs` and `03-topup-contract.md`: `pending: true` for `RUNNING` (still counted as an
+attempted runner/commit call, never a passed/failed check), `refusal: 'invalid'` for `INVALID`
+(without overriding hook/permission refusals), `combineResultText` keeping both `error` and `content`
+(removing the now-redundant empty-hook-error branch), monotonic `c1..cn` call IDs, multiline
+`ask_question` answers; `mergeCommits` giving commit-rate denominators and numerators (per-stratum
+and pooled) one ownership decision, `mergeEpisodes` attributing contributors strictly over `e.hashes`
+with `ambiguous` distinct from `mixed` and unmatched confirmations keeping `shownBy: 'none'`,
+`mergeRule14` keeping ambiguous overlaps (`cli: 'both'`) out of `joined`/`ownPartsRun` into
+`ambiguousOverlap`/`unknownRun`/`unknownEvidence`, `ownerWide` kept apart from strict
+`ownerFoundObservedRate`/`ownerFoundAnyRate` in `ownerFoundObservedWideRate`/`ownerFoundAnyWideRate`,
+and `b.invalid` forwarded. New cases seen failing first (8 failed), then all seven suites passed
+(76/76). Plants: `agy` 36 ran, 36 caught, 0 missed (first pass 37 ran, 36 caught, 1 missed exposed
+the redundant empty-hook-error branch); `compare` 41 ran, 41 caught, 0 missed (first pass 40 ran,
+40 caught, 0 missed, 1 not planted after `mergeCommits` shared a loop line). No live extraction.
 
 Turn 4, git half done (12-18, Opus 5.5): Neon's B1–B4 and N1's `phase`, Codex's B1 (`a.commits`)
 and B2 (`hashes`), in `topup-git.mjs` and the contract. New cases seen failing first, then all seven
@@ -256,9 +271,9 @@ reason, and mark any judged from published data alone.
   `topup-claude.mjs`, `topup-agy.mjs`, `topup-compare.mjs`, their 5 test suites and
   `topup-plant.mjs` done 12-18; `03-topup-review-neon.md` done 12-18 with 6 blocking points B1–B6).
   Turn 3 (12-18) added `03-topup-review-codex.md`, `scripts/topup-runners.mjs`,
-  `scripts/topup-history.mjs`, their two test suites, plant lists and C/D contract. Turn 4's first
-  half (12-18) added `03-topup-review-opus.md` and `data/topup-history.json`. Its git half (12-18) mended
-  `topup-git.mjs`.
+  `scripts/topup-history.mjs`, their two test suites, plant lists and C/D contract. Turn 4 (12-18)
+  added `03-topup-review-opus.md` and `data/topup-history.json`, mended `topup-ab.mjs`,
+  `topup-claude.mjs`, `topup-git.mjs`, `topup-agy.mjs`, `topup-compare.mjs` and the contract.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,

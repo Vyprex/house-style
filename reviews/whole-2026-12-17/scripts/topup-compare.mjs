@@ -127,6 +127,49 @@ export function mergeRows(claudeRows = [], agyRows = []) {
   return { rows, summary };
 }
 
+/**
+ * Merges `a.commits` from Claude and agy by `(project, hash)` using the exact same join-ownership
+ * resolution as `mergeRows`, so commit-rate denominators and numerators share one population.
+ */
+export function mergeCommits(claudeCommits = [], agyCommits = []) {
+  const byKey = new Map();
+  for (const c of claudeCommits) byKey.set(`${c.project}|${c.hash}`, { claude: c, agy: null });
+  for (const c of agyCommits) {
+    const k = `${c.project}|${c.hash}`;
+    if (byKey.has(k)) byKey.get(k).agy = c;
+    else byKey.set(k, { claude: null, agy: c });
+  }
+
+  const commits = [];
+  const summary = {
+    total: 0,
+    byCli: { claude: 0, agy: 0, both: 0, none: 0 },
+    byJoin: { window: 0, interval: 0, ambiguous: 0, unmatched: 0 },
+    windowOverInterval: 0,
+  };
+
+  for (const { claude: c, agy: a } of byKey.values()) {
+    const base = c ?? a;
+    const resolved = resolveCliJoin(c?.join ?? 'unmatched', a?.join ?? 'unmatched');
+    const kind = resolved.cli === 'claude' ? c.kind : resolved.cli === 'agy' ? a.kind : 'unjoined';
+    const row = {
+      project: base.project,
+      hash: base.hash,
+      when: base.when,
+      cli: resolved.cli,
+      join: resolved.join,
+      kind,
+    };
+    commits.push(row);
+    summary.total++;
+    summary.byCli[row.cli]++;
+    summary.byJoin[row.join]++;
+    if (resolved.windowOverInterval) summary.windowOverInterval++;
+  }
+
+  return { commits, summary };
+}
+
 function emptyStratum() {
   return {
     sessions: 0,
@@ -166,7 +209,9 @@ function sideMetrics(stratum, joinedCommits, stratumRows) {
   let fixOrRework = 0;
   let ownerStated = 0;
   let ownerObserved = 0;
+  let ownerObservedWide = 0;
   let ownerAny = 0;
+  let ownerAnyWide = 0;
   for (const r of stratumRows) {
     for (const role of r.roles) bump(roles, role);
     const isFixOrRework = r.roles.includes('fix') || r.roles.includes('rework');
@@ -176,9 +221,12 @@ function sideMetrics(stratum, joinedCommits, stratumRows) {
         bump(finders, [r.finder.result, r.finder.stated ?? '-', r.finder.observed ?? '-'].join('|'));
         const st = r.finder.stated === 'owner';
         const ob = r.finder.observed === 'owner';
+        const obWide = ob || r.finder.observed === 'ownerWide';
         if (st) ownerStated++;
         if (ob) ownerObserved++;
+        if (obWide) ownerObservedWide++;
         if (st || ob) ownerAny++;
+        if (st || obWide) ownerAnyWide++;
       }
     }
   }
@@ -212,7 +260,9 @@ function sideMetrics(stratum, joinedCommits, stratumRows) {
     fixOrReworkRate: wilson(fixOrRework, joinedCommits),
     ownerFoundStatedRate: wilson(ownerStated, fixOrRework),
     ownerFoundObservedRate: wilson(ownerObserved, fixOrRework),
+    ownerFoundObservedWideRate: wilson(ownerObservedWide, fixOrRework),
     ownerFoundAnyRate: wilson(ownerAny, fixOrRework),
+    ownerFoundAnyWideRate: wilson(ownerAnyWide, fixOrRework),
     roles,
     finders,
   };
@@ -229,6 +279,7 @@ function diffMetrics(c, a) {
     showingApprovalPctPts: pctDiff(c.showingApprovalRate, a.showingApprovalRate),
     fixOrReworkPctPts: pctDiff(c.fixOrReworkRate, a.fixOrReworkRate),
     ownerFoundAnyPctPts: pctDiff(c.ownerFoundAnyRate, a.ownerFoundAnyRate),
+    ownerFoundAnyWidePctPts: pctDiff(c.ownerFoundAnyWideRate, a.ownerFoundAnyWideRate),
   };
 }
 
@@ -247,11 +298,18 @@ function unmatchedOrder(a, b) {
  * strata listed first). Computes pooled rollups over matched strata only so unmatched strata never
  * skew the cross-CLI comparison.
  */
-export function compareStrata(claude, agy, mergedRows = []) {
+export function compareStrata(claude, agy, mergedRows = [], mergedCommits = null) {
   const cStrata = claude.a?.strata ?? {};
   const aStrata = agy.a?.strata ?? {};
-  const cGit = claude.a?.git ?? {};
-  const aGit = agy.a?.git ?? {};
+  const commits = mergedCommits ?? mergeCommits(claude.a?.commits, agy.a?.commits).commits;
+
+  const commitsByCliStratum = { claude: new Map(), agy: new Map() };
+  for (const c of commits) {
+    if (c.cli !== 'claude' && c.cli !== 'agy') continue;
+    const key = `${c.project}|${c.when}|${c.kind}`;
+    const bucket = commitsByCliStratum[c.cli];
+    bucket.set(key, (bucket.get(key) ?? 0) + 1);
+  }
 
   const rowsByCliStratum = { claude: new Map(), agy: new Map() };
   for (const r of mergedRows) {
@@ -279,8 +337,8 @@ export function compareStrata(claude, agy, mergedRows = []) {
     const hasA = Boolean(a && a.sessions > 0);
     if (!hasC && !hasA) continue;
     const { project, when, kind } = parseStratumKey(key);
-    const cJoined = cGit[key]?.commits || 0;
-    const aJoined = aGit[key]?.commits || 0;
+    const cJoined = commitsByCliStratum.claude.get(key) ?? 0;
+    const aJoined = commitsByCliStratum.agy.get(key) ?? 0;
     const cRows = rowsByCliStratum.claude.get(key) ?? [];
     const aRows = rowsByCliStratum.agy.get(key) ?? [];
 
@@ -367,7 +425,8 @@ export function compareStrata(claude, agy, mergedRows = []) {
 
 /**
  * Deduplicates repository-wide episodes across the two outputs (never added) and tags each
- * episode with the CLI(s) that owned its merged rows (`claude`, `agy`, `mixed`, or `none`).
+ * episode with the CLI(s) that owned commits within its own `hashes` span
+ * (`claude`, `agy`, `mixed`, `ambiguous`, or `none`).
  */
 export function mergeEpisodes(claudeEp = {}, agyEp = {}, mergedRows = []) {
   const cList = claudeEp.list ?? [];
@@ -381,16 +440,12 @@ export function mergeEpisodes(claudeEp = {}, agyEp = {}, mergedRows = []) {
     && [...cMap.entries()].every(([k, ce]) => {
       const ae = aMap.get(k);
       return ae && ae.outcome === ce.outcome && ae.corrections === ce.corrections
-        && ae.rework === ce.rework && ae.partlyDeferred === ce.partlyDeferred;
+        && ae.rework === ce.rework && ae.partlyDeferred === ce.partlyDeferred
+        && JSON.stringify(ae.hashes ?? []) === JSON.stringify(ce.hashes ?? []);
     });
 
-  const rowsByUnit = new Map();
-  for (const r of mergedRows) {
-    if (!r.unit) continue;
-    const uk = `${r.project}|${r.unit}`;
-    if (!rowsByUnit.has(uk)) rowsByUnit.set(uk, []);
-    rowsByUnit.get(uk).push(r);
-  }
+  const rowByHash = new Map();
+  for (const r of mergedRows) rowByHash.set(`${r.project}|${r.hash}`, r);
 
   const allKeys = [...new Set([...cMap.keys(), ...aMap.keys()])].sort(sortText);
   const byProject = {};
@@ -399,12 +454,14 @@ export function mergeEpisodes(claudeEp = {}, agyEp = {}, mergedRows = []) {
 
   for (const k of allKeys) {
     const e = cMap.get(k) ?? aMap.get(k);
-    const uRows = rowsByUnit.get(`${e.project}|${e.unit}`) ?? [];
-    const clis = new Set(uRows.map((r) => r.cli).filter((c) => c === 'claude' || c === 'agy'));
-    const cli = clis.size === 2 || uRows.some((r) => r.cli === 'both') ? 'mixed'
-      : clis.size === 1 ? [...clis][0] : 'none';
-    const firstShown = uRows.find((r) => r.roles.includes('shown'));
-    const shownBy = firstShown ? firstShown.cli : 'none';
+    const spanRows = (e.hashes ?? []).map((h) => rowByHash.get(`${e.project}|${h}`)).filter(Boolean);
+    const clis = new Set(spanRows.map((r) => r.cli).filter((c) => c === 'claude' || c === 'agy'));
+    const hasBoth = spanRows.some((r) => r.cli === 'both');
+    const cli = clis.size === 2 ? 'mixed'
+      : hasBoth ? 'ambiguous'
+        : clis.size === 1 ? [...clis][0] : 'none';
+    const firstShown = spanRows.find((r) => r.roles.includes('shown'));
+    const shownBy = firstShown ? (firstShown.cli === 'both' ? 'ambiguous' : firstShown.cli) : 'none';
     bump((byProject[e.project] ||= {}), e.outcome);
     bump((byCli[cli] ||= {}), e.outcome);
     list.push({ ...e, cli, shownBy });
@@ -438,10 +495,13 @@ export function mergeRule14(cR14 = {}, aR14 = {}) {
       mergeMode: 'byHash',
       opportunities: 0,
       joined: 0,
+      ambiguousOverlap: 0,
       ownPartsRun: 0,
       ownPartsListed: 0,
       both: 0,
       neither: 0,
+      unknownRun: 0,
+      unknownEvidence: 0,
       byCli: { claude: 0, agy: 0, both: 0, none: 0 },
       byProject: {},
     };
@@ -451,23 +511,28 @@ export function mergeRule14(cR14 = {}, aR14 = {}) {
       const resolved = resolveCliJoin(c?.join ?? 'unmatched', a?.join ?? 'unmatched');
       const listed = Boolean(c?.listed || a?.listed);
       const run = resolved.cli === 'claude' ? Boolean(c?.run)
-        : resolved.cli === 'agy' ? Boolean(a?.run)
-          : resolved.cli === 'both' ? Boolean(c?.run || a?.run) : false;
-      const joined = resolved.cli !== 'none';
+        : resolved.cli === 'agy' ? Boolean(a?.run) : false;
+      const runUnknown = resolved.cli === 'both' && Boolean(c?.run || a?.run);
+      const joined = resolved.cli === 'claude' || resolved.cli === 'agy';
       out.opportunities++;
       out.byCli[resolved.cli]++;
       if (joined) out.joined++;
+      if (resolved.cli === 'both') out.ambiguousOverlap++;
       if (run) out.ownPartsRun++;
+      if (runUnknown) out.unknownRun++;
       if (listed) out.ownPartsListed++;
       if (run && listed) out.both++;
-      const p = (out.byProject[base.project] ||= { opportunities: 0, evidence: 0 });
+      const p = (out.byProject[base.project] ||= { opportunities: 0, evidence: 0, unknown: 0 });
       p.opportunities++;
       if (run || listed) p.evidence++;
-      else out.neither++;
+      else if (runUnknown) {
+        out.unknownEvidence++;
+        p.unknown++;
+      } else out.neither++;
     }
     out.runRate = wilson(out.ownPartsRun, out.opportunities);
     out.listedRate = wilson(out.ownPartsListed, out.opportunities);
-    out.anyEvidenceRate = wilson(out.opportunities - out.neither, out.opportunities);
+    out.anyEvidenceRate = wilson(out.opportunities - out.neither - out.unknownEvidence, out.opportunities);
     return out;
   }
 
@@ -561,6 +626,7 @@ function summarizeCliB(b = {}) {
     otherHookRefusals: b.otherHookRefusals ?? 0,
     declined: b.declined ?? 0,
     denied: b.denied ?? 0,
+    invalid: b.invalid ?? 0,
     opening,
     firstReads: {
       ...fr,
@@ -600,8 +666,9 @@ function compareByProjectB(cProj = {}, aProj = {}) {
 export function compareReports(claude, agy) {
   validateInputs(claude, agy);
   const { heads, headsMatch, headMismatches } = compareHeads(claude.heads, agy.heads);
+  const { commits, summary: commitsSummary } = mergeCommits(claude.a?.commits, agy.a?.commits);
   const { rows, summary: rowSummary } = mergeRows(claude.a?.rows, agy.a?.rows);
-  const strata = compareStrata(claude, agy, rows);
+  const strata = compareStrata(claude, agy, rows, commits);
   const episodes = mergeEpisodes(claude.a?.episodes, agy.a?.episodes, rows);
   const cB = summarizeCliB(claude.b);
   const aB = summarizeCliB(agy.b);
@@ -626,6 +693,7 @@ export function compareReports(claude, agy) {
       unmatched: strata.unmatched,
       unmatchedSummary: strata.unmatchedSummary,
       episodes,
+      commitsSummary,
       rowsSummary: rowSummary,
       rows,
     },

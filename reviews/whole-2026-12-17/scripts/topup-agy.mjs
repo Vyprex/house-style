@@ -64,11 +64,34 @@ function refusalOf(text) {
   return null;
 }
 
+/** Preserves both error and output while keeping err first for leading refusal checks and avoiding duplicates. */
+function combineResultText(err, content) {
+  const e = err.trim();
+  const c = content.trim();
+  if (!e) return content;
+  if (!c || e === c || err.includes(c)) return err;
+  if (c.startsWith(e)) return content.trimStart();
+  return `${err}\n${content}`;
+}
+
 /** The owner's answers from an ask_question result, metadata lines removed. */
 function askQuestionAnswers(content) {
   const lines = content.split(/\r?\n/);
-  const picked = lines.map((l) => /^A\d+:\s*(.+)$/.exec(l)?.[1]?.trim()).filter(Boolean);
-  if (picked.length) return picked.join('\n');
+  const picked = [];
+  let inAnswer = false;
+  for (const line of lines) {
+    const m = /^A\d+:\s*(.*)$/.exec(line);
+    if (m) {
+      picked.push(m[1].trim());
+      inAnswer = true;
+    } else if (/^(?:Q\d+:|Created At:|Completed At:|Duration:|Asked At:|Answered At:)/i.test(line.trim())) {
+      inAnswer = false;
+    } else if (inAnswer && line.trim()) {
+      picked[picked.length - 1] = picked[picked.length - 1] ? `${picked[picked.length - 1]}\n${line.trim()}` : line.trim();
+    }
+  }
+  const nonEmpty = picked.filter(Boolean);
+  if (nonEmpty.length) return nonEmpty.join('\n');
   return lines
     .filter((l) => !/^(?:Created At|Completed At|Duration|Asked At|Answered At):/i.test(l.trim()))
     .join('\n')
@@ -155,7 +178,6 @@ function resolveWorkspace(id, summaries, convToWs) {
 function eventsOf(records, slashes, dropped) {
   const events = [];
   const pending = [];
-  const calls = new Set();
   let callSeq = 0;
   let toolSeq = 0;
 
@@ -173,9 +195,7 @@ function eventsOf(records, slashes, dropped) {
     } else if (o.type === 'PLANNER_RESPONSE') {
       const hasUsage = o.input_tokens !== undefined || o.cache_read_tokens !== undefined || o.output_tokens !== undefined;
       if (hasUsage) {
-        const base = o.step_index !== undefined ? `c${o.step_index}` : null;
-        const id = base && !calls.has(base) ? base : `c${++callSeq}`;
-        calls.add(id);
+        const id = `c${++callSeq}`;
         events.push({
           t,
           kind: 'call',
@@ -200,10 +220,7 @@ function eventsOf(records, slashes, dropped) {
         continue;
       }
       const content = isText(o.content) ? o.content : '';
-      let err = isText(o.error) ? o.error : '';
-      if (HOOK_RE.test(err) && !err.replace(HOOK_RE, '').trim() && content.trim()) {
-        err = `${err}${content.trim()}`;
-      }
+      const err = isText(o.error) ? o.error : '';
       const hasErr = o.status === 'ERROR' || o.status === 'INVALID' || err.length > 0;
       let ok = !hasErr;
       if (ok && use.name === 'run_command') {
@@ -214,11 +231,21 @@ function eventsOf(records, slashes, dropped) {
         }
         if (exitCode !== null && exitCode !== 0) ok = false;
       }
-      const rawText = err || content;
-      const refusal = ok ? null : refusalOf(rawText);
+      const rawText = combineResultText(err, content);
+      const refusal = ok ? null : (refusalOf(rawText) ?? (o.status === 'INVALID' ? 'invalid' : null));
+      const isPending = ok && o.status === 'RUNNING';
       const text = refusal ? rawText.replace(HOOK_RE, '') : rawText;
       const truncated = Array.isArray(o.truncated_fields) && o.truncated_fields.includes('content');
-      events.push({ t, kind: 'result', id: use.id, ok, text, refusal, ...(truncated ? { truncated: true } : {}) });
+      events.push({
+        t,
+        kind: 'result',
+        id: use.id,
+        ok,
+        text,
+        refusal,
+        ...(truncated ? { truncated: true } : {}),
+        ...(isPending ? { pending: true } : {}),
+      });
       if (use.name === 'ask_question' && ok) {
         const words = askQuestionAnswers(content);
         if (words) events.push({ t, kind: 'owner', text: words, via: 'question' });
