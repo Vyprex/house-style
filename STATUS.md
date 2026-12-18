@@ -50,8 +50,8 @@ devices named), or asks a device with none to be named; the projects' copies of 
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review, step 3b, turn 3 of 17.** Twelve areas, each read by one
 model and checked by another (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*). Turn 1 done (Neon,
 `03-depth-A.md`: A1–A8, D3 & D11). Turn 2 done (Neon, `03-depth-G.md`: G1–G7, 61/61 miss commits &
-74 unique misses, Top-up D samples, D7 verdict). `go` in `codex`: Codex checks A's Manhwara carries
-and idle projects (`03-check-A.md`), then reads and writes Area B (`03-depth-B.md`, D5). `older`
+74 unique misses, Top-up D samples, D7 verdict). The owner starts `scripts/relay.mjs` there
+(12-19; first `--max 1`, no real CLI run yet) or `go` in `codex`: Codex checks A's Manhwara carries and idle projects (`03-check-A.md`), then reads and writes Area B (`03-depth-B.md`, D5). `older`
 data is in (12-18). Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
 Stages 0–2 done. `COLLECT.md` held.

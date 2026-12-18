@@ -7,7 +7,9 @@ Source files: `00-process-neon.md`, `00-process-opus.md`, `00-review-opus.md`, `
 
 - **Repository files are the only channel**, dispatched via `STATE.md`. Neither CLI invokes the
   other (`claude -p`, etc.), and chat logs are never copy-pasted between terminals. Owner effort is
-  short `go` triggers between stages plus decisions at stage gates.
+  short `go` triggers between stages plus decisions at stage gates. Changed 12-19 on the owner's
+  `go`: `scripts/relay.mjs`, started by the owner, may give the next CLI its `go` once a turn has
+  ended and asks nothing. Still no session starts another, and one runs at a time.
 - **Facts once by script, judgment twice blind, building once and independently tested.**
 - **Taking turns in `C:\Coding\house-style` throughout all stages** (including Stage 5 Build):
   one shared working tree, index, hooks, and `faults-ran.json` — never simultaneous edits in the

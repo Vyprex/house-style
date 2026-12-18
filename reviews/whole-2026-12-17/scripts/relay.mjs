@@ -1,0 +1,91 @@
+// Runs the review's turns one after another, so the owner need not type `go` between two that ask
+// nothing (the owner, 12-19). Started by the owner, in a terminal of its own; Ctrl+C ends it.
+// Checked by relay.test.mjs. For this review only: it goes when the review closes.
+//   node reviews/whole-2026-12-17/scripts/relay.mjs [--max <turns>] [--dry]
+//   --max  how many turns at most (4 if not given)   --dry  says what would start, starts nothing
+//
+// STATE.md's one `**Relay:**` line says what is next, and every turn rewrites it:
+//   **Relay:** turn 3, codex            `claude`, `agy` or `codex` gets `go`
+//   **Relay:** stop, <why>              the owner is needed
+// It stops on anything else too: no such line or two, a line the turn left as it was, work not
+// committed or not pushed, a CLI that ended in an error. Each CLI runs in the mode
+// that reviews risky actions, never the one that skips the asking; what is refused there stays
+// undone, and the turn says so in its stop.
+import { execFileSync, spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const STATE = 'reviews/whole-2026-12-17/STATE.md';
+
+export const CLIS = {
+  claude: ['-p', 'go', '--model', 'claude-opus-5-5', '--effort', 'high', '--permission-mode', 'auto'],
+  agy: ['-p', 'go', '--effort', 'high', '--mode', 'auto'],
+  codex: ['exec', '--approve-for-me', 'go'],
+};
+
+/** What the state file says is next: { line, cli } or { stop }. */
+export function next(text) {
+  const lines = text.split(/\r?\n/).filter((l) => l.startsWith('**Relay:**'));
+  if (lines.length !== 1) return { stop: `STATE.md has ${lines.length} Relay lines, not one` };
+  const line = lines[0].slice('**Relay:**'.length).trim();
+  const turn = /^turn \d+(?: part \d+)?, (claude|agy|codex)$/.exec(line);
+  if (turn) return { line, cli: turn[1] };
+  return { stop: /^stop\b/.test(line) ? line : `the Relay line is not understood: ${line}` };
+}
+
+/** Why no turn may start from this clone, or null. */
+export function notReady(root) {
+  const git = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim();
+  if (git('branch', '--show-current') !== 'main') return 'the clone is not on main';
+  if (git('status', '--porcelain')) return 'work is left uncommitted';
+  git('fetch', '-q', 'origin');
+  if (git('rev-parse', 'HEAD') !== git('rev-parse', 'origin/main')) return 'main and origin/main differ';
+  return null;
+}
+
+/** Runs turns until something says stop; gives back how many ran and why it stopped. */
+export async function relay({ root, max, launch, say = console.log }) {
+  for (let ran = 0, last = null; ; ran++) {
+    const why = notReady(root);
+    if (why) return { ran, why };
+    const now = next(readFileSync(join(root, STATE), 'utf8'));
+    if (now.stop) return { ran, why: now.stop };
+    if (last === now.line) return { ran, why: `the turn left the Relay line as it was: ${now.line}` };
+    if (ran === max) return { ran, why: `${max} turns ran, the most asked for; next is ${now.line}` };
+    last = now.line;
+    say(`\n[relay] ${new Date().toTimeString().slice(0, 5)} ${now.line}`);
+    const code = await launch(now.cli);
+    if (code !== 0) return { ran: ran + 1, why: `${now.cli} ended with ${code}` };
+  }
+}
+
+function start(root, cli) {
+  return new Promise((done) => {
+    const child = spawn(cli, CLIS[cli], { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] });
+    child.on('error', (e) => done(e.code ?? 'an error'));
+    child.on('exit', (code, signal) => done(code ?? signal));
+  });
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const root = resolve(fileURLToPath(import.meta.url), '../../../..');
+  const args = process.argv.slice(2);
+  const dry = args.includes('--dry');
+  const at = args.indexOf('--max');
+  const max = at < 0 ? 4 : Number(args[at + 1]);
+  const known = args.every((a, i) => a === '--dry' || a === '--max' || (at >= 0 && i === at + 1));
+  if (!known || !Number.isInteger(max) || max < 1) {
+    console.error('usage: relay.mjs [--max <turns, 1 or more>] [--dry]');
+    process.exit(2);
+  }
+  if (dry) {
+    const why = notReady(root);
+    const now = next(readFileSync(join(root, STATE), 'utf8'));
+    console.log(why || now.stop ? `[relay] would not start: ${why ?? now.stop}`
+      : `[relay] would start ${now.line}: ${now.cli} ${CLIS[now.cli].join(' ')}`);
+  } else {
+    const { ran, why } = await relay({ root, max, launch: (cli) => start(root, cli) });
+    console.log(`\n\x07[relay] stopped after ${ran} turn(s): ${why}`);
+  }
+}

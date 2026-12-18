@@ -25,6 +25,15 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
+**Every turn, last: rewrite the Relay line**, in the same commit as **Next**. `scripts/relay.mjs`
+reads it and starts the next turn with no word from the owner (the owner's `go`, 12-19), so the turn
+may be running with nobody there: ask nothing in the chat. Write the next turn's line, `turn 4, claude`
+or `turn 3 part 2, codex` for a turn gone on with, only if nothing waits for the owner. Otherwise write
+`stop, ` and why, with the question in full under **Next**: a question, an action refused that the turn
+needed, a finding the owner should hear first, and always after turn 17. Never go round a refusal.
+
+**Relay:** turn 3, codex
+
 **The `older` device's data** is in (12-18): `data/*-older.json`, six files beside the `-newer` ones.
 `02-evidence.md` and the areas below were written without them and still name the gap: read the
 files where they do. Both devices' top-up outputs list the same commits: merge by hash, never add.
