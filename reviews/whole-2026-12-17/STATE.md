@@ -28,9 +28,17 @@ whole; its transcripts name model, effort, tokens per request, the owner's turns
 id) and both limit windows; it runs neither the start-of-session check nor the status line (a hook
 wrapper, Stage 4). Codex transcripts are one more source for 2c's scripts, from 12-17 on.
 
-**Next:** step 2d verify — **Opus 5.5** (`go` in `claude`): check every pointer in
-`02-evidence.md` (blocking-only). Once cleared, **Next** becomes Stage 3a (blind whole views,
-opening with the clean-sheet sketch; Codex joins at the Stage 3 boundary per `00-process.md`).
+**Next:** step 2d fix — **Neon** (`go` in `agy`): mend `02-evidence.md` for the 2 blocking points
+in `02-evidence-review-opus.md` (B1 B8's restatement adjustment, B2 B10's `STATUS.md` range; its
+4 notes yours to take or leave), one fix round, commit and push. Then **Next** becomes Stage 3a
+(blind whole views, opening with the clean-sheet sketch; Codex joins at the Stage 3 boundary per
+`00-process.md`); Opus 5.5 confirms the two mends at the start of its 3a turn, a point still wrong
+going to the owner (*Anti-loop* 4).
+Step 2d verified 12-18 (Opus 5.5, `02-evidence-review-opus.md`): every figure in B1–B11 and S12
+recomputed from its `data/` key, 21 commit pointers, every cited review note, the `older` gap, the
+Codex figures and both outside-view doc limits (Claude Code's memory page read): all hold but B1
+(the tags `a09f0eb` and `b39da9a` parse as 387 and 322 ran, not 90 and 297; `f7910e8` and
+`STATUS:` commits restate too) and B2 (`STATUS.md` touched 12.5–97.3%, not 82.4–97.3%).
 Step 2d written 12-18 (Neon): `02-evidence.md` compiles all 11 `01-scope.md` baselines (B1–B11) plus
 supplementary S5/S10/S12 facts from the 7 `data/` files and `02-codex-setup.md`, incorporating all
 review notes from `02-script-review-neon.md` (turn 3 notes 1–4; turn 5 notes 1–3, 5, 6 and note 4's
@@ -155,7 +163,7 @@ top-up, no more (`00-process.md`, *No loops*).
   `transcripts-agy-newer.json`, `checks-and-gates.json`, `docs-and-drift.json`,
   `transcripts-claude-newer.json`, `reviews-and-lessons.json`, `project-quality.json` written;
   `transcripts-claude-older.json`, `transcripts-agy-older.json` waiting on the older device),
-  `02-evidence.md` (written, awaiting verification).
+  `02-evidence.md` (written; verified with 2 blocking points), `02-evidence-review-opus.md` (done).
 - Stage 1: `01-scope.md` (agreed), `01-owner-answers.md`, `01-interpret-opus.md`,
   `01-interpret-neon.md`, `01-review-opus.md`, `01-review-neon.md`.
 - Stage 0: `00-process.md` (agreed), `00-process-*.md`, `00-review-*.md`.
