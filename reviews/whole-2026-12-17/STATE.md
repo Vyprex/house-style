@@ -23,6 +23,9 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
+**Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
+how (agreed by the owner, 12-18).
+
 **Next — Step 3a top-up, turn 4, step 3. Opus 5.5 (`go` in `claude`)** runs the live A/B
 extraction. Read `03-topup-contract.md`, including *Samples and labels*, and *Step 3a top-up*
 below. Run `scripts/topup-claude.mjs`, then `scripts/topup-agy.mjs` once each on this device,

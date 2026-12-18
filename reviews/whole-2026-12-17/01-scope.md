@@ -71,6 +71,12 @@ Numbered so Stage 2–6 can point at them. Each names the baselines it is judged
      reading is kept on the device and shown as last seen while it is not signed in.
   6. Stage 4 weighs moving Agora's accounts and limit readings (its parts 3 to 5, on part 2's
      core) ahead of its session screens.
+  7. **The yardstick** (the owner's `go`, 12-18, after doubting API dollars), three measures never
+     made one: whether a model is good enough for the kind of work, asked first; what share of its
+     plan's week an accepted piece takes, read from the plan's own meter; and whether the plan is
+     worth its fee for the work it really did. This is how points 1, 2 and 4 measure cost and
+     size. The rules are in `03-plan-capacity.md`, *How plans and models are compared*. Stage 4
+     decides on `turns.md`, kept from here on, and may change the method if the log shows it wrong.
 - **S10 Roles.** Orchestrator, implementer and tester as one model today, against splits: fresh
   contexts and subagents within one CLI as the cheap form, and cross-model review or testing for
   higher-stakes work. Weighed against coordination cost. The owner's own switching effort can be

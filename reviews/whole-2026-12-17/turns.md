@@ -1,0 +1,21 @@
+# What each turn took from its plan
+
+One line for every turn of this review from turn 4, step 3 on (`01-scope.md`, S9 point 7; the rules
+in `03-plan-capacity.md`, *How plans and models are compared*). Stage 4 reads it.
+
+**At the turn's start, before anything else, and again just before its last commit:**
+- Opus 5.5 and Neon: `node tools/usage.mjs`, the `5h` line of your own account (Neon: `5h gemini`).
+- Codex: nothing to run. Its records hold the meter beside each call; the next turn, whichever
+  model's, fills in its line from the first and last `rate_limits` of that session.
+
+**The line.** *5h* is the five-hour meter at start and end. *Week* is the difference over the
+five-hour windows a week holds: 7.4 Claude, 3.8 Gemini, 6.5 Plus. Where the window was reset
+midway, or another session ran on the account, say so and write *unclear* for the share rather than
+a guess. *Mended later* is filled in by whoever finds a fault in the piece: how many blocking
+points, and the turn that mended them. No account, address or path (rule 4).
+
+| Turn | Kind of work | Model, effort | 5h | Week | Mended later |
+|---|---|---|---|---|---|
+| 3a, whole view (12-18) | independent review | GPT-6.3 Astra, high | 0 → 11 | 1.7% | |
+| Top-up 3: C/D scripts, review of turn 2 (12-18) | scripts and review | GPT-6.3 Astra, high | 11 → 40 | 4.5% | 1 blocking point, turn 4 step 2 |
+| Top-up 4, step 2: C mended, Neon's fixes checked (12-18) | mending and checking | GPT-6.3 Astra, high | 41 → 52 | 1.7% | |

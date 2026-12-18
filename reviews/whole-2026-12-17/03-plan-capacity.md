@@ -64,7 +64,7 @@ So Plus held about as much of this work as one Gemini Pro account, and about two
 Pro. Rough: three turns each, not the same size, effort settings not matched, quality not weighed,
 Codex's meter in whole per cents.
 
-### How plans and models are compared (proposed 12-18, not yet agreed)
+### How plans and models are compared (agreed 12-18, `01-scope.md` S9 point 7)
 
 No one number does it, as three different questions are asked:
 
@@ -100,8 +100,8 @@ not show that cached or output tokens are weighed as the API does.
 
 Not known yet: quality per kind of work (3b and Stage 4 judge it), any model but these three, and
 whether the three plans' order holds past three turns. To find out, each further turn of this review
-reads its meter at its start and end and leaves one line: kind, model and effort, share, and later
-what had to be mended. Stage 4 decides on that, not on the table above.
+reads its meter at its start and end and leaves one line in `turns.md`: kind, model and effort,
+share, and later what had to be mended. Stage 4 decides on that, not on the table above.
 
 ## Agreed
 
