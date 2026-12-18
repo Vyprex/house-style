@@ -107,6 +107,13 @@ owner, in short:
   Building it needs the owner's go, since `kit/android/` is out of scope.
 - **For reading the baselines:** a figure from git history compared across projects also compares
   eras, because the house rules changed throughout (`02-evidence-review-opus.md`, note 5).
+- **For the whole scope** (the owner, 12-18: "like always, the things I named are only examples
+  [...] maybe we should have looked at the even bigger picture from the start"): what the owner
+  names, here and in `owner-brief.md`, are examples, never the scope's edge. Each 3a clean sheet
+  starts from the biggest picture, how the owner gets software made at all (across projects,
+  devices, models, plans and the owner's own time), not from house-style's present parts. It ends
+  with a list of what S1–S14 leave out. Those gaps go to the owner at the start of Stage 3, as
+  already set.
 
 ## Baselines (fixed in Stage 2, judged in Stage 6)
 
