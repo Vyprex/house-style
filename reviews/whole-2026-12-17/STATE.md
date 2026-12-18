@@ -38,16 +38,14 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
   and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
   one whose text the hook hides. One message drawn is the task that asked for this collection.
 
-**Next — 3b, turn 1, part 2: Neon (`go` in `agy` here).** Finish Area A, *Carries and idle
-projects* (`03-depth-A.md` has part 1's verified reads/draft). Do not re-read the files already
-summarised there; finish only: (1) body/diff sampling of the 86 `carryFixCommits` (breakages vs
-app drift vs check updates vs regex false positives), (2) Agora H8 exact commit list + `older`/
-`newer` transcript carry session times (including Manhwara H7's 12-04..12-09 `older` gap) for the
-copying/adapting/recording/mending split, (3) cross-repo wish→tag→carry lag, classification of
-the 28 missing manifest paths + `README.md`/`SPEC.md` deliberate-vs-drift check, and what drives
-Manhwara's 1.4 GB `src`, (4) rewrite `03-depth-A.md` into the final ≤ 12 KB depth file (≤ 10
-findings `A1`–`A10`, D3 & D11 verdicts against each design and today's system, *What could not be
-seen*, and what one up-to-date routine must handle). Then hand over to turn 2 (Neon, Area G).
+**Next — 3b, turn 2: Neon (`go` in `agy` here).** Read and write Area G, *Gates and planted faults*
+(S7, D7; B8, Top-up D): read the 61 miss commits (48 still *unclear*) to see whether a mended check
+later stopped a real fault or would have prevented one reaching an app, separate what the kit's
+plain suites caught before a tag from what the gate caught, read Top-up D's recurrence samples,
+weigh what the hours bought against D7's designs and today's system, and write `03-depth-G.md`
+(≤ 12 KB, ≤ 10 findings `G1`–`G10`, D7 verdict, *What could not be seen*). *No fault or kit run:*
+records only; Decision 4's cautions hold (`--planted` runs none; separate the tag gate). Then hand
+over to turn 3 (Codex: check A's Manhwara carries and idle projects, then read and write B).
 
 Open designs closed 12-18 (Opus 5.5): the three designs are compared in `03-design-differences.md`
 and S1–S14 and D1–D14 are split into the twelve areas below. The logs and dispatches of the closed
@@ -251,8 +249,8 @@ dispatch of Stage 4 (`00-process.md`).
   edited in turn 2 (12-18, Codex) with the owner's feedback. Steps 3 and 4 (12-18) added
   `03-design-opus.md`, `03-design-neon.md` and `03-design-codex.md`, as their authors left them, and
   `03-design-differences.md`.
-- Stage 3b: `03-depth-A.md` (draft, turn 1 part 1 of 2, Neon 12-18); rest pending (`03-depth-*.md`,
-  `03-check-*.md`, then `03-findings.md`).
+- Stage 3b: `03-depth-A.md` (done, turn 1, Neon 12-18: 8 findings A1–A8, D3 & D11 verdicts, 4-path
+  routine); rest pending (`03-depth-*.md`, `03-check-*.md`, then `03-findings.md`).
 - `STATE-log.md`: the closed steps, moved out of this file 12-18. `turns.md`: what each turn took.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,

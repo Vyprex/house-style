@@ -1,140 +1,76 @@
 # Stage 3b — Area A: Carries and idle projects (`03-depth-A.md`)
 
-**[DRAFT — 3b turn 1, part 1 of 2; Neon (`agy`), 2026-12-18.]** Part 2 finishes: (1) body/diff
-sampling of the 86 `carryFixCommits`, (2) Agora H8 exact commit list + `older`/`newer` transcript
-carry times (including H7's 12-04..12-09 `older` gap), (3) cross-repo wish→tag→carry lag and the
-28 missing manifest paths + `README.md`/`SPEC.md` deliberate-vs-drift check, and (4) final D3 &
-D11 verdicts, *What could not be seen*, and trimming to ≤ 12 KB.
+**Author:** Neon (`agy`, High), 2026-12-18. **Scope:** S2, S3, D3, D11 (B4, B5).
+**Disclosures:** I executed Agora's H8 carry (`Agora@cd6bff0`) and most Agora code, and authored `03-design-neon.md` (Neon A–C). Checkers: Codex (Manhwara + idle, turn 3); Opus 5.5 (Agora, turn 4). Figures are *read* unless marked *inferred*.
 
-**Disclosures:** I (Neon, `agy`) executed Agora's carry to H8 (`Agora@cd6bff0`) and nearly all of
-Agora's code, and authored one of the open design sets (`03-design-neon.md`, Neon A–C). Every
-figure below is *read* from repository files or git history unless marked *inferred*.
+## Findings
 
----
+### A1. Copying kit files is <2% of carry work; adapting screens, omissions, check selectors, and handovers are >95%
+- **Evidence (*read*):** Three carries:
+  - **Manhwara H7** (H0→H7, R53, 12-02..10; `reviews/carry-h7-retro-2026-12-12/README.md`): 169 commits (62 `STATUS.md`-only, 36.7%), +18,510/−3,319, 65 Claude sessions on `newer` (~17 h: 6.3 model, 5.8 owner, 4.8 tools) + 26 commits (12-04..05) on `older`, plus post-carry mends (~17 sessions/25 commits R63–66, R68; 11 sessions/45 commits R56). Kit copy: **1 commit** (`Manhwara@4e847b3`).
+  - **Manhwara H8** (H7→H8, R69, 12-13..15; `Manhwara@923b7a3..dc7627b`, `docs/carry-H8.md`): **83 commits** (20.6 h clustered, 54.1 h span): **1** copy (`c84fd2a`, 1.2%), **22** screen/part (`55b7330`..`608e8f0`, 26.5%), **36** check/test-only (43.4%; 71/225 scripts updated), **21** doc/`STATUS.md`-only (25.3%), **3** audit/post-close mends (`09d191c`, `c570dad`, `de9bf4b`, 3.6%).
+  - **Agora H8** (H7→H8, 12-13; `Agora@38d9b3d..cd6bff0`, `docs/carry-H8.md`): **13 commits** (3.1 h clustered, 5.3 h span): **1** copy+Settings (`7fe2bf4`), **3** screen/workaround removals (`f434bff`, `e05fe79`, `70b69a1`), **1** part-check (`8efce09`), **1** 16-rule audit (`1c466e5`), **7** doc/`STATUS.md`/compare/close (53.8%).
+  - Transcripts (`data/transcripts-{claude,agy}-{older,newer}.json`): carry took **60.5 h** / 194 Claude sessions (10.2% of 593.2 h: 53.6 `newer` + 6.9 `older`) and **3.1 h** / 18 `agy` sessions (4.7% of 66.4 h).
+- **Frequency / Cause:** 3/3 carries. File copy takes minutes; work goes to replacing local UI/workarounds, brittle DOM-selector checks, and context handovers.
+- **Serves:** S2, D3. **Wrong if:** a compliant app spends most of an incremental carry on copying/bundling.
 
-## Verified material from part 1 (ready for findings A1–A10)
+### A2. Shared changes rarely break apps unexpectedly; 72% of `carryFixCommits` are regex false positives
+- **Evidence (*read*):** All **86** `carryFixCommits` (`data/git-histories.json`) classified by body/diffstat:
+  - **62 (72.1%) regex false positives** (`FIX_MSG_RE` matched prose `fixed`/`undo`/`revert`/`mended`): **20/20** in 5 idle repos (doc/hook syncs, e.g. `Novara@85fc31b` "fixed port"), **21/26** in `house-style` (collections, features, `STATUS.md`), **16/34** in `Manhwara` (syncs, `STATUS.md`, manifest bumps, check additions, non-carry `c7f6cce`), **5/6** in `Agora` (`0fdcfc9`, `a1ce3da`, `ed76d4d`, `f532c85`, `cd6bff0`).
+  - **10 (11.6%) pre-existing drift, H7 omissions, or intentional API adaptations:** `Agora@1c466e5` (16 pre-existing rule gaps) + 9 `Manhwara` (8 H7 omissions/drift e.g. `7961ad3`, `dcfc739`, `09d191c`; only `55b7330` adapted to H8 dropping `history.state.hkLayer`).
+  - **9 (10.5%) check/test selector updates** in `Manhwara` (7 stale pre-kit selectors e.g. `0b45748`, `36284c3`, `6d88a12`; 2 H8 Back/layer spec updates `f167848`, `d01c2f6`).
+  - **5 (5.8%) real `house-style` fixes:** 3 hook/tool bugs (`05f7e36`, `ed5a12c`, `2ea15cf`) + 2 Agora-reported kit bugs (`c6adc63`, `5626a55`).
+  - **0 unplanned shared-change regressions** in the 86. On raw H8 copy, only **2 planned API breaks** hit apps (`theme.js`→`themes.js` + `canRestore`/`restoreShipped` rename; `layers.js` dropping `history.state.hkLayer`) plus H8 `round(1.45em, 2px)` (4×1 px align drift in Agora; `Agora/docs/carry-H8.md:71-92`, `Manhwara/docs/carry-H8.md:19-25`).
+- **Frequency / Cause:** 86/86 read. B5's 25% proxy conflated body prose with breakages.
+- **Serves:** S2, D3. **Wrong if:** non-`carryFixCommits` commits show frequent silent visual regressions from kit bumps.
 
-### 1. The three carries read through (S2, D3; B5)
+### A3. The 5 idle H0 projects took 44 shared-sync commits since 2026-12-01 with 0 sessions on either PC or CLI
+- **Evidence (*read*):** Git logs since `2026-12-01`: `Novara` 10, `Vocara` 10, `Prospera` 8, `Sonora` 8, `Ventura` 8 = **44 commits** (100% shared-doc/hook syncs, **0** app commits; last code commit `2026-11-06` in all 5). Included 3 commits in 2.5 h on 12-03 editing one tray-icon paragraph across all 5 (+3 excluded repos), and `.device-data` added then deleted 23 min later on 12-05 (`Novara`, `Vocara`, 3 excluded).
+  - Across **both devices and CLIs** (`data/topup-ab-{claude,agy}-{older,newer}.json` `b.byProject`, ≥ `2026-11-28`), **0 sessions** opened in any of the 5. All 5 drifted again on 12-17's `session-start.sh` edit (`data/docs-and-drift.json`).
+- **Frequency / Cause:** Same-go rollout (`README.md`) multiplies 1 edit into 7–10 repo commits (incl. `justmymodig@5345190`, `skyblocktorei@d271394`, `MacroManager@db83238`).
+- **Serves:** S2, D11. **Wrong if:** any dormant project broke while untouched because a shared file lagged.
 
-- **Manhwara H7 (first carry, H0 → H7, Round 53, 2026-12-02..12-10; *read* `reviews/carry-h7-retro-2026-12-12/README.md`):**
-  - Scope: 169 commits (62 `STATUS.md`-only), 138 files, +18,510 / −3,319; 65 Claude sessions on
-    `newer` (median ~10 min, 41 ended on context size), 3,801 model calls, ~17 h active on `newer`
-    (model 6.3 h, owner 5.8 h, tools 4.8 h); 160 owner turns (75 bare "go"). Plus 26 commits
-    (12-04..12-05) on `older` (part 2 reads `data/topup-ab-claude-older.json`).
-  - Copying vs adapting vs recording vs mending: copying kit files word-for-word was **1 commit**
-    (`Manhwara@4e847b3`). The rest went to screen-by-screen adapting, 38 `carry-*.mjs` checks,
-    62 `STATUS.md`-only handovers, and post-carry mending (12-10..12-12: ~17 sessions / 25 commits
-    in Rounds 63–66, 68 + 11 sessions / 45 commits in Round 56 for slower reloads, partly the
-    carry's; ~25 kit requests fed into house-style H8, ~2/3 of H8's 66 kit commits).
-  - Structural causes logged in retro: no first-carry procedure, likeness-only done criterion
-    missed B1–B16 / R1–R5 / E1–E7, agreements dropped across 65 handovers (e.g. ignored `house-kit`
-    branch), ~35 project checks left reading old selectors, owner attention spent on non-taste items.
-- **Manhwara H8 (H7 → H8, Round 69, 2026-12-13..12-15; *read* `Manhwara/docs/carry-H8.md`, git log `923b7a3..dc7627b`):**
-  - Copy alone (`Manhwara/docs/carry-H8.md:19-25`): 1 TS error (`Settings.tsx:146`, `<hk-themes>`
-    API changed), 18/86 test failures (13 `layers.spec.mjs` history-entry removal, 5 theme tests);
-    `closing-layout.mjs` 0 faults. Copy landed with Step 1 (`Manhwara@c84fd2a`, 25 files).
-  - Scope: **83 commits** in 12-13..12-15 (`de5cf97..dc7627b`; plan estimated 7–8 sessions):
-    recording/plan/STATUS-only commits (`de5cf97`, `a622c50`, `6e6ca03`, `79fd32c`, `066fe0f`,
-    `f79cfb8`, `ef78d60`, `b6677f1`, `e5b1d32`, `5ed650e`, `07744ee`, `21f6683`, `64b16ce`,
-    `4048c07`, `045a036`, `c785422`, `fb53c34`, `dd96ce0`, `dc7627b` — 19 commits), adapting
-    screens & replacing B1–B16 left over from H7, updating 71 of 225 `tools/checks/` scripts + 3
-    Playwright specs that still read old classes, and mending 17 rule-by-rule `INTERFACE.md`
-    findings (mostly pre-existing or H7 omissions; `09d191c`) plus 2 post-close owner review fixes
-    (`c570dad`, `de9bf4b`). Closing commit `a8147cb` (`docs/carry-H8.md` grew to 72.8 KB / 717 L).
-    Bundle: `app.js` 891→907 KB, `app.css` 158→142 KB (+3.3 KB gz); reloads faster or equal after
-    stopping Gradle daemon.
-- **Agora H8 (H7 → H8, 2026-12-13; *read* `Agora/docs/carry-H8.md`, `Agora@cd6bff0`):**
-  - Copy alone (`Agora/docs/carry-H8.md:77-92`): raw copy broke boot (`theme.js` removed
-    `canRestore`/`restoreShipped`, moved `<hk-themes>` to `themes.js`). With a 4-line mechanical
-    import fix: `closing-layout.mjs` 0 faults, `tokens.mjs` 60/0, `align.mjs` 4×1 px drift on
-    Overview `.hk-see-all` (H8 `round(1.45em, 2px)`), Playwright 76/78 passed (Overview align +
-    Settings `<hk-themes>` markup).
-  - Scope: 5 planned sessions on 2026-12-13 (`docs/carry-H8.md:169-200`, 34.5 KB / 200 L). Copy
-    itself landed in Session 1; bulk of work went to: dropping 9 H7 workaround guards/CSS rules now
-    in H8, moving flyouts/Inspector onto `layers.js`, drawer/Inspector reorder onto `order.js`,
-    Session Back onto `stepBack`, Screen 5 Settings refactor, writing `tests/kit-parts.mjs` (35
-    rules, catches 107 faults on Old `ed76d4d`, 0 on New), and mending 16 `INTERFACE.md`
-    rule-by-rule findings (`Agora@1c466e5` — pre-existing compliance gaps, not H8 regressions).
-    Net assets: app shrank 56.4 KiB, kit grew 75.0 KiB, net +19.1 KiB (+0.9%); reload 379.6→376.1 ms.
-    Note: `git archive H8 kit/web` was needed because `house-style` already held post-H8 H9 edits
-    (`Agora/docs/carry-H8.md:79`).
+### A4. Cross-repo wish → tag → carry lag (3–13 days) breeds throwaway local workarounds
+- **Evidence (*read*):** Tags (`H7` 12-02, `H8` 12-13, `H9` 12-16) vs `**For the house interface:**` touches (`Manhwara` 64, `Agora` 36):
+  - Manhwara filed ~25 H7 wishes (12-02..10, e.g. `8540e44`, `3f2ea71`) → ~2/3 of H8's 57 `kit/web` commits → tagged 12-13 (**3–11 d**) → carried 12-15 (**5–13 d**).
+  - Agora filed H8 wishes 12-06..10 (`eda0c8b`, `929a1cb`, `81b17bf`), wrote 9 local workarounds, waited **3–7 d** for H8 (12-13), then deleted them in H8 Sessions 2–3 (`Agora/docs/carry-H8.md:36-46`, `Agora@e05fe79`).
+  - H9 wishes (12-10..13) tagged 12-16 (24 `kit/web` commits) remain uncarried on 12-18 (**5–8+ d**).
+  - Post-tag `house-style` edits broke `copy-kit.sh`: Agora H8 needed `git archive H8 kit/web` (`Agora/docs/carry-H8.md:69`).
+- **Frequency / Cause:** Every active kit cycle; separate repos + tag batching prevent fixing kit and caller together.
+- **Serves:** S2, D3. **Wrong if:** same-day kit changes still yield local app workarounds.
 
-### 2. Combined `older` + `newer` transcript carry share (S2, B5)
+### A5. First carry from H0 costs ~10× an incremental carry; skipped inventories push debt into the next carry
+- **Evidence (*read*):** Manhwara H0→H7 (169 commits + ~70 post-carry mend commits) vs Agora H7→H8 (13 commits, 3.1 h, 0 post-close fixes) vs Manhwara H7→H8 (83 commits, 20.6 h). Manhwara H8 was **6.4×** Agora H8 on the same jump because H7 lacked `CARRY.md`'s part inventory and left B1–B16 + ~71 stale check scripts (`Manhwara/docs/carry-H8.md:10-40`).
+- **Frequency / Cause:** 3/3 carries (*inferred* for H0 repos: skipping shared-doc syncs costs ~1 commit on return; first-carry cost scales with pre-kit UI, not skipped doc syncs).
+- **Serves:** S2, D3, D11. **Wrong if:** a compliant app's incremental carry takes >20 commits / >10 h.
 
-- Claude Code (`data/transcripts-claude-newer.json` + `data/transcripts-claude-older.json`):
-  - `newer`: 168 carry sessions, 3,214.2 min (53.6 h) / 28,180.6 min (11.4%).
-  - `older`: 26 carry sessions, 416.3 min (6.9 h) / 7,411.1 min (5.6%).
-  - Combined Claude: **194 sessions, 3,630.5 min (60.5 h) / 35,591.7 min (10.2%)**.
-- `agy` (`data/transcripts-agy-newer.json` + `data/transcripts-agy-older.json`):
-  - `newer`: 18 carry sessions, 188.3 min (3.1 h) / 3,846.4 min (4.9%).
-  - `older`: 0 carry sessions / 134.9 min.
-  - Combined `agy`: **18 sessions, 188.3 min (3.1 h) / 3,981.3 min (4.7%)**.
+### A6. Shared-file drift is immediate under copying; template structural "drift" (`SPEC.md`, `README.md`) is mostly deliberate
+- **Evidence (*read*):** `data/docs-and-drift.json`: (a) **7/7** repos differ on `.claude/hooks/session-start.sh` 1 d after 12-17's `DEVICES.md` edit; Manhwara also lags `.githooks/pre-commit` + 6 `AGENTS.md` lines; 5/7 sit at H0 of H9. (b) **0** missing headings across 7/7 in `AGENTS.md`, `STATUS.md`, `PROJECT_MANIFEST.md`, `DEVELOPMENT.md`. `SPEC.md` is absent in 7/7 **by rule** (`templates/SPEC.md:4-6`: `BOOTSTRAP.md` deletes it). `README.md` omits `Requirements` in Android APKs Prospera/Ventura (`templates/README.md:15-16`) and `Requirements`/`Installing`/`Network use` in unshipped prototypes Agora/Manhwara/Vocara.
+- **Serves:** S3, D3, D11. **Wrong if:** a repo silently dropped a required heading/rule without reason.
 
-### 3. Idle projects since 2026-12-01 (S2, D11; B5)
+### A7. All 28 missing manifest paths (`driftManifest`) are script false positives — 0 stale code pointers
+- **Evidence (*read*):** All **28/641** missing paths checked in `PROJECT_MANIFEST.md`: **11** planned prototype placeholders from 11-13 (`prototype/`, `prototype/house-kit/`, `novara/web/house-kit/`, `proto/`); **13** runtime/generated/example paths (`ComicInfo.xml`, `dist/app.js`, `robots.txt`, `web/dist/index.html`, `site.toml`, `filesDir/{books,covers}/`, `Android/data/.../trips.json`, `backup.json`, `files/styles/`, `street-names/`, `settings.unreadable-N.json`, `state.json`); **4** historical/rejected refs in Agora (`cli-surface.md`, `review-v0.4.md`, `research/agent-manager/` `:912-913`; `t3.json` `:1020`, correcting `02-evidence.md:187`). `npmScriptsMissing: 0`.
+- **Serves:** S3. **Wrong if:** a reverse disk→manifest scan finds real source files omitted from manifests.
 
-*Read* from git logs of all 5 H0 projects (`Novara`, `Prospera`, `Sonora`, `Ventura`, `Vocara`)
-and the 3 excluded projects (`justmymodig`, `skyblocktorei`, `MacroManager`):
-- **44 commits** across the 5 idle H0 projects since 2026-12-01: **Novara 10, Vocara 10, Prospera 8,
-  Sonora 8, Ventura 8** (100% shared-sync, **0** app-code commits; last non-doc/hook commit was
-  2026-11-06 in all 5).
-- Identical batch cadence across all 5 (+ the 3 excluded repos, which received the same syncs
-  through 2026-12-13):
-  1. `12-01 17:38`: house collection hooks + `AGENTS.md` + `DEVELOPMENT.md` (Sonora also `STATUS.md`).
-  2. `12-01 22:10`: `Own parts & reusable code` + Rule 14.
-  3. `12-02 18:15`: `.claude/settings.json` attribution setting.
-  4. `12-03 17:32`, `18:04`, `20:05`: **3 separate commits in 2.5 hours** rewriting one Windows
-     tray-icon paragraph in `DEVELOPMENT.md` across all 5 idle projects (and 3 excluded).
-  5. `12-05 14:17` & `14:40`: `.device-data` added and **deleted 23 minutes later** in Novara,
-     Vocara, and all 3 excluded repos (pure churn).
-  6. `12-05 15:00–15:01`: `session-start.sh` + `AGENTS.md` fast-forward check.
-  7. `12-13 11:40–11:43`: `CARRY.md` rule 14 + `pre-commit` + `session-start.sh`.
-- **What these 44 commits gave the 5 idle projects:** **0** sessions ran in any of the 5 after
-  2026-12-01 (`data/transcripts-claude-older.json` / `-newer.json`, `data/transcripts-agy-*.json`;
-  verify in part 2 whether any session opened in them in Dec). Every sync was superseded or
-  never executed before the next sync arrived (and all 5 are already out of sync again on
-  `session-start.sh` from 12-17's `DEVICES.md` edit!).
-- **Excluded projects** (`justmymodig`, `skyblocktorei`, `MacroManager`): already on the 5-doc +
-  `.githooks`/`.claude`/`.agents` layout through 2026-12-13 (`5345190`, `d271394`, `db83238`),
-  differing only in non-UI stacks (Fabric/Gradle Java mods, Python/Tkinter) and no `House interface`
-  line.
+### A8. One-tree `.git` is modest, but multi-stack caches and migration are real costs
+- **Evidence (*read*):** Combined `.git` across 8 house repos on `newer`: **239.8 MB** (`Manhwara` 116.7, `Vocara` 44.5, `house-style` 42.9, `Agora` 26.0, `Sonora` 4.1, `Ventura` 2.8, `Prospera` 2.3, `Novara` 0.5; +14.3 MB 3 excluded). Manhwara's 1,435 MB `src` is **1,298.3 MB untracked `app/data`**; tracked tree is **46.7 MB** (641 files; 33.5 MB is `tools/checks/recordings/home-return-2026-11-21.mp4`, 13.2 MB code). Built caches are heavy (**Manhwara 27.4 GB**, **Vocara `target/` 9.6 GB**, `STATUS.md:411`) across 4 stacks (Gradle/Kotlin, Node/Vite, Rust/Tauri, Python); history/hook merge and `older` PC build isolation are non-trivial (*inferred*).
+- **Serves:** S2, D3. **Wrong if:** sparse/scoped workspaces keep `older` PC RAM/disk cost negligible.
 
-### 4. All 86 `carryFixCommits` enumerated (preliminary; part 2 verifies diffs/bodies)
+## Verdicts on D3 and D11
 
-Counts match `data/git-histories.json` exactly (`house-style` 26, `Manhwara` 34, `Agora` 6,
-`Novara` 4, `Prospera` 4, `Sonora` 4, `Ventura` 4, `Vocara` 4 = **86**).
-- Preliminary observation from subjects/file lists (to confirm by body/diff inspection in part 2):
-  - All **20** in the 5 idle projects (4 each: 10-25 first collection, 10-29 rules 10–12, 12-01
-    house collection, 12-03 `DEVELOPMENT keeps agy's trap`) are **shared-sync rollout commits**, NOT
-    breakages in the apps (`git-histories.mjs` matched `FIX_MSG_RE` words inside their bodies).
-  - Similarly in `Agora` (6), `0fdcfc9`, `a1ce3da`, `ed76d4d`, `f532c85`, `cd6bff0` are doc/plan/
-    close commits, and `1c466e5` mends 16 pre-existing rule-audit findings.
-  - Part 2 reads bodies/diffs across a stratified sample (and all Manhwara/Agora/house-style
-    candidates) to separate: (a) true shared-change breakages, (b) pre-existing app drift/omissions
-    uncovered during carry, (c) check-script selector updates, and (d) regex false positives.
+- **D3 (Shared distribution):**
+  - *Today (separate repos, tagged copy, `CARRY.md`):* **For:** isolates heavy stacks (A8), pins API breaks (A2), `CARRY.md` held Agora H8 to 3.1 h / 0 post-close fixes (A5). **Against:** 3–13 d lag + throwaway workarounds (A4), immediate 7/7 hook/doc drift (A6), 44 wasted idle syncs (A3); copying is <2% of carry work (A1).
+  - *One tree (Opus 2, Neon B, Codex C):* **For:** removes lag (A4) and all 184 shared-sync commits (A3, A6); small `.git` (A8), ~0 unplanned regressions (A2). **Against:** leaves ~95% of carry effort (adaptation/checks, A1), forces atomic API breaks (A2), adds multi-stack migration/isolation cost on `older` (A8).
+  - *Versioned local packages (Codex B):* **For:** drops `copy-kit.sh`/`git archive` friction while keeping pinning and stack isolation. **Against:** adds multi-stack packaging, keeps lag (A4), leaves hooks/docs unsynced.
+  - *No own kit (Opus 1, Codex A) / per-app patches (Neon C):* Area A cannot decide kit existence (Area D / D2). Shrinking shared prose (D4) cuts sync churn without a monorepo.
+- **D11 (Idle projects):**
+  - *Today (same-go sync to 7+3):* **Refuted.** 44 commits in 5 idle repos since 12-01 served 0 sessions and drifted in 24 h (A3, A6).
+  - *Defer until next use (Opus 1, Codex A–C; 12-18 Decision 1):* **Supported.** Zero dormant harm; catch-up sync is 1 step and does not inflate first-carry UI cost (A5).
 
-### 5. Drift of all three kinds (`data/docs-and-drift.json`; part 2 verifies manifest paths)
+## What one up-to-date routine must handle (S2)
+One idempotent routine unifying `MIGRATE.md`, `CARRY.md`, and shared sync (onboarding the 3 excluded repos too, already on 5-doc + hook layout) needs 4 paths: (1) **Lazy shared sync** on session open only (updating `.githooks/`, `.claude/`, `.agents/`, shared `AGENTS.md` blocks; keeping project blocks + `.githooks/accepted`; skipping dormant repos); (2) **Doc onboarding** (`MIGRATE.md`); (3) **Mechanical kit bump** (`git archive <tag> kit/web` — never dirty/post-tag `house-style` — + build/tests/`closing-layout.mjs`, auto-committed if green); (4) **Breaking/first carry** (part inventory first, kept part-check + stale selector updates, Old-vs-New compare, batched wishes).
 
-- **(a) Shared files (`driftShared`):** 7/7 behind on `.claude/hooks/session-start.sh` (from 12-17
-  `DEVICES.md`); Manhwara also behind on `.githooks/pre-commit` + 6 lines of `AGENTS.md` rule 14
-  (deferred while its H8 carry ran). Kit tags: Agora & Manhwara at H8 of H9; 5 projects at H0 of H9.
-- **(b) Template structure (`driftStructure`):** 0 missing headings in `AGENTS.md`, `STATUS.md`,
-  `PROJECT_MANIFEST.md`, `DEVELOPMENT.md` across all 7. `AGENTS.md` has 0 extra headings in all 7.
-  `SPEC.md` absent in 7/7 (specs live in sibling `Specs` repo — deliberate, not drift; confirm in
-  part 2). `README.md` omits `Requirements` in 5/7 and `Installing` + `Network use` in 3/7.
-- **(c) Manifest paths (`driftManifest`):** 28 missing of 641 named (4.4%); 0 missing npm scripts.
-  Part 2 classifies all 28 (planned `prototype/house-kit/` placeholders vs runtime/build outputs vs
-  genuinely stale paths).
-
-### 6. Repo sizes & stacks (for D3 one-tree feasibility)
-
-*Read* on `newer` (`.git` / source excluding `node_modules`,`target`,`.gradle`,`build`,`dist`,`.venv`,`__pycache__`,`local` / total on disk):
-- `house-style`: `.git` 42.9 MB, src 14.6 MB, disk 61.0 MB
-- `Agora`: `.git` 26.0 MB, src 3.4 MB, disk 48.5 MB
-- `Manhwara`: `.git` 116.7 MB, src 1,435.2 MB *(check what is large outside excluded dirs in part 2 — e.g. Android/desktop build outputs or gradle cache)*, disk 27,405.0 MB (27.4 GB!)
-- `Novara`: `.git` 0.5 MB, src 0.4 MB, disk 79.3 MB
-- `Prospera`: `.git` 2.3 MB, src 2.6 MB, disk 4.9 MB
-- `Sonora`: `.git` 4.1 MB, src 4.2 MB, disk 8.4 MB
-- `Ventura`: `.git` 2.8 MB, src 2.6 MB, disk 5.4 MB
-- `Vocara`: `.git` 44.5 MB, src 47.6 MB, disk 92.1 MB *(note: `STATUS.md:409` notes `target/` 9.6 GB when built)*
-- Excluded: `justmymodig` (.git 0.8 MB), `skyblocktorei` (.git 12.9 MB), `MacroManager` (.git 0.6 MB).
-- Combined `.git` across the 8 house repos: **239.8 MB** (plus 14.3 MB for the 3 excluded).
+## What could not be seen
+- Exact per-session active minutes for Manhwara H8 and Agora H8 (transcript JSONs aggregate by project/`workKind`, not date range; H8 uses git clusters/span, H7 uses retro + `older` 6.9 h carry).
+- Reverse manifest drift (disk source files absent from `PROJECT_MANIFEST.md`).
+- Live `older` PC RAM/build cost of a monorepo (no builds in 3b); visual parity of non-web concepts (Prospera, Vocara).

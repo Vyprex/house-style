@@ -32,3 +32,4 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | Open designs, step 4, second part: designs and today's system compared (12-18) | reading and judging | Opus 5.5, high | 25 → 28 | 0.4% | |
 | Open designs, step 4, last part: the audit split into areas, 3b dispatched (12-18) | planning and records | Opus 5.5, high | 31 → 34 (first read a few calls in) | 0.4% | |
 | 3b, turn 1, part 1: Area A reads and draft (12-18) | audit reading and draft | Neon, high | 3 → 5 | 0.5% | |
+| 3b, turn 1, part 2: Area A completed (`03-depth-A.md`) (12-18) | audit sampling and write-up | Neon, high | 6 → 11 | 1.3% | |
