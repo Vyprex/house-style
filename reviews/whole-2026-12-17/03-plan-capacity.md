@@ -41,3 +41,17 @@ for Claude and Codex it is assumed. An API dollar is a yardstick, not equal work
 4. Before each renewal: what does this plan's money buy here, against the best other use of it?
 5. `tools/usage.mjs`: reads every plan's limits, keeps them on the device, works out the sizes as
    above. In a form Agora can import when its parts 5 and 7 are built.
+
+## The owner's answers (12-18)
+
+- The second Claude Pro account in the records (used 12-14 to 12-17) is not reliably available: it
+  is not counted as capacity.
+- Several accounts in Claude Code or in `agy` are no problem (the owner's word), so a second account
+  is an open choice beside a larger plan.
+- The gap that matters: not every account's usage can be seen now. Each CLI reads only the account
+  signed in. Agora is expected to help most here.
+
+Proposed on that, not yet agreed: `tools/usage.mjs` keeps each account's last reading with its time
+and reset, an account not signed in shown as last seen. Stage 4 weighs moving Agora's accounts and
+limit readings (its parts 3 to 5, on part 2's core) ahead of its session screens, as it gives live
+figures for all accounts at once.
