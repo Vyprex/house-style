@@ -49,8 +49,9 @@ start-of-session check counts the tasks there under `~/.claude/house-device`'s n
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then). **Next — whole structural review,
 3a top-up turn 4, Opus 5.5 (`go` in `claude`).** First the owner's answer on
-`03-plan-capacity.md` there (12-18, plans and usage: its five points proposed, none agreed; on a
-yes, into `01-scope.md` under S9, then `tools/usage.mjs`). Follow `reviews/whole-2026-12-17/STATE.md` for
+`03-plan-capacity.md` there (12-18, plans and usage: its points proposed, none agreed; the owner was
+told that a plain `go` is the yes: into `01-scope.md` under S9, then `tools/usage.mjs`, then turn 4).
+Agora's parts 2–5 before this round: offered by the owner, advised for after Stage 4, theirs to choose. Follow `reviews/whole-2026-12-17/STATE.md` for
 live A/B extraction and comparison, then turn 5. Done (12-18) through step 2, A/B fixes checked,
 C/D extracted, 78 tests passed. Of the synthetic runner faults, 26 ran, 26 caught, 0 missed.
 Stages 0–2 done, `older` in `DEVICES.md`. `COLLECT.md` held.
