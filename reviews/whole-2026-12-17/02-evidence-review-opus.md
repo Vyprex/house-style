@@ -47,7 +47,7 @@ Stage 3a top-up if 3a needs it. Also change "~0.85%" and "~90 (raw 125)" in B8's
 82.4% (house-style) to 97.3% (Agora) of all commits"*. `byRepo.<repo>.statusChurn.statusTouchedPct`
 reads Novara 12.5, Sonora 44.9, Vocara 77.1, house-style 82.4, Prospera 83.8, Ventura 84.3,
 Manhwara 90.3, Agora 97.3. *Mend:* "12.5% (Novara) to 97.3% (Agora); 82.4% or more in five of
-eight".
+eight", with note 5's caveat.
 
 ## Notes (not blocking)
 
@@ -63,3 +63,10 @@ eight".
    the project total, and saying so would help.
 4. **B6, subagents.** *"73 subagent files across 1,098 sessions (6.6%)"* is files per session, not
    the share of sessions that used one.
+5. **Every history figure compared across projects also compares eras** (the owner, 12-18). The
+   house rules have changed throughout, commits among them. Novara (from 08-25) and Sonora (from
+   08-21) did most of their own work before the rules existed, and Agora (from 12-02) only ever
+   under today's. So B10's 12.5–97.3% range is mostly *when*, not *how well*. The same holds for
+   fix share (B2), `ownerCaught` (B3), carry counts (B5) and `STATUS.md` churn. A cross-project
+   comparison is fair only over one period, e.g. commits since the rule in question came in. One
+   line in `02-evidence.md`'s cross-cutting gaps would carry this into Stage 3.
