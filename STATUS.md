@@ -49,7 +49,7 @@ in on the newer device (12-17), by hand, not `--apply` (left to Claude by the ow
 step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the shared
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (this device
 named `newer`), or asks a device with none to be named; the projects' copies of the check follow
-at their next carry (`check-shared.sh` names them changed till then). **Next: the whole structural review** (on **`go`**: read `reviews/whole-2026-12-17/STATE.md`, run only your model's section — Opus 5.5, Neon, or Codex — honoring every "do not read yet" guard; `COLLECT.md` held). Stages 0–2 done 12-17..18 (`older` in `DEVICES.md`); 3a: Opus 5.5's mends check and `03-whole-opus.md` done 12-18; next: Neon (`agy`) and Codex (`codex`) blind, either order. Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
+at their next carry (`check-shared.sh` names them changed till then). **Next: the whole structural review** (on **`go`**: read `reviews/whole-2026-12-17/STATE.md`, run only your model's section — Opus 5.5, Neon, or Codex — honoring every "do not read yet" guard; `COLLECT.md` held). Stages 0–2 done 12-17..18 (`older` in `DEVICES.md`); 3a: Opus 5.5 (`03-whole-opus.md`, 2d mends confirmed) and Neon (`03-whole-neon.md`, blind) done 12-18; next: Codex (`codex`) blind. Carries, project rounds and **H10** (several-line and code fields, diff, flyouts,
 prototype bar, Agora's shell with no top bar, Manhwara's failed reader page and placeholder note,
 mark on `.hk-progress` for Agora; to sort: Manhwara's *a short wait shows nothing*) paused until
 the Stage 4 plan (Opus 5.5's call on the owner's word, 12-17). House-rules entries waiting for the

@@ -23,12 +23,12 @@ Read `00-process.md` (rules, *Stage 3*, *When ChatGPT Plus (Codex) arrives*), `0
 `02-evidence.md` at every step. Each `go` is sized to finish below ~150k. Rule 4 clean: aggregates
 and repo-relative pointers only, never raw transcript text, device paths, or secrets.
 
-**Next:** **Step 3a — Blind whole views**, continued: **Neon (`go` in `agy`)** writes
-`03-whole-neon.md` blind and **Codex (`go` in `codex`)** writes `03-whole-codex.md` blind, in either
-order, one session at a time. Opus 5.5's part is done (2026-12-18): the two Stage 2d mends
-confirmed (B1: B8's raw 17,997 an upper bound, four restating commits named, ceiling ≤ 8,910 ran /
-≤ 88 missed recomputed; B2: B10's 12.5–97.3% range, five of eight at ≥ 82.4%, checked against the
-eight values), and `03-whole-opus.md` written blind and committed.
+**Next:** **Step 3a — Blind whole views**, continued: **Codex (`go` in `codex`)** writes
+`03-whole-codex.md` blind (and as the third author to finish, checks all three whole views and sets
+**Next** per the dispatch rule below). Opus 5.5's part (`03-whole-opus.md`, confirming the two Stage
+2d mends: B1 raw 17,997 upper bound, four restating commits, ceiling ≤ 8,910 ran / ≤ 88 missed; B2
+12.5–97.3% range, five of eight at ≥ 82.4%) and Neon's part (`03-whole-neon.md`, blind) are done
+(2026-12-18).
 
 ### Step 3a — Blind whole views (all three, blind)
 
@@ -120,8 +120,9 @@ models marked strongest; duplicates listed).
 ## Files
 
 - Stage 3: `03-whole-opus.md` (done 12-18: 11 problems, one root named, 4 top-up and 4
-  scope-widening gaps, one owner preference challenged), `03-whole-neon.md` (next),
-  `03-whole-codex.md` (next, either order).
+  scope-widening gaps, one owner preference challenged), `03-whole-neon.md` (done 12-18: 10
+  problems, one root named, 5 top-up + 1 queued `older` and 5 scope-widening gaps, 4 owner
+  preferences challenged), `03-whole-codex.md` (next).
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
