@@ -3,7 +3,8 @@
 Written 2026-12-18 by Neon (`agy`) from the seven committed `data/` files (`02-inventory.md` § 6) and
 `02-codex-setup.md`; mended 2026-12-18 for both blocking points and all five notes in
 `02-evidence-review-opus.md`; Stage 3a top-up section added 2026-12-18 by Neon from the six
-`data/topup-*.json` files (awaiting Opus 5.5 verification). Covers every baseline in `01-scope.md`
+`data/topup-*.json` files, verified in `03-topup-evidence-review-opus.md` and mended 2026-12-18 for
+B1, B2 and all five notes (awaiting Codex confirmation of B1 and B2). Covers every baseline in `01-scope.md`
 (§ Baselines) plus supplementary facts for S5, S8, S10, S12, the two outside-view doc-limit
 verifications (`02-inventory.md` § 7), and Stage 3a top-up groups A–D. Every figure is *read* from a
 named `data/` key unless marked *inferred* or *adjusted*; causes stay *unclear* until Stage 3 reads
@@ -317,8 +318,9 @@ subagents = 433 calls / 3.9% of device calls).
     10, Agora 1, Specs 1).
   - `agy` (`transcripts-agy-newer.json` `house.hookRefusals`): **5** refusals across 260 sessions
     (house-style 3, Agora 1, Manhwara 1): `inlineNodeWrite` 3, `sedInPlace` 1, `tailFollow` 1.
-  - Git hook rejections in shell errors (`shellFriction.byKind.gitHook`): **391** in Claude Code
-    (house-style 302, Manhwara 88, Specs 1) and **59** in `agy`.
+  - Git hook rejections flagged as shell errors (`shellFriction.byKind.gitHook`, all time on `newer`):
+    **391** in Claude Code (house-style 302, Manhwara 88, Specs 1) and **59** in `agy`. *(Different
+    count from Top-up B's post-11-28 387 — see Top-up B.1.)*
   - Prior reference (`01-scope.md`, S6): 104 of 129 refusals (80.6%) were false on 11-28 —
     **corrected 2026-12-18 (*read* `reviews/whole-2026-11-28/step1.md:75,143`):** those 104/129
     belonged to the retired fault-run Stop hook, not `shell-guard` (introduced 2026-12-01 in
@@ -352,25 +354,18 @@ subagents = 433 calls / 3.9% of device calls).
     (**354** `runsNonZero`, **102** `zero_ran` — Opus note 1; scale: 170 small 1–10, 157 medium 11–50,
     17 large 51–200, 10 >200), **17,997** ran, **17,802** caught, **125** missed (0.69%), **34** not
     run (0.19%), **57** commits with misses.
-  - **Summary/tag restatement ceiling (*read* via `parseFaultRunsInText` on `git show`):** because
+  - **Summary/tag restatements and Stage 2 parser limit (withdrawn ceiling; see Top-up D):** because
     `gitFaultHistory` counts every *N ran, M caught* occurrence in a commit message, restating commits
-    add all runs they repeat:
-    - `house-style@da1072e` (11-28 review summary, 1 run): **7,075** ran, **7,019** caught, **33**
-      missed (and `380 hours` total session time parsed as `durationMinutes: 22800`).
-    - `house-style@a09f0eb` (H7 tag, 12 runs): **387** ran, **382** caught, **2** missed (and unrun
-      whole-run estimate `15 h` parsed as `durationMinutes: 900`).
-    - `house-style@b39da9a` (H9 tag, 4 runs): **322** ran, **317** caught, **2** missed, **3** not run.
-    - `house-style@f7910e8` (H6 tag, 5 runs): **1,303** ran, **1,302** caught, **0** missed, **1** not
-      run (includes H5's whole run of 1,156 ran, first reported in `2ab5e3e`).
-    - *(By contrast, the H8 tag `00a5fb7` — 2 runs, 275 ran — is the first report of its 263 and is not
-      a restatement.)*
-    - Excluding the first three leaves 10,213 ran, 10,084 caught, 88 missed, 31 not run; excluding
-      `f7910e8` as well leaves a **ceiling of ≤ 8,910 ran, ≤ 8,782 caught, ≤ 88 missed, ≤ 30 not run**.
-      Additional `STATUS:` commits still repeat item gates (e.g. `d021a2e` and `30433d3` repeat
-      *40 ran, 40 caught* also in `a09f0eb`; `b2cae95` repeats *45 ran, 45 caught*), so the exact
-      de-duplicated total is ***unclear*** until a script counts each run once (Stage 3a top-up if
-      needed). (Project repos in `git-histories.json` also restate house-style's 5 hook runs / 68
-      faults across the 5 H0 repos; `totals` already counts house-style only, Opus note 2.)
+    add runs they repeat (`da1072e` 7,075 ran / `380 hours` parsed as `durationMinutes: 22800`;
+    `a09f0eb` 387 ran / `15 h` estimate parsed as `durationMinutes: 900`; `b39da9a` 322 ran;
+    `f7910e8` 1,303 ran, whereas H8 tag `00a5fb7` with 275 ran is the first report of its 263). An
+    earlier 2d subtraction deducting `f7910e8` produced a ceiling that is **withdrawn**: Stage 2's
+    parser (`parseFaultRunsInText`) missed H5's 1,156-fault run in `2ab5e3e` because the count was
+    split over two lines (reading only three runs of 1 there), so deducting `f7910e8` left the
+    largest run out altogether, and Top-up D found **89** additional reports Stage 2's parser missed.
+    Use **Top-up D** (`data/topup-history.json`) for the reconciled parser-read bounds (`gates.upper`
+    and `gates.anchors`). (Project repos in `git-histories.json` also restate house-style's 5 hook
+    runs / 68 faults across the 5 H0 repos; `totals` already counts house-style only, Opus note 2.)
 - **Low-memory / timeout overhead (`checks-and-gates.json`):** **41** `house-style` commits mention
   low-memory or timeout (`2026-11`: 20, `2026-12`: 21; `commitsWithNotRun`: 42); `STATUS.md` lists
   **3** watched and **11** flaky low-memory checks (`statusLowMemory`).
@@ -389,10 +384,10 @@ subagents = 433 calls / 3.9% of device calls).
   - Total wall-clock hours across all 354 non-zero fault runs cannot be summed from commit messages
     (most commits omit clock duration, and `gateRuns.durationMinutes` has parser false hits on `da1072e`
     and `a09f0eb`).
-  - The ≤ 88 (raw 125; exact de-duplicated count *unclear*) "misses" measure planted faults whose checks
-    failed to catch them (weak checks or bad fault specs), **not** real defects prevented from shipping
-    to projects; Stage 3 must inspect `missCommitPointers` and `kit/measure/gate-misses.mjs` for
-    real-defect yield.
+  - The "misses" (raw 125; Top-up D retained ceiling 91 for parser-read reports; exact de-duplicated
+    total *unclear*) measure planted faults whose checks failed to catch them (weak checks or bad fault
+    specs), **not** real defects prevented from shipping to projects; Stage 3 must inspect
+    `missCommitPointers` and `kit/measure/gate-misses.mjs` for real-defect yield (see Top-up D).
   - `project-quality.json` `checks` scans JS/shell only (`02-script-review-neon.md`, turn 5 note 5), so
     Novara's 11 `.py`, Prospera's 48 `.kt`, Sonora's 74 `.kt`, Ventura's 81 `.kt`, and Vocara's 1 `.rs`
     test files read as 0; and `wired` means "named in any tracked repo text", not "run by a test runner"
@@ -594,10 +589,12 @@ combining two recorded strata); causes stay *unclear* for Stage 3b.
 
 **`older` device gap (`DEVICES.md` § `older`):** A/B extraction and blind sampling have run on `newer`
 only. `topup-ab-claude-older.json`, `topup-ab-agy-older.json`, `topup-ab-compare-older.json`, and
-`older` blind labels do not exist yet. Consequently: (1) Novara, Prospera, Sonora, Ventura and Vocara
-have **0** A/B sessions and **0** observed runner invocations; (2) **142** of 1,090 window-A commits
-are unmatched on `newer`; and (3) Manhwara's `older`-device sessions (including early/H7 carry work)
-are missing from A/B rates and rule counts.
+`older` blind labels do not exist yet. As a result, Novara, Prospera, Sonora, Ventura and Vocara
+have **0** A/B sessions and **0** observed runner invocations, and Manhwara's `older`-device sessions
+(including early/H7 carry work) are missing from A/B rates and rule counts. Separately, **142** of
+1,090 window-A commits are unmatched on `newer` — **43** across the five H0 projects (Novara 10,
+Prospera 8, Sonora 8, Ventura 7, Vocara 10) and **99** across Manhwara (48), house-style (38) and
+Agora (13); why those 99 are unmatched is not known, so the 142 cannot all be laid on `older`.
 
 ---
 
@@ -644,7 +641,7 @@ strata = 33 sessions / 52 msgs, led by `Agora|2026-12-H2|coding` with 17 session
 |---|---:|---:|---|
 | Sessions / owner msgs / showings / joined commits | 337 / 783 / 194 / 580 | 221 / 513 / 126 / 281 | Unbalanced stratum weights (see below) |
 | `defectStrictRate` (95% CI) | **1.7%** (13/783; 1.0–2.8%) | **3.1%** (16/513; 1.9–5.0%) | Overlapping 95% CIs |
-| `defectWideRate` (upper bound, 95% CI) | **5.2%** (41/783; 3.9–7.0%) | **4.3%** (22/513; 2.8–6.4%) | Overlapping 95% CIs |
+| `defectWideRate` (95% CI) | **5.2%** (41/783; 3.9–7.0%) | **4.3%** (22/513; 2.8–6.4%) | Overlapping 95% CIs; **not an upper bound** — transcript rates miss most corrections (see A.3) |
 | `showingDefectStrictRate` / `showingDefectWideRate` | 1.5% (3/194) / 4.6% (9/194) | 4.8% (6/126) / 7.1% (9/126) | `showingNext`: Claude 105 `none`, `agy` 26 `none` |
 | `fixOrReworkRate` (95% CI) | **4.8%** (28/580; 3.4–6.9%) | **22.8%** (64/281; 18.3–28.0%) | Driven by Agora (`52/133` in `agy`) |
 | `ownerFoundAnyRate` (strict) / `WideRate` | 3.6% (1/28; 0.6–17.7%) / 3.6% (1/28) | 4.7% (3/64; 1.6–12.9%) / 6.3% (4/64; 2.5–15.0%) | Too few to compare (9/28 & 33/64 `carriedOver`) |
@@ -676,9 +673,15 @@ strata = 33 sessions / 52 msgs, led by `Agora|2026-12-H2|coding` with 17 session
     19.9–42.5%: 16/57 `other` + 2/3 `other_wide`), **2/60** `re_explaining` (combined friction **20/60 =
     33.3%**, CI 22.7–45.9%), **6/60** `decisions` (10.0%), **3/60** `approvals` (5.0%), **5/60**
     `waiting` (8.3%), **26/60** `other` (43.3%).
-  - Confirms B11's ceiling caveat: roughly a fifth to a third of rubric-*other* messages are corrections
-    or re-explanations (including criticism of delivered work or process in questions/mixed replies; a
-    correction need not be a product defect; CIs overlap between CLIs).
+  - **Why `defectWideRate` is not an upper bound:** Auto label `other` means neither strict nor wide,
+    yet Codex labelled **9/56** `other` messages in Claude and **16/57** in `agy` as corrections. Over
+    the whole window's *other* pool (*computed*: 392 Claude and 203 `agy` messages, at 11/60 and 18/60),
+    that projects to about **72 (42–117)** and **61 (40–86)** corrections, whereas `wide` counts **45**
+    and **26** messages across all window-A strata (strict included). A correction need not be a product
+    defect (labels include criticism of delivered work or process in questions/mixed replies), so this
+    does not give the true defect rate; it does show that `wide` bounds neither corrections nor, as far
+    as tested, defects, and that transcript defect rates miss most corrections. **Stage 3b must not rank
+    the CLIs or judge S9's *owner's corrections* on these transcript rates** (CIs also overlap between CLIs).
 - **Sampled short approvals (20 per CLI; `sampledFrom.shortApprovals`: Claude 424, `agy` 292):**
   Claude **17/20** `resume` (16/16 auto-`resume`, 1/2 `answer`) and **3/20** `approvals` (2/2 `signoff`,
   1/2 `answer`); `agy` **18/20** `resume` (16/16 auto-`resume`, 2/2 `continue`) and **2/20** `approvals`
@@ -710,7 +713,10 @@ All counts below cover window **B** (from `2026-11-28` UTC) on `newer` (`topup-a
   - Claude: **387** (`statusBudget` **281** [72.6%], `subjectLength` 68, `trailers` 17, `noBody` 9,
     `rule4Text` 8, `faultNumbers` 3, `toolProof` 2, `planted` 1, `secondLine` 1, `carryRecord` 1;
     mended by `content` 265, `messageOnly` 121, `noneSeen` 1). **300 of 387 (77.5%, CI 73.1–81.4%)**
-    had `notFlaggedAsError` because chained/piped commits hid exit status from Stage 2.
+    had `notFlaggedAsError` because chained/piped commits hid exit status from Stage 2 — only **87** of
+    these 387 were flagged as errors. *(Do not equate this 387 with B7's 391: Stage 2's 391 spans all
+    time on `newer` and counted flagged errors only, ~300 of them before 11-28; neither is the all-time
+    total.)*
   - `agy`: **78** (`statusBudget` **69** [88.5%], `rule4Text` 8, `noBody` 3 [reasons can co-occur];
     mended by `content` 73, `messageOnly` 3, `noneSeen` 2). **11 of 78 (14.1%, CI 8.1–23.5%)** had
     `notFlaggedAsError`.
@@ -731,9 +737,11 @@ All counts below cover window **B** (from `2026-11-28` UTC) on `newer` (`topup-a
 - **Claude opening parts (medians in chars, n=412–420):** `toolSchemas` **65,839** (p90 84,992),
   `instructions` **19,611** (p90 20,139), `skills` **18,483** (p90 20,197), `system` **10,508** (p90
   11,582), `toolNames` **7,454** (p90 8,845), `mcp` **7,070** (p90 7,806), `agents` **4,597** (p90
-  4,597). Sum of medians = **133,562 chars** (~33.4k est. tokens at ÷4): repo `instructions` are
-  ~14.7% of recorded opening characters, while harness schemas/skills/system/tools/MCP/agents account
-  for ~85.3% (confirming B10's observation on Claude's ~48–51k opening context).
+  4,597). Sum of medians = **133,562 chars** (~33.4k est. tokens at ÷4), against a measured median
+  `openingContext` of **48,476 tokens** — about a third is in no recorded part, so repo `instructions`
+  are ~14.7% of **recorded opening characters** only. Moreover, `skills`, `mcp` and `agents` (~30.2k
+  chars together) come partly from plugins and connectors the owner can turn off, not solely the
+  harness's own baseline.
 - **`agy` opening parts:** **0** recorded (`null`, never 0 — `agy` does not log opening components).
 - **First reads before first edit/write/commit (`firstReads`; `truncated: 0` in both CLIs):**
   - Claude: `reachedWork` **408/420** (97.1%), `openingContext` median **48,476** tokens (p90 54,536) →
@@ -753,7 +761,7 @@ All counts below cover window **B** (from `2026-11-28` UTC) on `newer` (`topup-a
 |---|---|---|---|
 | **Rule 7** (subagent on wide search) | Claude **465** runs (med 9 files, p90 21); `agy` **203** (med 8, p90 15) | With subagent: Claude **2/465 (0.4%**, CI 0.1–1.6%); `agy` **5/203 (2.5%**, CI 1.1–5.6%) | CLI instructions may discourage subagents; cause *unclear* |
 | **Rule 9** (done on showing after commit) | Claude **212** showings; `agy` **96** showings | Claude: pushed 210 (99.1%), steps 189 (89.2%), status 170 (80.2%), tests 114 (53.8%), **all four 75 (35.4%**, CI 29.3–42.0%). `agy`: status 96 (100%), pushed 94 (97.9%), steps 81 (84.4%), tests 36 (37.5%), **all four 32 (33.3%**, CI 24.7–43.2%) | Backgrounded/`pending` or manual checks do not count as `testsPassed` |
-| **Rule 11** (150k handover / +50k returns) | Claude **420** sessions; `agy` **267** sessions | Past 150k: Claude **225/420 (53.6%**, CI 48.8–58.3%), warned 207 (49.3%), `statusAfter` 154/225 (68.4%), med 9 calls after (p90 17), med end 153,376, `grownReturns` 354. `agy` **215/267 (80.5%**, CI 75.4–84.8%), warned 208 (77.9%), `statusAfter` 206/215 (95.8%), med 9 calls after (p90 24), med end 167,468, `grownReturns` 240 | `grownReturns` does not tell whether subject changed |
+| **Rule 11** (150k handover / +50k returns) | Claude **420** sessions; `agy` **267** sessions | All sessions: med end Claude **153,376** / `agy` **167,468**; `grownReturns` 354 / 240. Past 150k: Claude **225/420 (53.6%**, CI 48.8–58.3%), warned 207 (49.3%), `statusAfter` 154/225 (68.4%), med 9 calls after (p90 17); `agy` **215/267 (80.5%**, CI 75.4–84.8%), warned 208 (77.9%), `statusAfter` 206/215 (95.8%), med 9 calls after (p90 24) | `grownReturns` does not tell whether subject changed |
 | **Rule 14** (merged `byHash`, UI file added) | **33** commits (Agora 12, Manhwara 21; 18 Claude, 14 `agy`, 1 `both` overlap) | `ownPartsRun` **12/33 (36.4%**, CI 22.2–53.4%; `unknownRun: 1`), `ownPartsListed` **15/33 (45.5%**, CI 29.8–62.0%), `both` 10, `anyEvidence` **17/33 (51.5%**, CI 35.2–67.5% — Agora **11/12**, Manhwara **6/21**), `neither` 16 | `ambiguousOverlap: 1` excluded from `joined`/`ownPartsRun` |
 | **Stillness** (deduped, UI style/script commit) | **258** commits (Agora 102, Manhwara 156) | Added non-`none` motion: **44/258 (17.1%**, CI 13.0–22.1%) — Agora **40/102 (39.2%**, CI 30.3–48.9%), Manhwara **4/156 (2.6%**, CI 1.0–6.4%). `stillMessages`: Claude 8, `agy` 1 | Added motion is a candidate only, not a proven breach |
 
@@ -781,6 +789,8 @@ and `topup-ab-agy-newer.json` `runners`; house-style also logged Claude `node.te
      reachable test files across Python, Kotlin/Gradle, Rust and JS. Only **Manhwara** carries a large
      unlinked/prose/manual tail (**267 of 315** files = 84.8% outside any declared runner: 63 manual,
      146 prose, 58 unlinked), and `node.manual` is its single most observed command (571 Claude, 98 `agy`).
+     *Reach is static:* "100% reachable" means a declared command leads to the file, not that it ran
+     (Prospera's 15 and Sonora's 5 instrumented files require a device or emulator).
   2. **Live sibling coupling in Agora:** Agora's runners read **6 live** references into sibling
      `house-style` (`checks/tokens.mjs` ×1, `checks/align.mjs` ×5 across `tests/run.mjs` and
      `screen3/4/5` specs) alongside 2 pinned kit copies (`ui/house-kit/tools/serve.mjs`,
@@ -802,8 +812,9 @@ B8 raw totals: 456 reports, 17,997 ran, 17,802 caught, 125 missed, 34 not run).
   - `gates.rows`: **389** nonzero rows total (**354** `plain`, **34** `faults`, **1** `split`).
   - `gates.excluded`: **25** identified restatements removed (**9,251** ran, 9,183 caught, 38 missed,
     4 not run: 15 `tag` recaps, 9 `earlier` named citations, 1 `summary` `da1072e`).
-  - **Retained ceiling (`gates.upper`):** **364** reports, **10,915** ran, **10,767** caught, **91**
-    missed, **35** not run. *(Of the 364 retained rows, 241 carry an unverified `possiblePrior` tuple
+  - **Retained ceiling for the reports the parser reads (`gates.upper`):** **364** reports, **10,915**
+    ran, **10,767** caught, **91** missed, **35** not run. *(Ceiling for parser-read reports only, per
+    the contract — not for all runs ever executed. Of the 364 retained rows, 241 carry an unverified `possiblePrior` tuple
     matching an earlier row [3,995 ran], leaving 123 unique-tuple rows [6,920 ran]; 10 retained rows
     [+3 excluded] have non-zero `residual` counts where `caught + missed + notRun ≠ ran`, which Stage 3b
     should check before quoting exact sums.)*

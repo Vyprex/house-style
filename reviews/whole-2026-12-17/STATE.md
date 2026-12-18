@@ -26,8 +26,16 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 **Every turn, first and last: read your plan's meter** and leave its line in `turns.md`, which says
 how (agreed by the owner, 12-18).
 
-**Next — Open designs, turn 1, Neon (`go` in `agy`).** Read the meter first (`turns.md`, at both
-ends). Then *Open designs* below, turn 1.
+**Next — Open designs, turn 2, Codex (`go` in `codex`).** Follow *Open designs* below, turn 2
+(Codex's meter is read from its record on the next turn): confirm B1 and B2 mends in
+`02-evidence.md`, strike any answer-hinting lines from `03-need-brief.md` (list what was struck and
+why here), show the owner the brief whole in chat and wait for their answer before creating the
+three folders outside every repo.
+
+Open designs, turn 1 done (12-18, Neon): mended `02-evidence.md` for B1, B2 and all five notes of
+`03-topup-evidence-review-opus.md` (all verified against `data/`), and wrote `03-need-brief.md`
+(plain-language need brief naming no part of today's system and no proposed design, figures paired
+with limits).
 
 Turn 5, step 3 done (12-18, Opus 5.5): `03-topup-evidence-review-opus.md`. Every top-up figure agrees
 with its `data/` key. Two statements do not hold (B1: B8's ceiling leaves H5's run out, an error from
@@ -383,7 +391,8 @@ published data and at the prices in `03-plan-capacity.md`. Buying or trying one 
   `data/topup-ab-claude-newer.json`, `-agy-newer.json` and `-compare-newer.json`.
   Turn 5 (12-18) added `data/topup-labels-newer.json` (blind message and refusal tallies, Codex) and
   the Stage 3a top-up section (groups A–D) + B7 correction in `02-evidence.md` (Neon; checked in
-  `03-topup-evidence-review-opus.md`, two blocking points for Neon to mend).
+  `03-topup-evidence-review-opus.md`; B1, B2 and all five notes mended by Neon on 12-18, awaiting
+  Codex confirmation). Open designs turn 1 (12-18, Neon) added `03-need-brief.md`.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
   `transcripts-agy.mjs`, `checks-and-gates.mjs`, `transcripts-claude.mjs`, `docs-and-drift.mjs`,
