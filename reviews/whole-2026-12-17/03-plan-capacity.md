@@ -41,6 +41,16 @@ line's ledger splits them by time. In one the `/login` is on record, and Claude'
 another terminal, so that they followed it is likely, not proven. The high end also holds about $12
 from the desktop app's sessions, whose account no record read here names.
 
+**ChatGPT Plus's size holds for GPT-6.3 Astra alone** (the owner's doubt, 12-18; OpenAI's pricing
+page, `learn.chatgpt.com/docs/pricing`, read that day). Every call priced here was Astra's. Bought credits
+follow API prices exactly (25 to the API dollar, Astra and Sol alike), but the messages included in
+Plus's five hours do not: 6.3 Astra 18–150, 6.2 Astra 6–50 at the same price, 6.2 Sol 17–180 at a
+quarter of it. So 6.3 Astra gets about 3 to 4 times the API dollars the others do. Inferred, if a
+message costs about the same tokens on each: a week on Sol or 6.2 Astra is about $26–41, not
+$109–124. OpenAI calls the ranges estimates and gives no weekly figure. A measurement would settle
+it: one real task on Sol alone, `tools/usage.mjs` before and after. Until then the capacity table
+gives Plus a size per model, and a size read over mixed models is not used.
+
 ## Agreed
 
 1. Two tables: **fit** (models good enough per kind of work, in order) and **capacity** (accounts,
