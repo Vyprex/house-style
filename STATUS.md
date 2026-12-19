@@ -48,10 +48,10 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (both
 devices named), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then).
-**Next — whole structural review, step 3b, turn 6 of 17.** Turns 1–5 done (12-19).
-A, G and C written and checked, A2 and G4 not reproduced. B checked for Agora only.
-Relay or `go` in `agy` here for Neon to check the rest of B and write D
-(`reviews/whole-2026-12-17/STATE.md`, *Step 3b*). The `older` data is in (12-18).
+**Next — whole structural review, step 3b, turn 6 part 2 of 17.** Turns 1–5 and 6 part 1 done (12-19).
+A, G, B and C written and checked (A2 and G4 not reproduced; B and C 0 not reproduced).
+Relay or `go` in `agy` here for Neon to write D (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*).
+The `older` data is in (12-18).
 Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
 Stages 0–2 done. `COLLECT.md` held.
