@@ -48,4 +48,5 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | 3b, turn 8: Area F completed (`03-depth-F.md`) (12-19) | audit reading and write-up | Opus 5.5, high | 40 → 48 (first read a few calls in) | 1.1% | 0 not reproduced (turn 9 part 2; F4 partly) |
 | 3b, turn 9, part 1: Area E checked (`03-check-E.md`) (12-19) | checking | Neon, high | 20 → 25 | 1.3% | |
 | 3b, turn 9, part 2: Area F checked (`03-check-F.md`) (12-19) | checking | Neon, high | 28 → 32 | 1.1% | |
-| 3b, turn 10 (12-19) | Area D check and Area H rules, hooks and preferences | GPT-6.3 Astra, high | | | |
+| 3b, turn 10 (12-19) | Area D check and Area H rules, hooks and preferences | GPT-6.3 Astra, high | 65 → 99 | 5.2% | |
+| 3b, turn 11, part 1: turn 10 meter filled, Area J completed (`03-depth-J.md`) (12-19) | audit reading and write-up | Neon, high | 36 → 42 | 1.6% | |
