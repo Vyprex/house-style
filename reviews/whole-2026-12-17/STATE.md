@@ -36,7 +36,7 @@ stop. Never go round a refusal. The last message says what was done and what was
 owner, even if nothing. **After a stop,** the owner answers in the CLI whose turn it was: that session
 finishes what waited and writes the next turn's line, and the owner starts the relay again.
 
-**Relay:** turn 11 part 3, agy
+**Relay:** turn 12, claude
 
 **The `older` device's data** is in (12-18): `data/*-older.json`, six files beside the `-newer` ones.
 `02-evidence.md` and the areas below were written without them and still name the gap: read the
@@ -51,13 +51,11 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
   and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
   one whose text the hook hides. One message drawn is the task that asked for this collection.
 
-**Next — 3b, turn 11 part 3, Neon (`go` in `agy` here).** Read the Gemini meter first. No check
-this turn. Complete `03-depth-L-Anthropic.md` per *Step 3b*, at most 12 KB: Part 1 verified
-evidence draft (models, efforts, API pricing, plans, feature gates, local footprint, read
-2026-12-19) is in; open the queued `support.claude.com` limits/cancel/Fable/Team articles and
-remaining `code.claude.com` mechanism pages, check `agy`/`codex` portability, and write the final
-findings, S9 8-row fit table, CLI mechanisms matrix and D12 verdict. Turn 12 is Opus 5.5 in
-`claude`, writing I.
+**Next — 3b, turn 12, Opus 5.5 (`go` in `claude` here).** Read the Claude meter first. No check
+this turn. Read and write Area I (`03-depth-I.md`, quality at creation and getting back: S4, D13;
+B1, Top-up C — Manhwara's health findings and recurrence, what a replacement routine must do, and
+the 58 recovery/update pointers across apps holding irreplaceable data) per *Step 3b*, at most 12
+KB; note your own work in Manhwara at the top. Turn 13 is Codex in `codex`, checking I and J.
 
 Open designs closed 12-18 (Opus 5.5): the three designs are compared in `03-design-differences.md`
 and S1–S14 and D1–D14 are split into the twelve areas below. The logs and dispatches of the closed
@@ -297,7 +295,11 @@ dispatch of Stage 4 (`00-process.md`).
   4-way overlap; context passed 150k, so L-Anthropic moves to turn 11 part 2). Turn 11 part 2,
   Neon 12-19, opened Anthropic's official model/pricing/effort/plan/feature-availability pages and
   added the Part 1 verified evidence draft in `03-depth-L-Anthropic.md` (context passed 150k, so
-  finishing L-Anthropic moves to turn 11 part 3).
+  finishing L-Anthropic moves to turn 11 part 3). Turn 11 part 3, Neon 12-19, opened the 9 queued
+  `support.claude.com` articles and 13 `code.claude.com` pages, merged `older` Claude transcripts
+  (1,272 house sessions), checked `agy`/`codex` portability, and completed `03-depth-L-Anthropic.md`
+  (LA1–LA8, models/plans/plan-end, S9 8-row fit table, CLI mechanisms & portability matrix, D12
+  verdict).
   Rest pending (`03-depth-*.md`, `03-check-*.md`, then
   `03-findings.md`).
 - `STATE-log.md`: the closed steps, moved out of this file 12-18. `turns.md`: what each turn took.

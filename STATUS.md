@@ -48,9 +48,9 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (both
 devices named), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then).
-**Next — whole structural review, step 3b, turn 11 part 3 of 17.** Turns 1–10 and turn 11 parts
-1–2 (J, L-Anthropic Part 1 evidence draft) done (12-19). A–G checked (A2, G4 not reproduced;
-B–F 0). H awaits turn 16, J turn 13. Relay or `go` in `agy` here for Neon to finish L-Anthropic
+**Next — whole structural review, step 3b, turn 12 of 17.** Turns 1–11 (through J and L-Anthropic)
+done (12-19). A–G checked (A2, G4 not reproduced; B–F 0). H awaits turn 16, J turn 13, L-Anthropic
+turn 15. Relay or `go` in `claude` here for Opus 5.5 to write Area I
 (`reviews/whole-2026-12-17/STATE.md`, *Next*).
 The `older` data is in (12-18).
 Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
