@@ -48,9 +48,9 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (both
 devices named), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then).
-**Next — whole structural review, step 3b, turn 13 of 17, once the owner has answered** whether
-copies of Sonora's, Prospera's and Ventura's data are made now (Area I; in full in
-`reviews/whole-2026-12-17/STATE.md`, *Next*). Turns 1–12 done (12-19), A–G checked (A2, G4 not
+**Next — whole structural review, step 3b, turn 13 of 17** (`reviews/whole-2026-12-17/STATE.md`, *Next*).
+**Waiting on the phone:** the owner said yes (12-19) to copies of Sonora's, Prospera's and Ventura's data
+now; none made yet, how is in that *Next*. Turns 1–12 done (12-19), A–G checked (A2, G4 not
 reproduced). Then relay or `go` in `codex` here: Codex checks I and J.
 Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
