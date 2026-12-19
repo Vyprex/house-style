@@ -39,3 +39,4 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | 3b, turn 3, part 2 (12-19) | Area B verification and D5 comparison | GPT-6.3 Astra, high | 0 → 15 | 2.3% | 0 not reproduced for Agora (turn 4 part 2), the rest in turn 6 |
 | 3b, turn 4, part 1: Agora's carry in Area A checked (12-19) | checking | Opus 5.5, high | 6 → 13 (first read a few calls in) | 0.9% | |
 | 3b, turn 4, part 2: Agora's faults in Area B checked (12-19) | checking | Opus 5.5, high | 17 → 24 (first read a few calls in) | 0.9% | |
+| 3b, turn 4, part 3: Area C completed (`03-depth-C.md`) (12-19) | audit reading and write-up | Opus 5.5, high | 28 → 35 (first read a few calls in) | 0.9% | |

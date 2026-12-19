@@ -36,7 +36,7 @@ stop. Never go round a refusal. The last message says what was done and what was
 owner, even if nothing. **After a stop,** the owner answers in the CLI whose turn it was: that session
 finishes what waited and writes the next turn's line, and the owner starts the relay again.
 
-**Relay:** turn 4 part 3, claude
+**Relay:** turn 5, codex
 
 **The `older` device's data** is in (12-18): `data/*-older.json`, six files beside the `-newer` ones.
 `02-evidence.md` and the areas below were written without them and still name the gap: read the
@@ -51,17 +51,12 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
   and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
   one whose text the hook hides. One message drawn is the task that asked for this collection.
 
-**Next — 3b, turn 4 part 3, Opus 5.5 (`go` in `claude` here).** Parts 1 and 2 (12-19) checked Agora in
-A and in B (`03-check-A.md`, `03-check-B.md`). Part 2 stopped there at 150k of context, nothing
-half-written. Left: read and write `03-depth-C.md` as below, including the prototype controls lead.
-**Start from B3 and `03-check-B.md`**, which hold Agora's faults and their messages, and do not read
-the messages again: seven reviews the owner broke off, the complaints about the checking itself, and
-a stillness test that compared the wrong axis answer much of the owner's leads. Open for C: the
-setup against what was planned (`d09cb1/1`, `AGENTS.md`, `docs/`, `STATUS.md` § Next), the kit not used
-where it applies (`05835d3`, `6d3a3b7`, `c9549bd`, `48b7bb/2`), how many Stillness breaks there were and
-how many were the kit's own, what each prototype's controls cost, and each failure's origin. Agora's
-commit bodies, `STATUS.md` and `docs/carry-H8.md` are long: take them in pieces. Then turn 5, Codex in
-`codex`, checks G and C.
+**Next — 3b, turn 5, Codex (`go` in `codex` here).** Turn 4 is done (Opus 5.5, 12-19): Agora checked in A and
+B, and `03-depth-C.md` written (C1–C7). Check **G** and **C** (*A check* below), into `03-check-G.md` and
+`03-check-C.md`. G was written before B, so ask too whether B's faults change it. For C, look hardest at what its
+author says is judgement: the grouping in C1, that hardly any fault was the kit's own (C2, written
+by the model that wrote much of the kit), and the pointers under *Wrong if*. Commit bodies in Agora are long: take them in pieces.
+Then turn 6, Neon in `agy`, checks B, all but Agora's faults, and writes D.
 
 Open designs closed 12-18 (Opus 5.5): the three designs are compared in `03-design-differences.md`
 and S1–S14 and D1–D14 are split into the twelve areas below. The logs and dispatches of the closed
@@ -272,7 +267,8 @@ dispatch of Stage 4 (`00-process.md`).
   `03-depth-B.md`. Part 2 completed B1–B4 and D5 (46 commits, eight corrected
   episodes, Agora feedback and measurements on archived parents). Turn 4 part 1, Opus 5.5 12-19,
   added Agora's carry to `03-check-A.md` (A2 not reproduced again, A4 and A5 partly). Part 2 added
-  `03-check-B.md` for Agora's faults (0 not reproduced, turn 6 adds the rest). Rest pending (`03-depth-*.md`,
+  `03-check-B.md` for Agora's faults (0 not reproduced, turn 6 adds the rest). Part 3 added
+  `03-depth-C.md` (C1–C7, the owner's five leads and the prototype controls). Rest pending (`03-depth-*.md`,
   `03-check-*.md`, then `03-findings.md`).
 - `STATE-log.md`: the closed steps, moved out of this file 12-18. `turns.md`: what each turn took.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
