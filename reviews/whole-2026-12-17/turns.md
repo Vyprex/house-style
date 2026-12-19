@@ -45,5 +45,6 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | 3b, turn 6, part 2: Area D evidence draft (`03-depth-D.md`) (12-19) | audit reading and draft | Neon, high | 7 → 11 | 1.1% | |
 | 3b, turn 6, part 3: Area D completed (`03-depth-D.md`) (12-19) | audit reading and write-up | Neon, high | 13 → 19 | 1.6% | |
 | 3b, turn 7 (12-19) | Area E handovers and session audit | GPT-6.3 Astra, high | 44 → 65 | 3.2% | 0 not reproduced (turn 9 part 1) |
-| 3b, turn 8: Area F completed (`03-depth-F.md`) (12-19) | audit reading and write-up | Opus 5.5, high | 40 → 48 (first read a few calls in) | 1.1% | |
+| 3b, turn 8: Area F completed (`03-depth-F.md`) (12-19) | audit reading and write-up | Opus 5.5, high | 40 → 48 (first read a few calls in) | 1.1% | 0 not reproduced (turn 9 part 2; F4 partly) |
 | 3b, turn 9, part 1: Area E checked (`03-check-E.md`) (12-19) | checking | Neon, high | 20 → 25 | 1.3% | |
+| 3b, turn 9, part 2: Area F checked (`03-check-F.md`) (12-19) | checking | Neon, high | 28 → 32 | 1.1% | |

@@ -36,7 +36,7 @@ stop. Never go round a refusal. The last message says what was done and what was
 owner, even if nothing. **After a stop,** the owner answers in the CLI whose turn it was: that session
 finishes what waited and writes the next turn's line, and the owner starts the relay again.
 
-**Relay:** turn 9 part 2, agy
+**Relay:** turn 10, codex
 
 **The `older` device's data** is in (12-18): `data/*-older.json`, six files beside the `-newer` ones.
 `02-evidence.md` and the areas below were written without them and still name the gap: read the
@@ -51,13 +51,13 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
   and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
   one whose text the hook hides. One message drawn is the task that asked for this collection.
 
-**Next — 3b, turn 9 part 2, Neon (`go` in `agy` here).** Read your meter. Check F
-(`03-depth-F.md`) in `03-check-F.md`, at most 5 KB, as *A check* below says: every pointer
-opened, then about ten items of your own choosing. Open SlopCodeBench (`03-design-opus.md`,
-S7) for F: does it show that instructions do not slow the decline? Look first for shared logic
-written differently, which F1's search for equal lines cannot see, and read F4's missing guard
-in Novara again (read only, start nothing). Put how many were *not reproduced* into *Mended
-later* of turn 8 in `turns.md`. Turn 10 is Codex in `codex`, checking D and writing H.
+**Next — 3b, turn 10, Codex (`go` in `codex` here).** Fill in no meter (Codex reads its own
+`rate_limits` on the next turn). First check D (`03-depth-D.md`) in `03-check-D.md`, at most 5 KB,
+as *A check* below says: every pointer opened, then about ten items of your own choosing. Open D2's
+three sources (`03-design-opus.md` S11, S12; Neon's "10–20% ongoing" upkeep figure in
+`03-design-neon.md`). Put how many were *not reproduced* into *Mended later* of turn 6 part 3 in
+`turns.md`. Then read and write H (`03-depth-H.md`, at most 12 KB), opening *Evaluating AGENTS.md*
+(arXiv 2602.11988, D4), per *Step 3b*. Turn 11 is Neon in `agy`, writing J and L-Anthropic.
 
 Open designs closed 12-18 (Opus 5.5): the three designs are compared in `03-design-differences.md`
 and S1–S14 and D1–D14 are split into the twelve areas below. The logs and dispatches of the closed
@@ -284,7 +284,11 @@ dispatch of Stage 4 (`00-process.md`).
   D14 and S2 compared). Turn 9 part 1, Neon 12-19, added `03-check-E.md` (0 not
   reproduced; independent 10-handover sample noted zero-edit read-only handover, local
   transcript scavenging and a third dirty-tree handover chain; context passed 150k, so
-  F moves to turn 9 part 2). Rest pending (`03-depth-*.md`, `03-check-*.md`, then
+  F moves to turn 9 part 2). Turn 9 part 2, Neon 12-19, added `03-check-F.md` (0 not
+  reproduced, F4 partly: random `job.id` gates simple CSRF while DNS rebinding exposes
+  arbitrary `output_dir` writes; SlopCodeBench S7 opened with 3 caveats; 10 cross-language
+  shared-logic items sampled, noting `Animations.kt`, two XML drawables, `NominatimClient.kt`
+  and Novara non-atomic writes). Rest pending (`03-depth-*.md`, `03-check-*.md`, then
   `03-findings.md`).
 - `STATE-log.md`: the closed steps, moved out of this file 12-18. `turns.md`: what each turn took.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
