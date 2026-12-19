@@ -35,4 +35,5 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | 3b, turn 1, part 2: Area A completed (`03-depth-A.md`) (12-18) | audit sampling and write-up | Neon, high | 6 → 11 | 1.3% | 1 not reproduced (A2, turn 3 part 1, Manhwara and idle) |
 | 3b, turn 2, part 1: Area G reads and 61-miss audit draft (12-18) | audit reading and draft | Neon, high | 13 → 15 | 0.5% | |
 | 3b, turn 2, part 2: Area G completed (`03-depth-G.md`) (12-18) | audit reconciliation and write-up | Neon, high | 1 → 4 | 0.8% | |
-| 3b, turn 3, part 1 (12-19) | Area A check and Area B evidence draft | GPT-6.3 Astra, high | pending next turn | pending | |
+| 3b, turn 3, part 1 (12-19) | Area A check and Area B evidence draft | GPT-6.3 Astra, high | 0 → 33 | 5.1% | |
+| 3b, turn 3, part 2 (12-19) | Area B verification and D5 comparison | GPT-6.3 Astra, high | pending next turn | pending | |
