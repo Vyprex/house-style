@@ -1,83 +1,57 @@
-# Area D — The kit against stock (DRAFT — Turn 6 part 2 evidence)
+# Area D — The kit against stock
 
-> **Status:** Evidence draft from Turn 6 part 2 (Neon, `agy`, High, 2026-12-19; handed over at 151k per rule 11).
-> **Turn 6 part 3 (Neon, `agy`)** completes the 29-element code & stock/library comparison, exact 83-entry H8/H9/H10 & cross-app overlap tally, B1/B3 kit-vs-override-vs-project share and Manhwara `options.js` check, and replaces this draft with the final `<= 12 KB` findings (`D1–D10`), D2 verdict, and *What could not be seen*.
+Neon (`agy`, High), turn 6 parts 2–3, 2026-12-19. Serves **S1, S14 (kit), D2**.
+**Disclosures:** I wrote `03-design-neon.md` (Neon A–C, D2 candidates) and built most of Agora (`agy`). Checker: Codex (turn 10, opening Opus S11/S12 & Neon's unsourced "10–20%" upkeep claim).
+*Read* = repo files, git histories, `data/`, `03-depth-B/C.md`, `03-check-B/C.md`. *Inferred* = tiers, causes, counterfactuals, D2 verdicts.
 
-**Author:** Neon (`agy`, High), 2026-12-19. **Scope:** S1, S14 (kit), D2 (B4, `interface/INTERFACE.md`).
-**Disclosures:** I authored `03-design-neon.md` (Neon A–C, which are candidates in D2) and built most of Agora (`agy`). Checker: Codex (turn 10, which also opens D2's three external sources). Figures below are *read* from repo files, git histories, and `data/`.
+## Findings
 
-## 1. The 29 `hk-*` elements — definitions and verified app usage
+**D1. The 29 `hk-*` elements split into 4 tiers: 17 overlap stock/libraries if house rules yield, 8 are bespoke shared primitives (7/8 Both), and 4 serve Manhwara alone.** *Read:* `kit/web/` = 28 files / 9,790L / 739 KB (`checks-and-gates.json`). Across 29 `define('hk-…')` elements (excl. `house-kit/`): **17** Both, **10** Manhwara-only, **1** internal (`hk-color`), **1** unused (`hk-cycle`, Ventura `ScopePill`). Stacks: Agora, Novara (`web/`), Vocara (`concept/`) are no-build vanilla JS; Manhwara (`web/src/`) is Preact/TS. React-only libraries (Radix, React Aria) cannot serve vanilla JS directly; Web Components (Shoelace) or vanilla helpers (Floating UI, Lucide, OverlayScrollbars, SortableJS) can (*inferred*). From `controls/layers/picks/order/scrollbar/themes/icons.js` & `INTERFACE.md`'s 46 `ownerWords`:
 
-`kit/web/` totals 28 files / 9,790 lines / 739,305 B (`data/checks-and-gates.json`); `kit/web/test/` is 28 files / 16,123 lines / 1,843,240 B (2.49× bytes, 1.65× lines). Runtime JS + CSS breakdown (`kit/web/`): `kit.css` 2,172L (183,388 B), `controls.js` 1,242L, `layers.js` 1,228L, `options.js` 1,001L (145,694 B — catalogue; copied into `Agora/ui/house-kit/options.js`, 0 `git grep` hits in `Agora/ui`; check Manhwara in part 3), `picks.js` 566L, `order.js` 438L, `theme.js` 435L, `themes.js` 356L, `topbar.js` 323L, `columns.js` 301L, `scrollbar.js` 288L, `places.js` 237L, `icons.js` 133L, `tooltip.js` 111L, `choosing.js` 96L, `marker.js` 81L, `folding.js` 60L, `time.js` 50L, `theme-early.js` 14L.
+| Tier | Elements (Agora/Manhwara hits) | Stock/library fit & owner gaps (`INTERFACE.md`) |
+|---|---|---|
+| **1. Stock/thin (8)** | `hk-icon` (100/43), `hk-switch` (60/8), `hk-segmented` (65/35), `hk-fit` (58/12), `hk-sort` (25/2), `hk-chips` (0/10), `hk-ring` (0/4; Agora H9 `.small`), `hk-sort-direction` (0/1) | Stock HTML/CSS + `lucide-static` 1.56.0; custom only for `hk-reset`, sliding marker (`L180`), CSS grid lock (`hk-fit`), `data-hk-off` hoisting (H7 `:has()`). |
+| **2. Standard + house rules (9)** | `hk-menu` (90/34), `hk-popover` (54/9), `hk-field` (51/4), `hk-reset` (40/2), `hk-number` (6/6), `hk-more` (0/5), `hk-slider` (0/3), `hk-color` (0/0, int.), `hk-cycle` (0/0, unused) | Popover API + Floating UI/Shoelace cover basics, missing: no history entry + mouse Back/Alt+← closing topmost (`L1058`), `quietFocus`, `minWidth` lock, non-focusing labels, 3-state `CSS.highlights` facets + slider (`L794,800,812`), word stops/mark, 6-line `hk-more` (`L199`), space-reserving `hk-reset` (`L189`). |
+| **3. Bespoke shared (8; 7/8 Both)** | `hk-scrollbar` (79/14), `hk-handle` (10/1), `hk-filter` (9/10), `hk-picks` (5/14), `hk-themes-bring-back` (4/2), `hk-themes` (3/7), `hk-order-arrows` (2/2), `hk-selection-bar` (0/5) | No drop-in: overlay scrollbar + row-snap glide & `side` auto-hide (`scrollbar.js`), drag-paint multi-select + FLIP sub-rows + `data-hk-at-once` (`picks.js`), 2D grid + WCAG 2.5.7 menu reorder (`order.js`, `L839`), live theme editor (`themes.js`), in-bar confirm (`hk-selection-bar`). |
+| **4. Manhwara-only (4; 0 Agora)** | `hk-stepper` (0/8), `hk-status` (0/6), `hk-place` (0/2), `hk-keys` (0/2) | Reader/library widgets (`L983–985`); 0 second-app callers despite `INTERFACE.md:32`. |
 
-Stack split: Agora, Novara (`web/`), Vocara (`concept/`) are vanilla JS/HTML/CSS; Manhwara (`web/src/`) is Preact/TS. Of 29 `define('hk-…')` elements (excluding `house-kit/`): **17** used in both Agora and Manhwara, **10** in Manhwara only, **1** internal (`hk-color`), **1** unused (`hk-cycle`).
+*Cause:* bottom-up growth from Manhwara without pruning single-app widgets (*inferred*). *Serves:* S1, S14, D2. *Wrong if:* a vanilla/Preact library covers Tiers 2–3 with less code than `kit/web/`.
 
-| Element | Defined | Agora hits (files) | Manhwara hits (files) | Kit-other | Group |
-|---|---|---:|---:|---:|---|
-| `hk-segmented` | `controls.js:144` | 65 (8) | 35 (10) | 8 (2) | Both |
-| `hk-switch` | `controls.js:603` | 60 (6) | 8 (4) | 2 (1) | Both |
-| `hk-fit` | `controls.js:624` | 58 (8) | 12 (10) | 10 (3) | Both |
-| `hk-number` | `controls.js:972` | 6 (1) | 6 (3) | 12 (3) | Both |
-| `hk-field` | `controls.js:1053` | 51 (7) | 4 (1) | 7 (1) | Both |
-| `hk-reset` | `controls.js:1197` | 40 (1) | 2 (1) | 9 (2) | Both |
-| `hk-sort` | `controls.js:1241` | 25 (1) | 2 (1) | 3 (1) | Both |
-| `hk-icon` | `icons.js:132` | 100 (4) | 43 (13) | 21 (4) | Both |
-| `hk-popover` | `layers.js:478` | 54 (9) | 9 (4) | 8 (2) | Both |
-| `hk-menu` | `layers.js:869` | 90 (12) | 34 (8) | 23 (6) | Both |
-| `hk-filter` | `layers.js:1068` | 9 (1) | 10 (2) | 12 (1) | Both |
-| `hk-order-arrows` | `order.js:255` | 2 (1) | 2 (2) | 2 (1) | Both |
-| `hk-handle` | `order.js:412` | 10 (3) | 1 (1) | 10 (2) | Both |
-| `hk-picks` | `picks.js:275` | 5 (1) | 14 (5) | 10 (4) | Both |
-| `hk-scrollbar` | `scrollbar.js:287` | 79 (12) | 14 (7) | 7 (2) | Both |
-| `hk-themes` | `themes.js:321` | 3 (1) | 7 (3) | 4 (3) | Both |
-| `hk-themes-bring-back` | `themes.js:355` | 4 (2) | 2 (2) | 3 (1) | Both |
-| `hk-place` | `controls.js:212` | 0 | 2 (2) | 6 (1) | Manhwara only |
-| `hk-stepper` | `controls.js:370` | 0 | 8 (4) | 1 (1) | Manhwara only |
-| `hk-keys` | `controls.js:522` | 0 | 2 (1) | 1 (1) | Manhwara only |
-| `hk-chips` | `controls.js:564` | 0 | 10 (5) | 9 (2) | Manhwara only |
-| `hk-more` | `controls.js:681` | 0 | 5 (3) | 2 (1) | Manhwara only |
-| `hk-slider` | `controls.js:857` | 0 | 3 (2) | 11 (2) | Manhwara only |
-| `hk-ring` | `controls.js:1071` | 0 | 4 (2) | 2 (1) | Manhwara only (Agora requested 15 px in H9, `Agora/STATUS.md:149`) |
-| `hk-status` | `layers.js:931` | 0 | 6 (3) | 7 (1) | Manhwara only |
-| `hk-sort-direction` | `layers.js:1106` | 0 | 1 (1) | 2 (1) | Manhwara only |
-| `hk-selection-bar` | `picks.js:565` | 0 | 5 (3) | 3 (1) | Manhwara only |
-| `hk-color` | `controls.js:1145` | 0 | 0 | 3 (1) | Internal (`themes.js`) |
-| `hk-cycle` | `controls.js:717` | 0 | 0 | 1 (1) | Unused (designed for Ventura `ScopePill`) |
+**D2. Owner-caught defects rarely hit kit parts (`0/32` B1, `1/33` B3); app code (`84%` B1, `55%` B3) and overrides/integration (`16%` B1, `42%` B3) dominate.** *Read:* `03-depth-B.md` layer codes (`k` kit, `i` integration/override, `p` project):
+- **B1 (46 commits, first issue):** `2 k, 6 i, 38 p`; defects (`U/A/P`, excl. `11 T, 3 X`): **32 → `0 k` (0%), `5 i` (15.6%), `27 p` (84.4%)**. Both `k` (`Manhwara@c9bbd0f`, `fb74371`) were `Tko` choices (`03-check-B.md`). `03-check-B.md` adds 2 missed Manhwara faults: `fb43b94` (`i`, `:focus-visible` override) and `9c2c9e4` (`p`, stillness).
+- **B3 (Agora 51 tagged items, 42 sessions):** `1 k, 15 i, 35 p`; defects (`U/A/P`, excl. `18 T`): **33 → `1 k` (`bbd9afb Pk?`, 3.0%), `14 i` (42.4%), `18 p` (54.5%)**. `03-check-C.md` C2 adds 1 carry throw (`7fe2bf4` → `house-style@5df975c`), 2 review kit bugs (`house-style@5626a55`, `c6adc63`), >=4 boundary bugs (`d974fcf`, `34106ba`, `b722d89`, `59b4d99`).
+- **CSS overrides (`project-quality.json`, `02-evidence.md` B2):** Agora 171 `.hk-` rules (186L at `b180331`); Manhwara 65.
 
-*Part 3 TODO:* inspect implementations in `controls.js`, `layers.js`, `picks.js`, `order.js`, `scrollbar.js`, `themes.js`, `icons.js` and `interface/INTERFACE.md` owner-named wishes to classify all 29 against stock HTML/CSS and maintained libraries (vanilla JS / Web Components vs Preact/TS).
+*Cause:* kit internals are heavily tested; app wiring/overrides go unchecked (*inferred*). *Serves:* S1, D2. *Wrong if:* `older` transcripts show many pure kit defects.
 
-## 2. Waiting entries (83 in `reviews-and-lessons.json` `pendingEntries.interface`)
+**D3. Cross-app demand is real: 12 wishes/mends recur in 2–4 apps; 83 waiting entries reduce to 77 real (44 H9, 16 stale H8, 9 H10, 8 open/Android).** *Read:* `reviews-and-lessons.json` `pendingEntries.interface` = **83** (`Manhwara 55, Agora 23, Sonora 2, Novara/Prospera/Ventura 1, Vocara 0`): **6 boilerplate** (`Agora:124`, `Manhwara:808`, `Novara:20`, `Prospera:298`, `Sonora:416`, `Ventura:309`) + **77 real**:
+- **Agora (22):** **16** H9 (`Agora/docs/carry-H9.md`), **6** H10 (`L151,156,161,189,239,255`).
+- **Manhwara (54, `carry-H9.md` & `INTERFACE.md`):** **16** in H8/code (`L729,759,777,832,838,938,945,951,959,968,998,1001,1035,1041,1077,1113`), **28** H9 (`L718,725[A1-3/A5/B14],739,743,747,751,856,862,866,870,876,881,887,894,905,910,915,921,974,982,987,1008,1013,1016,1019,1023,1095,1104`), **3** H10 (`L712,755,900`), **7** open/partial (`L735` `placeholder`, `L762,767,773,846,1026,1100`). **Sonora (1):** `L422` (dialog focus).
 
-Raw counts: Agora 23, Manhwara 55, Sonora 2, Novara 1, Prospera 1, Ventura 1, Vocara 0 (total 83; 6 carry boilerplate lines — 1 each in Agora L124, Manhwara L808, Novara L20, Prospera L298, Sonora L416, Ventura L309 — leaving 77 real requests: Manhwara 54, Agora 22, Sonora 1).
+**12 cross-app clusters (2+ apps, *read*):** (1) minimal descriptions (Agora `L145`, Manhwara `L739`, `Sonora@22ac84c`, `Prospera@261be1c`); (2) minimal/cut tooltips (`L143`, `L915`); (3) Lucide icons (`L166`, `L718/725`, +4 H0); (4) Settings heading action (`carry-H9`, `L832/862`); (5) Settings centring/1180 (`L207`, `L1095`); (6) stacked `.hk-answer` + multi-choice (`L184`, `carry-H9`); (7) prototype bar (`L161`, A4, Vocara `concept/`); (8) multi-line/code fields (`L151/156`, Novara `STATUS.md:330–332`); (9) `hk-scrollbar side` (`L247`, `carry-H9`); (10) theme editor & Animation speed (`L214/219/227/234`, `L1016/1041`, +3 Compose); (11) semantic badges (`L174`, B14); (12) stillness (Agora C1, `Manhwara@9c2c9e4`, `Sonora@90d784c`, `Prospera@5fdecb3`).
 
-Read from `Agora/docs/carry-H9.md`, `Manhwara/docs/carry-H9.md`, and `reviews/h9-2026-12-13/sorting.md`:
-- **Agora (22 real):** 16 answered by H9 (`b39da9a`), **6 open for H10** (multi-line field, code/diff block, nested flyouts in scrolling menu, prototype bar, shell without top bar, `.hk-progress` reference mark).
-- **Manhwara (54 real):** mixes H8-already-answered (still listed in `STATUS.md`), H9-answered, 3 still open/patched (`a:hover` underline, layer row click target, order-handle cursor flicker), 3 unchecked (`hk-status` placeholder, `hk-stepper` 4 items, `hk-filter` default facet), and 3 H10 (`MissedNote`, failed reader page, `wait.ts` short-wait-unshown).
-- **Sonora (1 real):** `Sonora/STATUS.md:422` (one-value dialog opens focused & selected; filled-form dialog raises no keyboard).
+*Cause:* shared owner grammar makes unshared fixes resurface (*inferred*). *Serves:* S1, S14, D2. *Wrong if:* H10+ requests become app-specific.
 
-*Part 3 TODO:* exact counts of Manhwara's 54 (H8-answered vs H9-answered vs H10/open) and complete list of cross-app wishes appearing in 2+ apps (already visible: few descriptions [Agora L145, Manhwara L739, Sonora `22ac84c`, Prospera `261be1c`], few tooltips [Agora L143, Manhwara L915/re-audit], icons [Agora L166, Manhwara L718/L725], Settings tab heading action [Agora, Manhwara L862], Settings centring [Agora L207, Manhwara L1095], stacked described `.hk-answer` [Agora L184, Manhwara library dialog], prototype bar [Agora L161, Manhwara `Switcher.tsx`, Vocara `concept/`], multi-line & code fields [Agora L151/L156, Novara/Vocara waiting list in `STATUS.md:330–332`]).
+**D4. The 3 Compose apps copy-pasted widgets once (frozen pre-H1) and repeated 3 behavioural mends separately, not widget bugs.** *Read:* `Manhwara`'s 94 `.kt` files are `core/` only. Prospera, Sonora, Ventura (H0, idle since 11-06): `SettingSlider.kt` (`Sonora@688ca02`/`e712b72` 313L → `Ventura@a66b5b7` 292L: 161 shared lines, Jaccard 0.61, 0 post-copy mends); `AppTheme.kt` (`Sonora@688ca02` 295L → `Prospera@e47e377` 216L: 94 shared lines, Jaccard 0.35, both holding retired OLED/`#E890A8`; `Ventura/AppPalette.kt` 59L); `AppAnimations.kt` (54/36/41L, stuck at `0.5f/1.75f` vs kit `1.6`). Separate mends were rules/gestures: descriptions (`Sonora@22ac84c`, `Prospera@261be1c`), first-frame stillness (`Sonora@90d784c`, `Prospera@5fdecb3`), drag vs tab swipe (`Sonora@e712b72`, `Prospera@6c31916`). *Cause:* `kit/android/` deferred (`STATUS.md:208–220`). *Serves:* S1, S14, D2. *Wrong if:* `older` transcripts show repeated widget-bug mends.
 
-## 3. Compose apps (`Prospera`, `Sonora`, `Ventura`) — duplication vs separate mends
+**D5. The configurator + `options.js` cost 4,659L and 22.5% of kit faults (464/2,059), while `options.js` has 0 runtime imports in Agora and Manhwara.** *Read:* `kit/configurator/` (50 files, 3,459L, 244 KB, 143 commits) + `kit/kit.html` (199L, 35 commits) + `kit/web/options.js` (1,001L, 146 KB, 159 commits). `configurator.test.mjs` = 2,185L / 231 KB, **464 faults (22.5% of 2,059)** (`checks-and-gates.json`), 4/11 low-memory flaky tests (`STATUS.md:14–18`), and 1/2 real gate-miss bugs was in `app.js` (`03-depth-G.md`). Yet `options.js` is copied into both apps with **0 code imports** (`git grep`: 0 hits in `Agora/ui` & `Manhwara/web/src/`, 3 prose mentions in `Manhwara/docs/carry-H8.md`); logs cite `configurator`/`kit.html` 0 Agora, 3 Manhwara. *Without it (*inferred*):* apps lose nothing (drop 146 KB dead copy each); house-style loses interactive toggles, replaceable by a static demo page without a 464-fault suite (candidate). *Cause:* dev sandbox given fault-gate parity. *Serves:* S1, S7, D2. *Wrong if:* owner uses `kit.html` toggles over `taste.html`.
 
-`Manhwara`'s 94 `.kt` files are `core/` only (no Android UI yet). Across the 3 Android Compose apps (all H0, untouched in code since 2026-11-06):
-- **Manual copy-paste reuse without a shared library, frozen at pre-H1 look:**
-  - `SettingSlider.kt`: `Sonora` (`688ca02`, `e712b72` on 09-26, 313L) → copied into `Ventura` (`a66b5b7` on 09-26, 292L); **161 shared trimmed lines (Jaccard 0.61)**; 0 post-copy separate mends.
-  - `AppTheme.kt`: `Sonora` (`688ca02`, `c07d683` on 09-26, 295L) → copied into `Prospera` (`e47e377` on 10-23, 216L); **94 shared lines (Jaccard 0.35)**; both still keep OLED Black and `#E890A8`. `Ventura` has separate `AppPalette.kt` (59L, `a9c06c9`/`62c6fc5`) with its own `ensureContrast`.
-  - `AppAnimations.kt`: `Sonora` (54L, `688ca02`), `Prospera` (36L, `e47e377`), `Ventura` (41L, `224da61`); all three keep `0.5f / 1.75f` (vs kit's `1.6`).
-- **Separate cross-app UI mends (behaviour/rules, not shared-widget bugs):**
-  - Removing standing descriptions/footnotes: `Sonora@22ac84c` (09-26) and `Prospera@261be1c` (11-03) — then requested again in Agora/Manhwara for H9.
-  - First-frame stillness (no initial jump/wrong title): `Sonora@90d784c` (10-16, Bookmarks at end) and `Prospera@5fdecb3` (10-24, assigning title).
-  - Horizontal drag vs scroll/tab-swipe conflict: `Sonora@e712b72` (09-26, sliders sideways-only) and `Prospera@6c31916` (11-04, card/chip swipe vs tab).
+**D6. Looks/variants (`reviews/*/taste.html`) and `tools/compare.mjs` earn their tiny cost.** *Read:* `reviews/` holds 8 `taste.html`/`weighed.html`, 4 comparison `index.html`, 4 layout packs (H3–H9); `tools/compare.mjs` (4 commits) is cited in **37 Manhwara** and **4 Agora** commits. *Without them (*inferred*):* taste picks (`11 T` B1, `18 T` B3) and carry diffs revert to prose/single shots, raising rework. *Serves:* S1, D2. *Wrong if:* citations are ceremonial (refuted by `Manhwara@fb74371`, `c9bbd0f`).
 
-## 4. Today-only interface artifacts — verified footprint & use
+**D7. `interface/INTERFACE.md` preserves 46 owner rulings, but grew 3.25× to 127 KB while prose-only rules still broke in Agora.** *Read:* 1,452L / 127 KB (38.7 KB at H2, `02-evidence.md` B10), 215 commits, 46 `ownerWords` (`reviews-and-lessons.json`), cited in 7 Manhwara and 6 Agora commits. `INTERFACE.md:49–50` promises nonexistent stillness checks (`03-depth-C.md` C4), and Agora broke written Stillness/tooltip rules until audited. *Without it (*inferred*):* rulings (quiet focus, no history entry, 3-state facets, minimal descriptions) would drift; splitting compact decisions from check-enforced rules is a candidate. *Serves:* S1, S6, D2. *Wrong if:* sessions read only `kit.css`.
 
-- **Configurator (`kit/configurator/` + `kit/kit.html` + `kit/web/options.js`):**
-  - `kit/configurator/`: 50 files (47 recipes, `app.js` 955L, `stage.html` 195L), 3,459 lines / 243,635 B, **143 commits**. `kit/kit.html`: 199L (35 commits). `kit/web/options.js`: 1,001L / 145,694 B (159 commits).
-  - Test & gate cost: `kit/web/test/configurator.test.mjs` is 2,185L / 231,151 B with **464 planted faults** (**22.5%** of all 2,059 kit faults; 4 of 11 low-memory flaky tests in `STATUS.md`).
-  - Downstream mentions in project git logs: `configurator` 0 Agora / 2 Manhwara; `kit.html` 0 Agora / 1 Manhwara. In `03-depth-G.md`, 1 of 2 real bugs found across 74 gate misses was internal to `kit/configurator/app.js` (`f9fa42e`/`90e8778`), not shipped to apps.
-- **Looks/variants & side-by-side comparisons:**
-  - `reviews/` holds 8 `taste.html` / `weighed.html` + 4 screen comparison `index.html` packs + `sizes.html`/`shell.html`/`layer-list.html`/`peek.html` across H3–H9. `tools/compare.mjs` (4 house-style commits) is cited in **37 Manhwara** and **4 Agora** commits for Old/New visual checks.
-- **`interface/INTERFACE.md`:**
-  - 1,452 lines / 127,418 B (3.25× growth since H2), **215 house-style commits**, **46 `ownerWords`** entries (`reviews-and-lessons.json`), cited in 7 Manhwara and 6 Agora commits.
+**D8. Light-DOM custom elements bridge vanilla JS and Preact without a bundler, at a 2.49× test-byte tax and Preact/TS friction.** *Read:* `kit/web/test/` = 16,123L / 1.84 MB vs `kit/web/` 9,790L / 739 KB (`2.49×` B, `1.65×` L). Preact/TS needed H9 fixes for `hk-scrollbar` `page` clash (`Manhwara:921`), `upgrade()` guards (`themes.js:21`, `layers.js:34`), and `elements.d.ts` props (`Manhwara:735,1023`). *Cause:* avoiding bundler lock-in (*inferred*). *Serves:* S1, S14, D2. *Wrong if:* Agora/Novara adopt Preact/TS.
 
-*Part 3 TODO:* finish B1/B3 kit-vs-override-vs-project fault tally (with `03-check-B.md` & `03-check-C.md` C2–3), check Manhwara `options.js` usage, finish 29-element & 83-entry tables, write final `D1–D10` findings + D2 verdict (`<= 12 KB`).
+## D2 compared (inferred)
+
+- **Today's system:** *For:* `0/32` B1 & `1/33` B3 kit defects (D2); bridges vanilla JS + Preact (D8); answers 12 shared wishes (D3) & 7/8 bespoke primitives (D1); `taste.html`/`compare.mjs` pay off (D6). *Against:* 2.49× test tax (D8), 4,659L + 464 faults on unused configurator/`options.js` (D5), 4 single-app widgets (D1), 127 KB `INTERFACE.md` (D7), Agora overrides (`14/33` B3, D2), 5 H0 apps unserved (D4).
+- **Stock only (Opus 1, Neon A, Codex A):** *For:* drops 25,913L kit+test & configurator (D5, D8); majority faults (`84%` B1, `55%` B3) are off-kit (D2). *Against:* fails 12 shared wishes (D3) & 8 bespoke primitives (D1) unless owner yields behaviours or apps duplicate them (Compose drift, D4).
+- **Shared layer on stock/libraries (Opus 2, Neon B, Codex B–C):** *For:* keeps Tier 3 & tokens while shedding Tier 1–2 boilerplate (17/29, D1) & configurator (D5); fits 2 stacks (web + Compose). *Against:* vanilla JS + Preact limits libraries to Web Components/vanilla helpers (D1, D8); bending them to Tier 2 rules risks override friction (D2).
+- **Tokens + sizes + 1-page rules (Neon C):** *For:* lightest cross-platform step (fixes Compose drift, D4) without kit/configurator tax (D5, D8). *Against:* duplicates Tier 2–3 web interactions per app, risking drift across 12 shared wishes (D3).
+- **Cannot decide here:** whether owner accepts stock deviations on Tier 2 rules (Stage 4 gate) and whether library upkeep beats custom code (turn 10 opens Opus S11/S12 & Neon's upkeep claim).
+
+## What could not be seen
+
+- D2's 3 external sources (Opus S11/S12, Neon's "10–20%" claim): turn 10's (`STATE.md`).
+- Raw `older` Compose transcripts (29 friction messages in `transcripts-claude-older.json`, `03-check-B.md`); Compose shares rest on commits.
+- Per-element build/upkeep hours, whether the owner uses `kit.html` interactively outside commits, and Vocara's final UI stack beyond `concept/`.
