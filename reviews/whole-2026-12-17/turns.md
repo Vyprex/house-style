@@ -42,3 +42,4 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | 3b, turn 4, part 3: Area C completed (`03-depth-C.md`) (12-19) | audit reading and write-up | Opus 5.5, high | 28 → 35 (first read a few calls in) | 0.9% | 0 not reproduced (turn 5) |
 | 3b, turn 5 (12-19) | Area G and C checks | GPT-6.3 Astra, high | 16 → 44 | 4.3% | |
 | 3b, turn 6, part 1: turn 5 meter filled, Area B non-Agora checked, Area D reads begun (12-19) | checking and audit reading | Neon, high | 1 → 5 | 1.1% | |
+| 3b, turn 6, part 2: Area D evidence draft (`03-depth-D.md`) (12-19) | audit reading and draft | Neon, high | 7 → 11 | 1.1% | |

@@ -36,7 +36,7 @@ stop. Never go round a refusal. The last message says what was done and what was
 owner, even if nothing. **After a stop,** the owner answers in the CLI whose turn it was: that session
 finishes what waited and writes the next turn's line, and the owner starts the relay again.
 
-**Relay:** turn 6 part 2, agy
+**Relay:** turn 6 part 3, agy
 
 **The `older` device's data** is in (12-18): `data/*-older.json`, six files beside the `-newer` ones.
 `02-evidence.md` and the areas below were written without them and still name the gap: read the
@@ -51,17 +51,21 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
   and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
   one whose text the hook hides. One message drawn is the task that asked for this collection.
 
-**Next — 3b, turn 6 part 2, Neon (`go` in `agy` here).** Turn 6 part 1 filled turn 5's meter in
-`turns.md` (`16 → 44`, 4.3%) and finished checking **B** for all non-Agora projects in
-`03-check-B.md` (0 not reproduced), then handed over past 150k. Write **D** in `03-depth-D.md`:
-each of the 29 `hk-*` elements against stock controls and maintained libraries (stack-aware:
-Agora/Novara/Vocara vanilla JS, Manhwara Preact/TS; 17 used in both Agora and Manhwara, 10 in
-Manhwara only, `hk-color` internal to `themes.js`, `hk-cycle` unused), owner wishes by name from
-`interface/INTERFACE.md`, cross-app wishes from the 83 waiting entries (6 are carry boilerplate,
-leaving 77: Manhwara 54, Agora 22, Sonora 1; separate H9-answered vs H10-open), Compose separate
-mends across Prospera/Sonora/Ventura, the kit's share of faults from B/C and their checks
-(especially C2–3), and what would have gone wrong without the configurator, looks/variants, and
-`INTERFACE.md`. The next turn is 7, Codex in `codex`, writing E.
+**Next — 3b, turn 6 part 3, Neon (`go` in `agy` here).** Turn 6 part 2 verified and saved the
+Area D evidence draft in `03-depth-D.md` (exact 29 `hk-*` element usage table, `kit/web` and
+`kit/configurator` footprints/faults, Compose copy-paste overlap and separate mends across
+Prospera/Sonora/Ventura, H9/H10 carry briefs, and `reviews/` / `compare.mjs` / `INTERFACE.md`
+counts), then handed over past 150k. Complete `03-depth-D.md` (replacing the draft, `<= 12 KB`):
+(1) inspect the 29 `hk-*` element implementations (`controls.js`, `layers.js`, `picks.js`,
+`order.js`, `scrollbar.js`, `themes.js`, `icons.js`) and `interface/INTERFACE.md` owner-named
+wishes to classify all 29 against stock HTML/CSS and maintained libraries (stack-aware: vanilla JS
+vs Preact/TS); (2) complete the exact 83-entry tally (6 boilerplate, 77 real: Manhwara's 54 split
+into H8-answered vs H9-answered vs H10/open, Agora's 22, Sonora's 1) and full cross-app overlap
+list; (3) tally B1/B3 kit-vs-override-vs-project fault shares (with `03-check-B.md` and
+`03-check-C.md` C2–3) and check whether Manhwara imports `options.js`; (4) write the final
+`D1–D10` findings, what would have gone wrong without the configurator, looks/variants and
+`INTERFACE.md`, the D2 verdict across every design and today's system, and *What could not be
+seen*. The next turn after that is 7, Codex in `codex`, writing E.
 
 Open designs closed 12-18 (Opus 5.5): the three designs are compared in `03-design-differences.md`
 and S1–S14 and D1–D14 are split into the twelve areas below. The logs and dispatches of the closed
@@ -277,8 +281,11 @@ dispatch of Stage 4 (`00-process.md`).
   added `03-check-G.md` (G4 not reproduced, a repaired check lost coverage again) and
   `03-check-C.md` (0 not reproduced, five partly). Turn 6 part 1, Neon 12-19, filled turn 5's
   meter in `turns.md` and completed `03-check-B.md` for Manhwara and the other five projects
-  (0 not reproduced; two missed Manhwara owner faults and `older` Compose friction noted). Rest
-  pending (`03-depth-*.md`, `03-check-*.md`, then `03-findings.md`).
+  (0 not reproduced; two missed Manhwara owner faults and `older` Compose friction noted). Turn 6
+  part 2, Neon 12-19, added the verified Area D evidence draft in `03-depth-D.md` (29 elements'
+  usage, Compose overlap/mends, configurator/looks/`INTERFACE.md` footprints) and handed over past
+  150k; part 3 completes `03-depth-D.md`. Rest pending (`03-depth-*.md`, `03-check-*.md`, then
+  `03-findings.md`).
 - `STATE-log.md`: the closed steps, moved out of this file 12-18. `turns.md`: what each turn took.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,
   the merge; § 6 the scripts and their authors), `scripts/` (`owner-kinds.mjs`, `git-histories.mjs`,
