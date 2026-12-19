@@ -36,7 +36,7 @@ stop. Never go round a refusal. The last message says what was done and what was
 owner, even if nothing. **After a stop,** the owner answers in the CLI whose turn it was: that session
 finishes what waited and writes the next turn's line, and the owner starts the relay again.
 
-**Relay:** turn 11 part 2, agy
+**Relay:** turn 11 part 3, agy
 
 **The `older` device's data** is in (12-18): `data/*-older.json`, six files beside the `-newer` ones.
 `02-evidence.md` and the areas below were written without them and still name the gap: read the
@@ -51,10 +51,13 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
   and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
   one whose text the hook hides. One message drawn is the task that asked for this collection.
 
-**Next — 3b, turn 11 part 2, Neon (`go` in `agy` here).** Read the Gemini meter first. No check
-this turn (turn 10's meter in `turns.md` and `03-depth-J.md` completed in part 1). Write
-`03-depth-L-Anthropic.md` per *Step 3b*, at most 12 KB, opening Anthropic's own pages that day.
-Turn 12 is Opus 5.5 in `claude`, writing I.
+**Next — 3b, turn 11 part 3, Neon (`go` in `agy` here).** Read the Gemini meter first. No check
+this turn. Complete `03-depth-L-Anthropic.md` per *Step 3b*, at most 12 KB: Part 1 verified
+evidence draft (models, efforts, API pricing, plans, feature gates, local footprint, read
+2026-12-19) is in; open the queued `support.claude.com` limits/cancel/Fable/Team articles and
+remaining `code.claude.com` mechanism pages, check `agy`/`codex` portability, and write the final
+findings, S9 8-row fit table, CLI mechanisms matrix and D12 verdict. Turn 12 is Opus 5.5 in
+`claude`, writing I.
 
 Open designs closed 12-18 (Opus 5.5): the three designs are compared in `03-design-differences.md`
 and S1–S14 and D1–D14 are split into the twelve areas below. The logs and dispatches of the closed
@@ -291,7 +294,10 @@ dispatch of Stage 4 (`00-process.md`).
   manifest decisions, all 226 preference matches indexed, D4 compared). Turn 11 part 1,
   Neon 12-19, filled turn 10's meter in `turns.md` and added `03-depth-J.md` (J1–J7, doc
   inventory, 12-01 soft-budget breaches, lesson-loop tracks, `COLLECT.md` counterfactual,
-  4-way overlap; context passed 150k, so L-Anthropic moves to turn 11 part 2).
+  4-way overlap; context passed 150k, so L-Anthropic moves to turn 11 part 2). Turn 11 part 2,
+  Neon 12-19, opened Anthropic's official model/pricing/effort/plan/feature-availability pages and
+  added the Part 1 verified evidence draft in `03-depth-L-Anthropic.md` (context passed 150k, so
+  finishing L-Anthropic moves to turn 11 part 3).
   Rest pending (`03-depth-*.md`, `03-check-*.md`, then
   `03-findings.md`).
 - `STATE-log.md`: the closed steps, moved out of this file 12-18. `turns.md`: what each turn took.

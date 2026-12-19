@@ -50,3 +50,4 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | 3b, turn 9, part 2: Area F checked (`03-check-F.md`) (12-19) | checking | Neon, high | 28 → 32 | 1.1% | |
 | 3b, turn 10 (12-19) | Area D check and Area H rules, hooks and preferences | GPT-6.3 Astra, high | 65 → 99 | 5.2% | |
 | 3b, turn 11, part 1: turn 10 meter filled, Area J completed (`03-depth-J.md`) (12-19) | audit reading and write-up | Neon, high | 36 → 42 | 1.6% | |
+| 3b, turn 11, part 2: Area L (Anthropic) official model/plan reads and Part 1 evidence draft (`03-depth-L-Anthropic.md`) (12-19) | provider docs reading and draft | Neon, high | 45 → 47 | 0.5% | |
