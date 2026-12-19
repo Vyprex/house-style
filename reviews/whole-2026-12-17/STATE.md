@@ -36,7 +36,7 @@ stop. Never go round a refusal. The last message says what was done and what was
 owner, even if nothing. **After a stop,** the owner answers in the CLI whose turn it was: that session
 finishes what waited and writes the next turn's line, and the owner starts the relay again.
 
-**Relay:** turn 12, claude
+**Relay:** stop, Sonora's library has no backup that was ever tried: make copies now, before the review goes on?
 
 **The `older` device's data** is in (12-18): `data/*-older.json`, six files beside the `-newer` ones.
 `02-evidence.md` and the areas below were written without them and still name the gap: read the
@@ -51,11 +51,24 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
   and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
   one whose text the hook hides. One message drawn is the task that asked for this collection.
 
-**Next — 3b, turn 12, Opus 5.5 (`go` in `claude` here).** Read the Claude meter first. No check
-this turn. Read and write Area I (`03-depth-I.md`, quality at creation and getting back: S4, D13;
-B1, Top-up C — Manhwara's health findings and recurrence, what a replacement routine must do, and
-the 58 recovery/update pointers across apps holding irreplaceable data) per *Step 3b*, at most 12
-KB; note your own work in Manhwara at the top. Turn 13 is Codex in `codex`, checking I and J.
+**Next — the owner's answer, then 3b, turn 13, Codex (`go` in `codex` here).** Turn 12 is done: Area I is
+`03-depth-I.md`, complete. It stopped for a finding the owner should hear first:
+
+> Sonora's library (reading progress, bookmarks, your rules) is only on the phone. It was erased once, on
+> 08-15. The app cannot make a backup, and nobody has checked whether Android's own saves it. Prospera and
+> Ventura can make a backup, but no restore was ever confirmed on your phone. **Do you want copies made now?**
+> Recommended: yes. With the phone connected, a session in Sonora pulls a copy of its database (it only
+> reads, `DEVELOPMENT.md` there has the command), and you make one backup each in Prospera and Ventura from
+> their Settings. A backup inside Sonora, and trying the restores, wait for Stage 4. The alternative is to
+> leave all of it to Stage 4: nothing has been lost since 08-15, but until then a lost or broken phone
+> takes Sonora's library with it.
+
+The answer is the owner's, in `claude` here. That session notes it, then writes **Relay:** `turn 13, codex`.
+Nothing in the review rests on it.
+
+**Turn 13, Codex:** check I and J (`03-check-I.md`, `03-check-J.md`) per *Step 3b*, at most 5 KB each.
+Turn 12's meter is in `turns.md`. Turn 14 is Opus 5.5 in `claude`, K and
+L-OpenAI and others.
 
 Open designs closed 12-18 (Opus 5.5): the three designs are compared in `03-design-differences.md`
 and S1–S14 and D1–D14 are split into the twelve areas below. The logs and dispatches of the closed
@@ -299,7 +312,9 @@ dispatch of Stage 4 (`00-process.md`).
   `support.claude.com` articles and 13 `code.claude.com` pages, merged `older` Claude transcripts
   (1,272 house sessions), checked `agy`/`codex` portability, and completed `03-depth-L-Anthropic.md`
   (LA1–LA8, models/plans/plan-end, S9 8-row fit table, CLI mechanisms & portability matrix, D12
-  verdict).
+  verdict). Turn 12, Opus 5.5 12-19, added `03-depth-I.md` (I1–I9: what came back since
+  Manhwara's health pass, what would have stopped each kind, all 58 recovery pointers read,
+  restore and forward per app, D13 and S4 compared).
   Rest pending (`03-depth-*.md`, `03-check-*.md`, then
   `03-findings.md`).
 - `STATE-log.md`: the closed steps, moved out of this file 12-18. `turns.md`: what each turn took.

@@ -52,3 +52,4 @@ points, and the turn that mended them. No account, address or path (rule 4).
 | 3b, turn 11, part 1: turn 10 meter filled, Area J completed (`03-depth-J.md`) (12-19) | audit reading and write-up | Neon, high | 36 → 42 | 1.6% | |
 | 3b, turn 11, part 2: Area L (Anthropic) official model/plan reads and Part 1 evidence draft (`03-depth-L-Anthropic.md`) (12-19) | provider docs reading and draft | Neon, high | 45 → 47 | 0.5% | |
 | 3b, turn 11, part 3: Area L (Anthropic) completed (`03-depth-L-Anthropic.md`) (12-19) | provider docs reading and write-up | Neon, high | 49 → 57 | 2.1% | |
+| 3b, turn 12: Area I completed (`03-depth-I.md`) (12-19) | audit reading and write-up | Opus 5.5, high | 51 → 59 (first read a few calls in) | 1.1% | |
