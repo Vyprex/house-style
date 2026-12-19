@@ -52,7 +52,7 @@ model and checked by another (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*). T
 `03-depth-A.md`: A1–A8, D3 & D11). Turn 2 done (Neon, `03-depth-G.md`: G1–G7, 61/61 miss commits &
 74 unique misses, Top-up D samples, D7 verdict). Turn 3 part 1 (Codex via relay, 12-19)
 checked A's Manhwara carries and idle projects (A2 not reproduced) and drafted Area B's
-evidence. Context stop. Codex via relay or `go` in `codex` verifies `03-depth-B.md`,
+evidence. Relay (`--max 1` till `claude`, `agy` ran) or `go` in `codex`: verify `03-depth-B.md`,
 adds D5 and limits, then hands over to turn 4 as STATE says. `older`
 data is in (12-18). Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.

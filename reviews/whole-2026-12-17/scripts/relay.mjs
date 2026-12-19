@@ -11,18 +11,25 @@
 // committed or not pushed, a CLI that ended in an error. Each CLI runs in the mode
 // that reviews risky actions, never the one that skips the asking; what is refused there stays
 // undone, and the turn says so in its stop.
+//
+// The terminal shows each turn's start, how long it has run and its last message. All a CLI prints is
+// kept in the device's temporary folder, house-relay/, never in the repository (rule 4).
 import { execFileSync, spawn } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { closeSync, mkdirSync, openSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const STATE = 'reviews/whole-2026-12-17/STATE.md';
 
 // Said to every session, not left for it to find: a turn that forgets the line ends the relay.
-export const GO = `go (house-style's review, ${STATE}. The relay started this turn, so nobody is there to `
-  + 'answer: ask nothing in the chat. Before your last commit rewrite the **Relay:** line of STATE.md as '
-  + '*Every turn, last* there says: the next turn, or stop and why if anything waits for the owner. Then '
-  + 'commit and push, and leave nothing uncommitted.)';
+export const GO = `go (house-style's review, ${STATE}. The relay started this turn, so the owner cannot `
+  + 'answer until it ends. Questions are welcome: never guess at what is the owner\'s to decide. Finish what '
+  + 'does not rest on the answer, or stop at once if the whole turn does, and write the question in full '
+  + 'under **Next**. Before your last commit rewrite the **Relay:** line of STATE.md as *Every turn, last* '
+  + 'there says: the next turn, or stop and the question in short. If in doubt whether to stop, stop. Then '
+  + 'commit and push, and leave nothing uncommitted. End with a short message: what was done, and what you '
+  + 'decided without the owner, even if nothing.)';
 
 export const CLIS = {
   claude: ['-p', GO, '--model', 'claude-opus-5-5', '--effort', 'high', '--permission-mode', 'auto'],
@@ -66,12 +73,36 @@ export async function relay({ root, max, launch, say = console.log }) {
   }
 }
 
+const lastLines = (file, n) => readFileSync(file, 'utf8').trimEnd().split(/\r?\n/).slice(-n).join('\n');
+
 /** Runs a command in the clone, wherever the relay was started, and gives back how it ended. */
-export function start(root, command, args) {
+export function start(root, command, args, { logs = join(tmpdir(), 'house-relay'), say = console.log } = {}) {
+  mkdirSync(logs, { recursive: true });
+  const log = join(logs, `${new Date().toISOString().replace(/\D/g, '').slice(0, 17)}-${command.replace(/\W+/g, '_').slice(-20)}`);
+  // Files, not pipes: a server the CLI leaves running would hold a pipe open after it has ended.
+  const out = openSync(`${log}.out`, 'w');
+  const err = openSync(`${log}.log`, 'w');
+  const began = Date.now();
+  say(`[relay] everything it prints: ${log}.log`);
+  const clock = process.stdout.isTTY && setInterval(() => {
+    process.stdout.write(`\r[relay] working, ${Math.floor((Date.now() - began) / 60e3)} min `);
+  }, 20e3);
   return new Promise((done) => {
-    const child = spawn(command, args, { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] });
-    child.on('error', (e) => done(e.code ?? 'an error'));
-    child.on('exit', (code, signal) => done(code ?? signal));
+    let over = false;
+    const end = (how) => {
+      if (over) return;
+      over = true;
+      clearInterval(clock);
+      closeSync(out);
+      closeSync(err);
+      const message = lastLines(`${log}.out`, 60);
+      if (message) say(`\n${message}`);
+      if (how !== 0) say(`\n[relay] its last lines:\n${lastLines(`${log}.log`, 15)}`);
+      done(how);
+    };
+    const child = spawn(command, args, { cwd: root, stdio: ['ignore', out, err] });
+    child.on('error', (e) => end(e.code ?? 'an error'));
+    child.on('exit', (code, signal) => end(code ?? signal));
   });
 }
 

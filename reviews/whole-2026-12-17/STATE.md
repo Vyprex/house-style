@@ -26,11 +26,15 @@ and repo-relative pointers only, never raw transcript text, device paths, or sec
 how (agreed by the owner, 12-18).
 
 **Every turn, last: rewrite the Relay line**, in the same commit as **Next**. `scripts/relay.mjs`
-reads it and starts the next turn with no word from the owner (the owner's `go`, 12-19), so the turn
-may be running with nobody there: ask nothing in the chat. Write the next turn's line, `turn 4, claude`
-or `turn 3 part 2, codex` for a turn gone on with, only if nothing waits for the owner. Otherwise write
-`stop, ` and why, with the question in full under **Next**: a question, an action refused that the turn
-needed, a finding the owner should hear first, and always after turn 17. Never go round a refusal.
+reads it and starts the next turn with no word from the owner (the owner's `go`, 12-19), so the owner
+cannot answer until the turn ends. Questions are welcome: never guess at what is the owner's to decide.
+Finish what does not rest on the answer, or stop at once if the whole turn does. Write the next turn's
+line, `turn 4, claude` or `turn 3 part 2, codex` for a turn gone on with, only if nothing waits for the
+owner. Otherwise write `stop, ` and the question in short, in full under **Next**: a question, an action
+refused that the turn needed, a finding the owner should hear first, and always after turn 17. In doubt,
+stop. Never go round a refusal. The last message says what was done and what was decided without the
+owner, even if nothing. **After a stop,** the owner answers in the CLI whose turn it was: that session
+finishes what waited and writes the next turn's line, and the owner starts the relay again.
 
 **Relay:** turn 3 part 2, codex
 

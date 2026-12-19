@@ -1,7 +1,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { CLIS, GO, next, relay, start } from './relay.mjs';
@@ -111,14 +111,34 @@ test('a command runs in the clone, not where the relay was started, and its endi
   assert.notEqual(process.cwd(), c.root);
   const inClone = "process.exit(require('fs').existsSync('reviews/whole-2026-12-17/STATE.md') "
     + `&& require('path').basename(process.cwd()) === '${basename(c.root)}' ? 0 : 9)`;
-  assert.equal(await start(c.root, process.execPath, ['-e', inClone]), 0);
-  assert.equal(await start(c.root, process.execPath, ['-e', 'process.exit(7)']), 7);
-  assert.equal(await start(c.root, 'no-such-cli', []), 'ENOENT');
+  const quiet = { logs: join(top, 'logs-a'), say: () => {} };
+  assert.equal(await start(c.root, process.execPath, ['-e', inClone], quiet), 0);
+  assert.equal(await start(c.root, process.execPath, ['-e', 'process.exit(7)'], quiet), 7);
+  assert.equal(await start(c.root, 'no-such-cli', [], quiet), 'ENOENT');
+});
+
+test('the terminal gets the last message, the log the steps, and a failure its last lines', async () => {
+  const c = clone('**Relay:** turn 3, codex');
+  const shown = async (logs, code) => {
+    const said = [];
+    await start(c.root, process.execPath, ['-e', code], { logs: join(top, logs), say: (s) => said.push(s) });
+    return said.join('\n');
+  };
+  const steps = "for (let i = 1; i < 41; i++) console.error('step ' + i + '.'); console.log('the last message');";
+  const good = await shown('logs-b', steps);
+  assert.match(good, /the last message/);
+  assert.doesNotMatch(good, /step/);
+  const log = readdirSync(join(top, 'logs-b')).find((f) => f.endsWith('.log'));
+  assert.match(readFileSync(join(top, 'logs-b', log), 'utf8'), /step 1\.[\s\S]*step 40\./);
+  const bad = await shown('logs-c', `${steps} process.exitCode = 1;`);
+  assert.match(bad, /step 40\./);
+  assert.doesNotMatch(bad, /step 25\./);
 });
 
 test('every CLI is told of the Relay line, in one argument', () => {
   assert.match(GO, /^go /);
   assert.match(GO, /\*\*Relay:\*\* line/);
+  assert.match(GO, /Questions are welcome/);
   for (const [cli, args] of Object.entries(CLIS)) assert.equal(args.filter((a) => a === GO).length, 1, cli);
 });
 
