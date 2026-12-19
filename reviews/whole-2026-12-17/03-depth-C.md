@@ -30,8 +30,9 @@ acted (one, `5c0a235`, is only probably the owner's). Grouped by what went wrong
 | A fold that ends in a snap | `ab44ffe`, `34106ba`, `67753eb`, `d974fcf` |
 | A dialog as high as its contents | `fb9a3c1`, `c9549bd`, `67753eb` |
 
-The other two are `2ef4c9b` (a moving bar) and `05835d3` (a caption that lit its field). The first four
-kinds each came back on a later screen. Renaming alone was mended four times: title 12-03, repo
+The other three are `2ef4c9b` (a moving bar), `e9d9aca` (Find's marks shifted the text) and `05835d3` (a
+caption that lit its field). All kinds but the fold came back on a later screen or pane. The fold came
+back on Sessions itself. On Screen 5 it was the setup guide, not Settings. Renaming alone was mended four times: title 12-03, repo
 12-13, tab 12-14, its swatch 12-15 (`f082d90`).
 *Wrong if:* the messages show several of these were wishes for a new look.
 
