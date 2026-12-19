@@ -59,3 +59,31 @@ questions moving placeholders, 0df8bc3 retains a deliberate ink difference,
 508039c traces them to rows revealed without a rewrite, leaving buttons 118 px
 wide. The kit measured written rows only. A screen-specific check caught this
 before close. Inferred for D3, distributing the same kit sooner still needs that check.
+
+# Area A checked against Agora's H8 carry
+
+Opus 5.5, turn 4 part 1, 12-19. I wrote one of the designs (Opus 1–3).
+Read: the 13 commits `38d9b3d..cd6bff0`, the next twelve to `25798ad`, `docs/carry-H8.md`, and the
+code before and after. No build or test run. A3 and A6 to A8 were not reopened for Agora.
+
+- **A1 confirmed.** 13 commits, 7 of them documents alone, 5.3 h from first to last. The 18 `agy`
+  sessions (3.1 h) are every `agy` carry session, not this carry's. The equal figure is chance.
+- **A2 not reproduced here either.** Two breaks nobody had planned, both outside the 86. (1) H8's
+  `themes.js:345` threw when its button was read before its picker. Agora worked around it in
+  `7fe2bf4`, house-style mended it in `5df975c`. (2) The fold, under A5.
+- **A4 partly.** Nine answered wishes, filed 12-06 to 12-10 and carried 12-13: 3–7 days holds. Two
+  pointers do not: `eda0c8b` is house-style's request to Agora, `81b17bf` a wish H8 did not answer.
+- **A5 partly.** "0 post-close fixes" fails. `f434bff` put the drawer's groups into
+  `.ag-drawer-group-cluster` wrappers for `order.js`. The kit's `folding.js` moves only a group's
+  next siblings, so groups in the next wrapper jumped. `d974fcf` mended it five hours after the
+  close, on the owner's report (by B3, `543837/2`). 78 tests and the compare had passed.
+
+**Sample: the closing audit's 16 faults, looked up in the code before the carry (`ed76d4d`).** 14 were
+there, so "pre-existing" mostly holds. No. 2, the double gap in First-run, came with the carry itself
+(`7fe2bf4`). No. 10, lost focus, was not looked up. No. 1, missing account states, came with the
+Settings screen (`b180331`) half an hour before the carry's first commit, past 78 tests. Reading rule
+by rule found what the suite had not.
+
+**Missed by A:** the kept part check (`tests/kit-parts.mjs`) looks for 25 old names and 10 new ones,
+so its "107 faults on Old" are mostly what this carry took out (*inferred*). It guards against
+going back and could not see the fold.
