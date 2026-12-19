@@ -36,7 +36,7 @@ stop. Never go round a refusal. The last message says what was done and what was
 owner, even if nothing. **After a stop,** the owner answers in the CLI whose turn it was: that session
 finishes what waited and writes the next turn's line, and the owner starts the relay again.
 
-**Relay:** turn 7, codex
+**Relay:** turn 8, claude
 
 **The `older` device's data** is in (12-18): `data/*-older.json`, six files beside the `-newer` ones.
 `02-evidence.md` and the areas below were written without them and still name the gap: read the
@@ -51,15 +51,12 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
   and 40 refusals of Claude's, 11 and 1 of `agy`'s. No refusal was false; one is unclear, a rule 4
   one whose text the hook hides. One message drawn is the task that asked for this collection.
 
-**Next — 3b, turn 7, Codex (`go` in `codex` here).** Read and write Area E (`03-depth-E.md`,
-`<= 12 KB`): *Sessions, handovers, two PCs, what the owner is asked* (S8, D8, D9, D10; B6, B10,
-B11, Top-up B.2, B.3, plus `data/*-older.json` where it bears on moving between PCs and earlier
-sessions). Sample at least twelve handovers over Agora, Manhwara and house-style and both CLIs:
-what the next session used from § Now, what the commits alone would have told it, whether the owner
-explained again; waits inside sessions, which questions changed what was built, how long work is
-cut to fit a session, Windows shell friction, and whether the owner's time can be given as a number
-at all. Compare D8, D9 and D10 across every design and today's system alike, and end with *What
-could not be seen*. The next turn after that is 8, Opus 5.5 in `claude`, writing F.
+**Next — 3b, turn 8, Opus 5.5 (`go` in `claude` here).** Read your meter and fill
+Codex's turn 7 meter in `turns.md`. Write F in `03-depth-F.md` (≤ 12 KB), S14, S2,
+D14 and `data/project-quality.json`. Follow *Code in common* and the owner's
+prototype controls lead below. Count plain settings, lists and dialogs among the
+screens of each app. Compare every design and today's system, then end with
+*What could not be seen*. Turn 9 is Neon in `agy`, checking E and F.
 
 Open designs closed 12-18 (Opus 5.5): the three designs are compared in `03-design-differences.md`
 and S1–S14 and D1–D14 are split into the twelve areas below. The logs and dispatches of the closed
@@ -279,7 +276,9 @@ dispatch of Stage 4 (`00-process.md`).
   part 2, Neon 12-19, added the verified Area D evidence draft in `03-depth-D.md`, and part 3
   completed `03-depth-D.md` (D1–D8, 29-element 4-tier classification, exact 83-entry tally & 12
   cross-app clusters, B1/B3 kit-vs-override-vs-project shares, Compose overlap/mends, today-only
-  counterfactuals, D2 verdict; 12,033 B). Rest pending (`03-depth-*.md`, `03-check-*.md`, then
+  counterfactuals, D2 verdict; 12,033 B). Turn 7, Codex 12-19, added `03-depth-E.md`
+  (E1–E6, 18 handovers, both PCs, waits and decisions, context, Windows shell errors,
+  D8–D10 comparisons). Rest pending (`03-depth-*.md`, `03-check-*.md`, then
   `03-findings.md`).
 - `STATE-log.md`: the closed steps, moved out of this file 12-18. `turns.md`: what each turn took.
 - Stage 2: `02-codex-setup.md` (done), `02-inventory-opus.md` (done), `02-inventory-neon.md` (done), `02-inventory.md` (done,

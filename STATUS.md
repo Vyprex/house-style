@@ -48,10 +48,10 @@ step and both logs' watch in `DEVICES.md`. **`DEVICES.md` built** (12-17): the s
 start-of-session check counts the tasks there under `~/.claude/house-device`'s name (both
 devices named), or asks a device with none to be named; the projects' copies of the check follow
 at their next carry (`check-shared.sh` names them changed till then).
-**Next — whole structural review, step 3b, turn 7 of 17.** Turns 1–6 done (12-19).
-A, G, B, C and D written; A, G, B and C checked (A2 and G4 not reproduced; B and C 0 not
-reproduced); D completed in `03-depth-D.md` (checked in turn 10).
-Relay or `go` in `codex` here for Codex to write E (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*).
+**Next — whole structural review, step 3b, turn 8 of 17.** Turns 1–7 done (12-19).
+A, G, B and C checked (A2 and G4 not reproduced, B and C 0 not reproduced).
+D awaits turn 10. E written in `03-depth-E.md` (18 handovers), checked with F in turn 9.
+Relay or `go` in `claude` here for Opus 5.5 to write F (`reviews/whole-2026-12-17/STATE.md`, *Step 3b*).
 The `older` data is in (12-18).
 Plan comparison agreed (`01-scope.md` S9), `tools/usage.mjs` built.
 Agora's parts 2–5 offered by the owner, advised for after Stage 4, theirs to choose.
