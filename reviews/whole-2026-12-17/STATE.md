@@ -53,11 +53,15 @@ files where they do. Both devices' top-up outputs list the same commits: merge b
 
 **Next — 3b, turn 13, Codex (`go` in `codex` here).** Turn 12 is done: Area I is `03-depth-I.md`, complete.
 
-**The owner's answer (12-19): yes, copies are made now** of Sonora's, Prospera's and Ventura's data (I1, I2).
-Not made yet: no phone was connected. Still to do, outside the review's turns, and no turn waits for it:
-- **Sonora:** with the phone connected, a session pulls `sonora.db`, `-wal` and `-shm` as its
-  `DEVELOPMENT.md` says (it only reads), to a place outside every repository (rule 4).
-- **Prospera, Ventura:** the owner makes one backup in each, from its Settings.
+**The owner's answer (12-19): yes; copies made the same day** of Sonora's, Prospera's and Ventura's data (I1,
+I2), kept by the owner outside every repository. Each matches the phone's file by checksum.
+- **Sonora:** the database with its `-wal`, pulled with the app stopped; it opens and passes SQLite's integrity
+  check. The books and covers too (2300 files, all matching).
+- **Ventura:** the app's own backup; its database passes the same check.
+- **Prospera:** the app's own backup, made by the owner. Sealed, so not opened here.
+
+No restore was tried. **For the check of I2:** Ventura's *Backup and files* on the owner's phone offers *Undo
+the last restore*, of 2026-10-01, so a restore was at least confirmed there once. What came of it was not looked at.
 
 A backup inside Sonora, and trying the restores, wait for Stage 4.
 
